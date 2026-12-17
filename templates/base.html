@@ -1,58 +1,48 @@
+{% macro arrow(direction='up-right') -%}
+<svg class="arrow {{ direction }}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg>
+{%- endmacro %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{% block description %}Asteria Studio is a polished Python-powered website built with Flask, responsive design, and local visual assets.{% endblock %}">
+    <meta name="description" content="{% block description %}Asteria Studio designs identities and builds websites in Python. Explore selected work, read the journal or create a palette in Studio Lab.{% endblock %}">
     <title>{% block title %}Asteria Studio{% endblock %}</title>
     <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preload" href="{{ url_for('static', filename='fonts/dm-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     {% block extra_head %}{% endblock %}
   </head>
-  <body>
+  <body id="start">
+    <a class="skip" href="#top">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="{{ url_for('index') }}" aria-label="Asteria Studio home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Asteria Studio</span>
+        <img width="32" height="32" alt="" src="{{ url_for('static', filename='img/favicon.svg') }}">Asteria Studio
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Open navigation</span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="{{ url_for('index') }}#work"{% if request.path == '/' %} aria-current="page"{% endif %}>Work</a>
-        {% for item in nav_work %}
-          <a class="nav-case" href="{{ url_for('work_detail', slug=item.slug) }}"{% if request.path == '/work/' + item.slug %} aria-current="page"{% endif %}>{{ item.name }}</a>
-        {% endfor %}
-        <a href="{{ url_for('lab') }}"{% if request.path == '/lab' %} aria-current="page"{% endif %}>Lab</a>
-        <a href="{{ url_for('journal_index') }}"{% if request.path.startswith('/journal') %} aria-current="page"{% endif %}>Journal</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="{{ url_for('index') }}#work"{% if request.path.startswith('/work/') %} aria-current="location"{% endif %}>Work</a>
         <a href="{{ url_for('index') }}#services">Services</a>
-        <a href="{{ url_for('index') }}#process">Process</a>
-        <a class="nav-action" href="{{ url_for('index') }}#contact">Start</a>
+        <a href="{{ url_for('journal_index') }}"{% if request.path.startswith('/journal') %} aria-current="location"{% endif %}>Journal</a>
+        <a href="{{ url_for('lab') }}"{% if request.path == '/lab' %} aria-current="page"{% endif %}>Studio Lab</a>
+        <a href="{{ url_for('launch') }}"{% if request.path == '/launch' %} aria-current="page"{% endif %}>Launch kit</a>
+        <a class="button" href="{{ url_for('index') }}#contact">Start a project {{ arrow() }}</a>
       </nav>
     </header>
-
-    <main id="top">
-      {% block content %}{% endblock %}
-    </main>
-
+    <main id="top" tabindex="-1">{% block content %}{% endblock %}</main>
     <footer class="site-footer">
-      <span>Asteria Studio</span>
+      <a class="brand" href="{{ url_for('index') }}">
+        <img width="32" height="32" alt="" src="{{ url_for('static', filename='img/favicon.svg') }}">Asteria Studio
+      </a>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="{{ url_for('lab') }}">Lab</a>
-        <a href="{{ url_for('journal_index') }}">Journal</a>
         {% for item in nav_work %}
           <a href="{{ url_for('work_detail', slug=item.slug) }}">{{ item.name }}</a>
         {% endfor %}
-        <a href="#top">Back to top</a>
+        <a href="{{ url_for('lab') }}">Studio Lab</a>
+        <a href="{{ url_for('journal_index') }}">Journal</a>
+        <a href="#start">Back to top {{ arrow('up') }}</a>
       </nav>
     </footer>
-
     <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
     {% block scripts %}{% endblock %}
   </body>

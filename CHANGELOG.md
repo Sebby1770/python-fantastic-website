@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Added Launch kit with editable product copy, three procedural art directions, responsive previews and automatic text contrast correction.
+- Added a ten-file launch bundle including a self-contained HTML page, SVG brand sheet, social card, vector assets, CSS and a reopenable project.
+
+- Rebuilt the portfolio, case studies and journal with local typography, original Python-rendered artwork and direct links into Studio Lab.
+- Added editable and lockable swatches, saved recipes, complete share links, a live contrast specimen, adjustable base sizes and downloadable themes.
+- Added optional `detail=full` to the Flask JSON API while preserving its default response fields.
+- Fixed shared seeds and mixer state on static Pages. The project brief now downloads locally in both builds.
+- Added browser and Python parity checks, safer freeze staging and stricter contact validation.
+
 ## [2.5.0] - 2026-08-21
 
 ### Added

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Launch kit — Asteria Studio{% endblock %}
+{% block description %}Design a product identity and export a working landing page, social card and vector artwork. Everything runs in your browser.{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/launch.css') }}">
+{% endblock %}
+{% block content %}
+  <section class="kit" data-kit>
+    <header class="kit-header">
+      <div>
+        <h1>Launch <em>kit</em></h1>
+        <p>A landing page, logo and social card built from your pitch.</p>
+      </div>
+      <div class="kit-actions">
+        <button class="text-link" type="button" data-open>Open project {{ arrow('up') }}</button>
+        <input data-import type="file" accept=".json,application/json" hidden>
+        <button class="button primary" type="button" data-zip disabled>Download kit {{ arrow('down') }}</button>
+      </div>
+    </header>
+    <noscript>Enable JavaScript to design and download a launch kit.</noscript>
+    <p role="status" data-feedback></p>
+    <div class="workbench">
+      <div class="controls">
+        <label>Product name<input data-copy="name" maxlength="32" required autocomplete="off"></label>
+        <label>Headline<textarea data-copy="headline" maxlength="72" rows="2" required></textarea></label>
+        <fieldset>
+          <legend>Art direction</legend>
+          <div class="directions">
+            {% for key in ['bloom', 'orbit', 'wave'] %}
+              <button data-style="{{ key }}" aria-pressed="false"><span></span>{{ key|capitalize }}</button>
+            {% endfor %}
+          </div>
+          <div class="variant-row">
+            <span class="label" data-variant></span>
+            <button data-prev class="icon" aria-label="Previous variation">{{ arrow('left') }}</button>
+            <button data-next class="icon" aria-label="Next variation">{{ arrow('right') }}</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Palette</legend>
+          <div class="palette" data-colors></div>
+          <div class="palette-actions">
+            <button data-shuffle>Shuffle colors</button>
+            <a data-lab-return href="{{ url_for('lab') }}">Edit in Lab {{ arrow() }}</a>
+          </div>
+        </fieldset>
+        <details data-more>
+          <summary>Page copy &amp; link</summary>
+          <label>Description<textarea data-copy="description" maxlength="180" rows="4"></textarea></label>
+          <label>Button label<input data-copy="cta" maxlength="32"></label>
+          <label>Button destination<input data-copy="href" type="text" maxlength="512" placeholder="https://, localhost or mailto:" autocomplete="off"></label>
+          <p data-link-note></p>
+        </details>
+        <button class="reset" data-reset-kit>Reset to example</button>
+      </div>
+      <div class="preview-column">
+        <div class="views" aria-label="Preview format" role="group">
+          {% for key, name in [('site','Desktop'), ('mobile','Mobile'), ('card','Social'), ('sheet','Brand sheet'), ('logo','Logo'), ('icon','Icon')] %}
+            <button data-view="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>
+          {% endfor %}
+        </div>
+        <div class="stage" data-stage>
+          <iframe title="Landing page preview" sandbox="" tabindex="-1" data-page></iframe>
+          <img hidden data-graphic alt="">
+        </div>
+        <div class="stage-info">
+          <p data-contrast></p>
+          <button data-asset disabled class="text-link">Download HTML {{ arrow('down') }}</button>
+        </div>
+        <button data-check hidden></button>
+        <details class="files">
+          <summary>Inside the download</summary>
+          <p>Unzip the kit and open <strong>index.html</strong> in a browser. Reopen <strong>project.json</strong> here to edit your design.</p>
+          <div class="asset-list">
+          {% for file in ['index.html','social.png','social.svg','identity.svg','logo.svg','mark.svg','artwork.svg','favicon.svg','tokens.css','project.json'] %}
+            <button data-file="{{ file }}">{{ file }} {{ arrow('down') }}</button>
+          {% endfor %}
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  {% for script in ['lab', 'kit', 'archive', 'launch'] %}
+    <script src="{{ url_for('static', filename='js/' ~ script ~ '.js') }}" defer></script>
+  {% endfor %}
+{% endblock %}

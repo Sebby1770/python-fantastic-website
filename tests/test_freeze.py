@@ -4,6 +4,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import pytest
+
 from app import JOURNAL  # noqa: E402
 from freeze import PAGES_ORIGIN, freeze, rewrite_urls, sitemap_locs  # noqa: E402
 
@@ -94,6 +96,7 @@ def test_freeze_writes_pages_and_assets(tmp_path):
     assert locs == [
         f"{PAGES_ORIGIN}/",
         f"{PAGES_ORIGIN}/lab/",
+        f"{PAGES_ORIGIN}/launch/",
         f"{PAGES_ORIGIN}/journal/",
         f"{PAGES_ORIGIN}/work/northline/",
         f"{PAGES_ORIGIN}/work/meridian/",
@@ -113,3 +116,41 @@ def test_freeze_writes_pages_and_assets(tmp_path):
     assert ".site-nav" in css.split("@media print")[1]
     assert ".menu-toggle" in css.split("@media print")[1]
     assert ".contact-form" in css.split("@media print")[1]
+
+
+def test_freeze_keeps_recipe_links_and_self_contained_assets(tmp_path):
+    dest = freeze(tmp_path / "site")
+    home = (dest / "index.html").read_text()
+    case = (dest / "work/northline/index.html").read_text()
+    note = (dest / "journal/ink-and-paper/index.html").read_text()
+    lab = (dest / "lab/index.html").read_text()
+    assert 'href="../../lab/?seed=northline"' in case
+    assert 'href="../../lab/#contrast"' in note
+    assert 'action="/contact"' not in home
+    assert "Your details stay in this browser." in home
+    assert "fonts.googleapis" not in home
+    assert 'href="../css/lab.css"' in lab
+    assert 'src="../js/workspace.js"' in lab
+    for name in ("js/lab.js", "js/workspace.js", "css/lab.css", "img/helix.png",
+                 "img/ripple.png", "fonts/dm-sans-latin-wght-normal.woff2"):
+        assert (dest / name).read_bytes() == (ROOT / "static" / name).read_bytes()
+
+def test_freeze_protects_existing_files_and_rolls_back(tmp_path, monkeypatch):
+    unrelated = tmp_path / "files"
+    unrelated.mkdir()
+    keep = unrelated / "keep.txt"
+    keep.write_text("keep this")
+    with pytest.raises(ValueError):
+        freeze(unrelated)
+    assert keep.read_text() == "keep this"
+
+    dest = freeze(tmp_path / "site")
+    old_home = (dest / "index.html").read_bytes()
+
+    def fail(_dest):
+        raise RuntimeError("feed generation failed")
+
+    monkeypatch.setattr("freeze.write_feed", fail)
+    with pytest.raises(RuntimeError, match="feed generation"):
+        freeze(dest)
+    assert (dest / "index.html").read_bytes() == old_home

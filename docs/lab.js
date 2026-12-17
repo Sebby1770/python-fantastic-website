@@ -92,17 +92,6 @@ function tint(hexColor, amount = 0.15) {
   return mixHex(hexColor, "#ffffff", amount);
 }
 
-function quotePlus(value) {
-  return encodeURIComponent(String(value))
-    .replace(/%20/g, "+")
-    .replace(/[!'()*~]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`)
-    .replace(/%2F/gi, "/");
-}
-
-function labQuery(seed, ratio = "major-third") {
-  return `seed=${quotePlus(seed)}&ratio=${quotePlus(ratio)}`;
-}
-
 function relativeLuminance(color) {
   const [red, green, blue] = hexToRgb(color);
   return 0.2126 * linearize(red) + 0.7152 * linearize(green) + 0.0722 * linearize(blue);
@@ -313,7 +302,11 @@ function typeScale(basePx = 16, ratio = 1.25, steps = 6) {
   }
   const sizes = [];
   for (let index = 0; index < steps; index += 1) {
-    sizes.push(Math.round(basePx * ratio ** index * 100) / 100);
+    // Match Python round(x, 2), including exact half-even ties (e.g. 28.125).
+    const size = basePx * ratio ** index;
+    const hundredths = Math.floor(size * 100);
+    const exactTie = size * 8 % 2 === 1;
+    sizes.push(exactTie && hundredths % 2 === 0 ? hundredths / 100 : Number(size.toFixed(2)));
   }
   return sizes;
 }
@@ -323,376 +316,62 @@ function ratioLabel(name) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function formatPx(size) {
-  return size === Math.floor(size) ? String(Math.floor(size)) : String(size);
-}
-
 async function sha256Bytes(text) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return new Uint8Array(digest);
 }
 
-function setBadge(node, ok, passLabel, failLabel) {
-  if (!node) return;
-  node.textContent = ok ? passLabel : failLabel;
-  node.className = ok ? "aa-pass" : "aa-fail";
-}
-
-function renderPalette(colors) {
-  const cards = document.querySelectorAll("[data-swatch]");
-  colors.forEach((hex, index) => {
-    const card = cards[index];
-    if (!card) return;
-    const ratio = contrastRatio(hex, INK);
-    const chip = card.querySelector("[data-swatch-chip]");
-    const hexNode = card.querySelector("[data-swatch-hex]");
-    const ratioNode = card.querySelector("[data-swatch-ratio]");
-    if (chip) chip.style.background = hex;
-    if (hexNode) hexNode.textContent = hex;
-    const hslNode = card.querySelector("[data-swatch-hsl]");
-    if (hslNode) {
-      const hsl = hexToHsl(hex);
-      hslNode.textContent = `${hsl.h}° ${hsl.s}% ${hsl.l}%`;
-    }
-    if (ratioNode) ratioNode.textContent = ratio.toFixed(2);
-    setBadge(card.querySelector("[data-swatch-aa]"), passesAa(hex, INK), "AA pass", "AA fail");
-    setBadge(card.querySelector("[data-swatch-aaa]"), passesAaa(hex, INK), "AAA pass", "AAA fail");
-    setBadge(
-      card.querySelector("[data-swatch-aa-large]"),
-      passesAa(hex, INK, true),
-      "AA large pass",
-      "AA large fail",
-    );
-    setBadge(
-      card.querySelector("[data-swatch-aaa-large]"),
-      passesAaa(hex, INK, true),
-      "AAA large pass",
-      "AAA large fail",
-    );
-    setBadge(card.querySelector("[data-swatch-ui]"), passesUi(hex, INK), "UI pass", "UI fail");
-  });
-}
-
-function renderPairing(rows) {
-  const body = document.querySelector("[data-pairing-body]");
-  if (!body) return;
-  body.innerHTML = rows
-    .map((pair) => {
-      const aaClass = pair.aa ? "aa-pass" : "aa-fail";
-      const aaaClass = pair.aaa ? "aa-pass" : "aa-fail";
-      return `<tr>
-        <td><span class="pair-chip" style="background: ${pair.fg}"></span>${pair.fg}</td>
-        <td><span class="pair-chip" style="background: ${pair.bg}"></span>${pair.bg}</td>
-        <td>${pair.ratio.toFixed(2)}:1</td>
-        <td><span class="${aaClass}">${pair.aa ? "Pass" : "Fail"}</span></td>
-        <td><span class="${aaaClass}">${pair.aaa ? "Pass" : "Fail"}</span></td>
-      </tr>`;
-    })
-    .join("");
-}
-
-function renderCss(css) {
-  const node = document.querySelector("[data-css-variables]");
-  if (node) node.textContent = css;
-}
-
-function renderScss(scss) {
-  const node = document.querySelector("[data-scss-map]");
-  if (node) node.textContent = scss;
-}
-
-function renderJsonTokens(tokens) {
-  const node = document.querySelector("[data-json-tokens]");
-  if (node) node.textContent = tokens;
-}
-
-function renderTailwind(theme) {
-  const node = document.querySelector("[data-tailwind-theme]");
-  if (node) node.textContent = theme;
-}
-
-function renderPairCallout(root, pair, prefix) {
-  if (!root) return;
-  if (!pair) {
-    root.hidden = true;
-    return;
+function readRecipe(query) {
+  const params = new URLSearchParams(query);
+  const seed = params.get("seed")?.trim() || "asteria";
+  const ratio = params.get("ratio")?.trim();
+  const base = params.get("base");
+  const locks = {};
+  for (const lock of (params.get("locks") || "").split(",")) {
+    if (/^[0-4]:[a-f0-9]{6}$/i.test(lock)) locks[lock[0]] = "#" + lock.slice(2).toLowerCase();
   }
-  root.hidden = false;
-  const aChip = root.querySelector(`[data-${prefix}-a-chip]`);
-  const bChip = root.querySelector(`[data-${prefix}-b-chip]`);
-  const aNode = root.querySelector(`[data-${prefix}-a]`);
-  const bNode = root.querySelector(`[data-${prefix}-b]`);
-  const deltaNode = root.querySelector(`[data-${prefix}-delta]`);
-  const iNode = root.querySelector(`[data-${prefix}-i]`);
-  const jNode = root.querySelector(`[data-${prefix}-j]`);
-  if (aChip) aChip.style.background = pair.a;
-  if (bChip) bChip.style.background = pair.b;
-  if (aNode) aNode.textContent = pair.a;
-  if (bNode) bNode.textContent = pair.b;
-  if (deltaNode) deltaNode.textContent = pair.delta_e.toFixed(1);
-  if (iNode) iNode.textContent = String(pair.i);
-  if (jNode) jNode.textContent = String(pair.j);
-}
-
-function renderClosestPair(pair) {
-  renderPairCallout(document.querySelector("[data-closest-pair]"), pair, "closest");
-}
-
-function renderFarthestPair(pair) {
-  renderPairCallout(document.querySelector("[data-farthest-pair]"), pair, "farthest");
-}
-
-function renderLuminance(colors) {
-  const row = document.querySelector("[data-luminance-row]");
-  if (!row) return;
-  row.innerHTML = colors
-    .map(
-      (color) =>
-        `<div class="luminance-chip"><div class="lab-callout-swatch" style="background: ${color}"></div><p>${color}</p></div>`,
-    )
-    .join("");
-}
-
-function renderSvg(svg) {
-  const preview = document.querySelector("[data-svg-preview]");
-  const source = document.querySelector("[data-svg-strip]");
-  if (preview) preview.innerHTML = svg;
-  if (source) source.textContent = svg;
-}
-
-function renderBestOnInk(best) {
-  const root = document.querySelector("[data-best-on-ink]");
-  if (!root || !best) return;
-  const chip = root.querySelector("[data-best-chip]");
-  const hexNode = root.querySelector("[data-best-hex]");
-  const ratioNode = root.querySelector("[data-best-ratio]");
-  if (chip) chip.style.background = best.hex;
-  if (hexNode) hexNode.textContent = best.hex;
-  if (ratioNode) ratioNode.textContent = best.ratio.toFixed(2);
-  setBadge(root.querySelector("[data-best-aa]"), best.aa, "AA pass", "AA fail");
-  setBadge(root.querySelector("[data-best-aaa]"), best.aaa, "AAA pass", "AAA fail");
-}
-
-function renderBodyPair(pair) {
-  const root = document.querySelector("[data-body-pair]");
-  if (!root) return;
-  if (!pair) {
-    root.hidden = true;
-    return;
-  }
-  root.hidden = false;
-  const preview = root.querySelector("[data-body-preview]");
-  const fgNode = root.querySelector("[data-body-fg]");
-  const bgNode = root.querySelector("[data-body-bg]");
-  const ratioNode = root.querySelector("[data-body-ratio]");
-  if (preview) {
-    preview.style.color = pair.fg;
-    preview.style.background = pair.bg;
-  }
-  if (fgNode) fgNode.textContent = pair.fg;
-  if (bgNode) bgNode.textContent = pair.bg;
-  if (ratioNode) ratioNode.textContent = pair.ratio.toFixed(2);
-  setBadge(root.querySelector("[data-body-aa]"), pair.aa, "AA pass", "AA fail");
-  setBadge(root.querySelector("[data-body-aaa]"), pair.aaa, "AAA pass", "AAA fail");
-}
-
-function swatchIndex(node, fallback) {
-  const value = Number.parseInt(node ? node.value : String(fallback), 10);
-  if (!Number.isFinite(value)) return fallback;
-  return clamp(value, 0, 4);
-}
-
-function renderMixOptions(colors) {
-  const selects = [document.querySelector("[data-mix-a]"), document.querySelector("[data-mix-b]")];
-  selects.forEach((select) => {
-    if (!select) return;
-    const current = select.value;
-    select.innerHTML = colors
-      .map((hex, index) => `<option value="${index}">${index} · ${hex}</option>`)
-      .join("");
-    select.value = current;
-  });
-}
-
-function renderMix(colors) {
-  const root = document.querySelector("[data-mix]");
-  if (!root || !colors.length) return;
-  const a = swatchIndex(root.querySelector("[data-mix-a]"), 0);
-  const b = swatchIndex(root.querySelector("[data-mix-b]"), 1);
-  const tNode = root.querySelector("[data-mix-t]");
-  const t = clamp(Number.parseFloat(tNode ? tNode.value : "0.5") || 0, 0, 1);
-  const hex = mixHex(colors[a], colors[b], t);
-  const ratio = contrastRatio(hex, INK);
-  const chip = root.querySelector("[data-mix-chip]");
-  const hexNode = root.querySelector("[data-mix-hex]");
-  const ratioNode = root.querySelector("[data-mix-ratio]");
-  const tLabel = root.querySelector("[data-mix-t-label]");
-  if (chip) chip.style.background = hex;
-  if (hexNode) hexNode.textContent = hex;
-  if (ratioNode) ratioNode.textContent = ratio.toFixed(2);
-  if (tLabel) tLabel.textContent = t.toFixed(2);
-}
-
-function renderTypeScale(sizes, name) {
-  const heading = document.querySelector("[data-type-heading]");
-  if (heading) heading.textContent = `${ratioLabel(name)} from 16px.`;
-  const root = document.querySelector("[data-type-scale]");
-  if (!root) return;
-  root.innerHTML = sizes
-    .map(
-      (size) =>
-        `<div class="type-row"><span>${formatPx(size)}px</span><p style="font-size: ${size}px">Asteria Studio</p></div>`,
-    )
-    .join("");
-}
-
-function resolveRatio(name) {
-  return TYPE_RATIOS[name] ? name : "major-third";
-}
-
-async function compose(seed, ratioName) {
-  const digest = await sha256Bytes(seed);
-  const colors = paletteFromDigest(digest);
-  const ratioKey = resolveRatio(ratioName);
-  renderPalette(colors);
-  renderPairing(pairingTable(colors));
-  renderBestOnInk(bestOnInk(colors));
-  renderBodyPair(recommendBody(colors));
-  renderCss(cssVariables(colors));
-  renderScss(scssMap(colors));
-  renderJsonTokens(jsonTokens(colors));
-  renderTailwind(tailwindTheme(colors));
-  renderSvg(svgStrip(colors));
-  renderClosestPair(closestPair(colors));
-  renderFarthestPair(farthestPair(colors));
-  renderLuminance(sortByLuminance(colors));
-  renderMixOptions(colors);
-  renderMix(colors);
-  renderTypeScale(typeScale(16, TYPE_RATIOS[ratioKey], 6), ratioKey);
-}
-
-function bindCopyButton(button, source) {
-  if (!button || !source) return;
-  button.addEventListener("click", async () => {
-    const text = source.textContent || "";
-    try {
-      await navigator.clipboard.writeText(text);
-      button.textContent = "Copied";
-      window.setTimeout(() => {
-        button.textContent = "Copy";
-      }, 1600);
-    } catch {
-      button.textContent = "Copy failed";
-      window.setTimeout(() => {
-        button.textContent = "Copy";
-      }, 1600);
-    }
-  });
-}
-
-function initCopyButtons() {
-  bindCopyButton(document.querySelector("[data-copy-css]"), document.querySelector("[data-css-variables]"));
-  bindCopyButton(document.querySelector("[data-copy-scss]"), document.querySelector("[data-scss-map]"));
-  bindCopyButton(document.querySelector("[data-copy-json]"), document.querySelector("[data-json-tokens]"));
-  bindCopyButton(document.querySelector("[data-copy-tailwind]"), document.querySelector("[data-tailwind-theme]"));
-  bindCopyButton(document.querySelector("[data-copy-svg]"), document.querySelector("[data-svg-strip]"));
-}
-
-function initCopyLabLink() {
-  const button = document.querySelector("[data-copy-lab-link]");
-  const input = document.querySelector("[data-lab-seed]");
-  const ratioSelect = document.querySelector("[data-lab-ratio]");
-  if (!button) return;
-  button.addEventListener("click", async () => {
-    const seed = (input?.value || "").trim() || "asteria";
-    const ratioName = resolveRatio(ratioSelect ? ratioSelect.value : "major-third");
-    const text = `${window.location.origin}${window.location.pathname}?${labQuery(seed, ratioName)}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      button.textContent = "Copied";
-      window.setTimeout(() => {
-        button.textContent = "Copy lab link";
-      }, 1600);
-    } catch {
-      button.textContent = "Copy failed";
-      window.setTimeout(() => {
-        button.textContent = "Copy lab link";
-      }, 1600);
-    }
-  });
-}
-
-function colorsFromDom() {
-  return Array.from(document.querySelectorAll("[data-swatch-hex]"))
-    .map((node) => (node.textContent || "").trim())
-    .filter(Boolean);
-}
-
-function initMix() {
-  const root = document.querySelector("[data-mix]");
-  if (!root) return;
-  const update = () => {
-    const colors = colorsFromDom();
-    if (colors.length) renderMix(colors);
+  const pair = params.get("pair");
+  const parts = (params.get("mix") || "").split(",").map((s) => s.trim());
+  const amount = parts[2] ?? "0.5";
+  const valid = [2, 3].includes(parts.length) &&
+    parts.slice(0, 2).every((part) => /^[0-4]$/.test(part)) &&
+    /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(amount) && Number.isFinite(Number(amount));
+  return {
+    seed, locks,
+    base: /^(1[2-9]|2[0-4])$/.test(base) ? Number(base) : 16,
+    ratio: Object.hasOwn(TYPE_RATIOS, ratio) ? ratio : "major-third",
+    pair: /^[0-6],[0-6]$/.test(pair) ? pair.split(",").map(Number) : null,
+    mix: valid ? [Number(parts[0]), Number(parts[1]), clamp(Number(amount), 0, 1)] : [0, 1, .5],
   };
-  root.addEventListener("input", update);
-  root.addEventListener("change", update);
 }
 
-function initLab() {
-  initCopyButtons();
-  initCopyLabLink();
-  initMix();
-
-  const form = document.querySelector("[data-lab-form]");
-  const input = document.querySelector("[data-lab-seed]");
-  const ratioSelect = document.querySelector("[data-lab-ratio]");
-  if (!form || !input || !window.crypto?.subtle) return;
-
-  const params = new URLSearchParams(window.location.search);
-  const fromUrl = params.get("seed");
-  if (fromUrl && !input.value) {
-    input.value = fromUrl;
-  }
-  const ratioFromUrl = params.get("ratio");
-  if (ratioSelect && ratioFromUrl && TYPE_RATIOS[ratioFromUrl]) {
-    ratioSelect.value = ratioFromUrl;
-  }
-
-  const currentRatio = () => resolveRatio(ratioSelect ? ratioSelect.value : "major-third");
-
-  const run = () => {
-    const seed = input.value.trim() || "asteria";
-    compose(seed, currentRatio());
-  };
-
-  const syncUrl = (seed, ratioName) => {
-    const url = new URL(window.location.href);
-    url.searchParams.set("seed", seed);
-    url.searchParams.set("ratio", ratioName);
-    window.history.replaceState({}, "", url);
-  };
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const seed = input.value.trim() || "asteria";
-    input.value = seed;
-    const ratioName = currentRatio();
-    if (ratioSelect) ratioSelect.value = ratioName;
-    syncUrl(seed, ratioName);
-    compose(seed, ratioName);
-  });
-
-  input.addEventListener("input", run);
-  if (ratioSelect) {
-    ratioSelect.addEventListener("change", () => {
-      const seed = input.value.trim() || "asteria";
-      const ratioName = currentRatio();
-      syncUrl(seed, ratioName);
-      compose(seed, ratioName);
-    });
-  }
-  run();
+function recipeQuery({ seed, ratio, base, locks, pair, mix }) {
+  const params = new URLSearchParams({ seed, ratio, base, mix: mix.join(",") });
+  if (pair) params.set("pair", pair.join(","));
+  const pins = Object.entries(locks).map(([i, hex]) => i + ":" + hex.slice(1));
+  if (pins.length) params.set("locks", pins.join(","));
+  return params.toString();
 }
 
-initLab();
+async function composeRecipe(recipe) {
+  const { seed, ratio, base, locks } = recipe;
+  const palette = paletteFromDigest(await sha256Bytes(seed)).map((hex, i) => locks[i] || hex);
+  const scale = typeScale(base, TYPE_RATIOS[ratio]);
+  const colors = [...palette, INK, "#ffffff"];
+  const best = bestOnInk(palette);
+  const pair = recipe.pair || [5, palette.indexOf(best.hex)];
+  const [fg, bg] = pair.map((i) => colors[i]);
+  return { palette, colors, best, pair, fg, bg, scale, score: contrastRatio(fg, bg) };
+}
+
+function themeTokens({ palette, scale, fg, bg }) {
+  return [
+    ":root {",
+    ...palette.map((hex, i) => `  --studio-${i + 1}: ${hex};`),
+    `  --studio-ink: ${INK};`,
+    `  --studio-text: ${fg};`,
+    `  --studio-paper: ${bg};`,
+    ...scale.map((px, i) => `  --studio-type-${i}: ${px}px;`),
+    "}",
+  ].join("\n");
+}

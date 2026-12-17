@@ -1,0 +1,171 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Design a product identity and export a working landing page, social card and vector artwork. Everything runs in your browser.">
+    <title>Launch kit — Asteria Studio</title>
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <link rel="stylesheet" href="../css/launch.css">
+
+  </head>
+  <body id="start">
+    <a class="skip" href="#top">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Asteria Studio home">
+        <img width="32" height="32" alt="" src="../img/favicon.svg">Asteria Studio
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../journal/">Journal</a>
+        <a href="../lab/">Studio Lab</a>
+        <a href="../launch/" aria-current="page">Launch kit</a>
+        <a class="button" href="../index.html#contact">Start a project <svg class="arrow up-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
+      </nav>
+    </header>
+    <main id="top" tabindex="-1">
+  <section class="kit" data-kit>
+    <header class="kit-header">
+      <div>
+        <h1>Launch <em>kit</em></h1>
+        <p>A landing page, logo and social card built from your pitch.</p>
+      </div>
+      <div class="kit-actions">
+        <button class="text-link" type="button" data-open>Open project <svg class="arrow up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+        <input data-import type="file" accept=".json,application/json" hidden>
+        <button class="button primary" type="button" data-zip disabled>Download kit <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+      </div>
+    </header>
+    <noscript>Enable JavaScript to design and download a launch kit.</noscript>
+    <p role="status" data-feedback></p>
+    <div class="workbench">
+      <div class="controls">
+        <label>Product name<input data-copy="name" maxlength="32" required autocomplete="off"></label>
+        <label>Headline<textarea data-copy="headline" maxlength="72" rows="2" required></textarea></label>
+        <fieldset>
+          <legend>Art direction</legend>
+          <div class="directions">
+
+              <button data-style="bloom" aria-pressed="false"><span></span>Bloom</button>
+
+              <button data-style="orbit" aria-pressed="false"><span></span>Orbit</button>
+
+              <button data-style="wave" aria-pressed="false"><span></span>Wave</button>
+
+          </div>
+          <div class="variant-row">
+            <span class="label" data-variant></span>
+            <button data-prev class="icon" aria-label="Previous variation"><svg class="arrow left" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+            <button data-next class="icon" aria-label="Next variation"><svg class="arrow right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Palette</legend>
+          <div class="palette" data-colors></div>
+          <div class="palette-actions">
+            <button data-shuffle>Shuffle colors</button>
+            <a data-lab-return href="../lab/">Edit in Lab <svg class="arrow up-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
+          </div>
+        </fieldset>
+        <details data-more>
+          <summary>Page copy &amp; link</summary>
+          <label>Description<textarea data-copy="description" maxlength="180" rows="4"></textarea></label>
+          <label>Button label<input data-copy="cta" maxlength="32"></label>
+          <label>Button destination<input data-copy="href" type="text" maxlength="512" placeholder="https://, localhost or mailto:" autocomplete="off"></label>
+          <p data-link-note></p>
+        </details>
+        <button class="reset" data-reset-kit>Reset to example</button>
+      </div>
+      <div class="preview-column">
+        <div class="views" aria-label="Preview format" role="group">
+
+            <button data-view="site" aria-pressed="true">Desktop</button>
+
+            <button data-view="mobile" aria-pressed="false">Mobile</button>
+
+            <button data-view="card" aria-pressed="false">Social</button>
+
+            <button data-view="sheet" aria-pressed="false">Brand sheet</button>
+
+            <button data-view="logo" aria-pressed="false">Logo</button>
+
+            <button data-view="icon" aria-pressed="false">Icon</button>
+
+        </div>
+        <div class="stage" data-stage>
+          <iframe title="Landing page preview" sandbox="" tabindex="-1" data-page></iframe>
+          <img hidden data-graphic alt="">
+        </div>
+        <div class="stage-info">
+          <p data-contrast></p>
+          <button data-asset disabled class="text-link">Download HTML <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+        </div>
+        <button data-check hidden></button>
+        <details class="files">
+          <summary>Inside the download</summary>
+          <p>Unzip the kit and open <strong>index.html</strong> in a browser. Reopen <strong>project.json</strong> here to edit your design.</p>
+          <div class="asset-list">
+
+            <button data-file="index.html">index.html <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="social.png">social.png <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="social.svg">social.svg <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="identity.svg">identity.svg <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="logo.svg">logo.svg <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="mark.svg">mark.svg <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="artwork.svg">artwork.svg <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="favicon.svg">favicon.svg <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="tokens.css">tokens.css <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+            <button data-file="project.json">project.json <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+    <footer class="site-footer">
+      <a class="brand" href="../index.html">
+        <img width="32" height="32" alt="" src="../img/favicon.svg">Asteria Studio
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+
+          <a href="../work/northline/">Northline</a>
+
+          <a href="../work/meridian/">Meridian</a>
+
+          <a href="../work/cobalt-room/">Cobalt Room</a>
+
+        <a href="../lab/">Studio Lab</a>
+        <a href="../journal/">Journal</a>
+        <a href="#start">Back to top <svg class="arrow up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
+      </nav>
+    </footer>
+    <script src="../js/main.js" defer></script>
+
+
+    <script src="../js/lab.js" defer></script>
+
+    <script src="../js/kit.js" defer></script>
+
+    <script src="../js/archive.js" defer></script>
+
+    <script src="../js/launch.js" defer></script>
+
+
+  </body>
+</html>

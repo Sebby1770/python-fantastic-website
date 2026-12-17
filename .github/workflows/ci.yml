@@ -15,7 +15,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Install
         run: pip install -r requirements.txt
       - name: Test
         run: pytest
+      - name: Check browser scripts and frozen pages
+        run: |
+          for script in static/js/*.js; do node --check "$script"; done
+          python scripts/freeze.py
+          git diff --exit-code -- docs
+          test -z "$(git ls-files --others --exclude-standard docs)"

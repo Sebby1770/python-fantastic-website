@@ -1,59 +1,91 @@
 # Asteria Studio
 
-A polished Python-powered website built with Flask, responsive HTML/CSS, a working contact endpoint, local generated PNG assets, and route tests.
+A Flask design studio that turns a product pitch into a working launch page, a visual identity and a social card. The project ships with a standalone static build in [docs/](docs/). Both editions use the same templates, local fonts and artwork.
 
-Version 2.5 adds UI (3:1) contrast, farthest-pair CIE76, luminance order, and a copyable SVG strip on Studio Lab (on top of HSL, closest pair, JSON/Tailwind tokens, mix/shade/tint, lab links, and a frozen journal RSS feed).
+![Asteria Studio homepage with an orange radial paper sculpture](screenshots/studio.png)
 
-Live: [https://sebby1770.github.io/python-fantastic-website/](https://sebby1770.github.io/python-fantastic-website/)
+## Try it locally
 
-## Run locally
+Use Python 3.11 or later. The artwork is already generated.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/make_assets.py
+python -m pip install -r requirements.txt
 flask --app app run --debug
 ```
 
-Then open `http://127.0.0.1:5000`.
+Open [the studio](http://127.0.0.1:5000/) and cycle through the three paper sculptures. Each case study links to the palette used to draw its artwork. The [journal](http://127.0.0.1:5000/journal) links directly to the relevant tools.
 
-- Home: `/`
-- Studio Lab: `/lab` (optional `?seed=` and `?ratio=` — `minor-third`, `major-third`, `perfect-fourth`, `perfect-fifth`)
-- Lab JSON: `/lab.json?seed=` (optional `ratio`, optional `mix=a,b,t` with indexes 0–4; includes `tokens`, `tailwind`, `closest`, `farthest`, `luminance`, `svg`)
-- Journal: `/journal`, `/journal/ink-and-paper`, `/journal/a-scale-you-can-hear` (RSS at the frozen `feed.xml`)
-- Case studies: `/work/northline`, `/work/meridian`, `/work/cobalt-room`
-- Health: `/health`
+## Build a launch kit
 
-## Test
+![Launch kit editor showing a procedural product identity and landing page](screenshots/launch-kit.png)
+
+1. Open [Launch kit](http://127.0.0.1:5000/launch) or choose **Build launch kit** in Studio Lab to use the current palette, locked colors, type scale and text pairing.
+2. Enter a product name and headline. Pick Bloom, Orbit or Wave, then use the arrows to explore variations. The name and variation number determine the geometry. Color changes preserve the geometry.
+3. Use **Edit in Lab** to adjust colors and type, then return via **Build launch kit**. If the chosen pairing falls below 4.5:1, the generator searches lighter and darker text colors and uses the closer passing option by CIE76 distance. The editor flags any correction and leaves your original recipe intact.
+4. Open **Page copy & link** to replace the sample description and email address. Set an HTTPS or mailto destination, or clear the button label to omit the action. For local demos, HTTP links to 127.0.0.1, localhost and [::1] are supported. The preview keeps links inactive. The downloaded page uses your real destination.
+5. Review desktop, mobile, social, brand sheet, logo and icon previews. **Download kit** produces one ZIP. Expand **Inside the download** to save individual files.
+
+| Export | How to use it |
+| --- | --- |
+| `index.html` | Open this self-contained responsive page directly in a browser. The CSS, SVG artwork and favicon are embedded. |
+| `social.png`, `social.svg` | Share the 1200 × 630 PNG or edit the original vector card. |
+| `identity.svg` | Give your team the brand sheet with colors, six type sizes and text contrast. |
+| `logo.svg`, `mark.svg`, `artwork.svg`, `favicon.svg` | Reuse the wordmark, symbol, hero graphic and icon independently. |
+| `tokens.css` | Apply the generated CSS variables to another page. |
+| `project.json` | Choose **Open project** in the editor to restore the copy, art direction, variation and Lab recipe. |
+
+The editor runs in a modern browser with JavaScript and HTTPS or localhost. It keeps a draft in session storage when available. Download the project file to keep your work after closing the tab. The project file includes your copy and destination URL. Exports use system fonts and work without Asteria or a build step.
+
+## Studio Lab
+
+1. Open [a sample recipe](http://127.0.0.1:5000/lab?seed=meridian&base=18&ratio=perfect-fourth&locks=1:ae5031&mix=0,4,0.35&pair=5,3). Change a phrase to generate five colors, or use **Shuffle**. A seed always produces the same starting palette.
+2. Select a hex code to copy it. Use the pencil to edit a color or the lock to hold it while regenerating the others. Unlocking a swatch restores the current seed’s original color.
+3. Try a foreground and background on the type specimen. Check the contrast report, mix colors or test your own headline at six sizes.
+4. Download the full CSS theme with numbered colors, ink, foreground, background and six type sizes. Separate CSS, SCSS, JSON, Tailwind and SVG exports are available for colors alone.
+5. **Save palette** keeps up to 30 recipes in this browser. **Copy lab link** shares the seed, locks, type settings, contrast selection and mixer settings. Custom preview text stays on the page. Shared URLs can expose the seed in browser history or server logs.
+
+The interactive lab uses Web Crypto. Use HTTPS or localhost and enable JavaScript. Flask can also render submitted seeds, base sizes and ratios without JavaScript.
+
+### Flask API
+
+`GET /lab` and `GET /lab.json` accept the same recipe parameters.
+
+| Parameter | Example | Meaning |
+| --- | --- | --- |
+| `seed` | `meridian` | Phrase hashed with SHA-256. Defaults to `asteria`. |
+| `ratio` | `perfect-fourth` | `minor-third`, `major-third` (default), `perfect-fourth` or `perfect-fifth`. |
+| `base` | `18` | Integer size from 12 to 24 pixels. Defaults to 16. |
+| `locks` | `0:315866,3:ffe0ad` | Zero-based palette slots and six hex digits. |
+| `pair` | `5,3` | Foreground and background slots. Ink is 5 and white is 6. |
+| `mix` | `0,4,0.35` | Two palette slots and an optional blend fraction from 0 to 1. |
+
+Append `detail=full` on the JSON route to include `recipe` with the resolved scale, locks, pair indexes, contrast score, mix and full CSS theme. The original `query` property contains only seed and ratio for compatibility. `GET /health` returns the service status.
+
+### Project briefs
+
+The form downloads a plain-text brief. Flask validates the name, email and project note through `POST /contact`. The static site prepares the file in the browser. Neither edition stores briefs or sends email.
+
+Flask limits contact requests to eight per client address per ten minutes in each process. The application uses the connection address. Configure trusted proxy handling at deployment if your hosting stack places a proxy in front of Flask.
+
+## Test and build
 
 ```bash
-pytest
-```
-
-## GitHub Pages freeze
-
-Render the site into `docs/` with relative asset paths (needed for project Pages):
-
-```bash
+python -m pytest -q
 python scripts/freeze.py
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-That writes `docs/index.html`, `docs/lab/`, `docs/journal/`, `docs/work/<slug>/`, copies `css/`, `js/`, and `img/`, and adds `docs/.nojekyll`, `docs/sitemap.xml`, `docs/robots.txt`, and `docs/feed.xml`. Studio Lab on Pages is driven by `docs/js/lab.js` (and `docs/lab.js`), which mirrors `studio.py` (SHA-256 seed, the same HSL palette, WCAG AA/AAA/UI, mix/shade/tint, CIE76 closest and farthest pairs, luminance order, SVG strip, pairings, CSS/SCSS/JSON/Tailwind tokens, best-on-ink, and named type ratios). `/lab.json` is a live Flask route and is not frozen.
+Open [the static preview](http://127.0.0.1:8000/). The build writes relative asset and route paths, a sitemap, a robots file and a journal RSS feed. The JSON API and health route require Flask. The [Pages address](https://sebby1770.github.io/python-fantastic-website/) is configured in `scripts/freeze.py`.
 
-The Pages site is served from `https://sebby1770.github.io/python-fantastic-website/`. Contact POST still requires the Flask app; the static freeze is the marketing site.
+With Node.js 22 installed, pytest compares the browser and Python engines across every supported scale and a range of shared URLs. CI also checks JavaScript syntax and detects stale generated files. After template, asset or content edits, rebuild `docs/` before committing.
 
-## Project structure
+## Source
 
-```text
-app.py                 Flask application factory and routes
-studio.py              Palette, mix/shade/tint, CIE76, HSL, luminance, SVG, pairings, CSS/SCSS/JSON/Tailwind tokens, and type-scale tools
-templates/             Home, lab, journal, case study, and 404 templates
-static/css/styles.css  Responsive visual system
-static/js/main.js      Navigation and contact form behavior
-static/js/lab.js       Client-side Studio Lab (matches studio.py)
-scripts/make_assets.py Local PNG asset generator
-scripts/freeze.py      Static export into docs/
-tests/                 Route, lab, and freeze tests
-docs/                  Frozen GitHub Pages site
-```
+- `app.py` contains the Flask routes, project descriptions, journal and form validation.
+- `studio.py` and `static/js/lab.js` handle the palette, WCAG contrast, CIE76 distances, mixes, type scales and exports. `static/js/workspace.js` handles interactions and browser storage.
+- `static/js/kit.js` draws the identity and formats the standalone page. `launch.js` manages drafts, previews, imports and PNG rendering. `archive.js` assembles the ZIP locally.
+- `templates/` and `static/css/` provide layouts, responsive styles, reduced motion and print styles.
+- `python scripts/make_assets.py` redraws the three paper studies and three project prints with the Python standard library. The renderer projects overlapping elliptical sheets into a depth buffer. Each project print uses colors from its own seed.
+- The bundled Latin subsets of DM Sans and Newsreader come from Fontsource. Their SIL Open Font Licenses are in [static/fonts/](static/fonts/).

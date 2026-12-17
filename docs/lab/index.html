@@ -1,667 +1,541 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Compose a deterministic five-color palette from a seed, check WCAG AA and AAA contrast, export CSS and SCSS tokens, and preview a modular type scale.">
+    <meta name="description" content="Compose a five-color palette from a seed, preview a modular type scale, check contrast and export your theme.">
     <title>Studio Lab — Asteria Studio</title>
     <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preload" href="../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.css">
-    
+
+    <link rel="stylesheet" href="../css/lab.css">
+
   </head>
-  <body>
+  <body id="start">
+    <a class="skip" href="#top">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="../index.html" aria-label="Asteria Studio home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Asteria Studio</span>
+        <img width="32" height="32" alt="" src="../img/favicon.svg">Asteria Studio
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Open navigation</span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../index.html#work">Work</a>
-        
-          <a class="nav-case" href="../work/northline/">Northline</a>
-        
-          <a class="nav-case" href="../work/meridian/">Meridian</a>
-        
-          <a class="nav-case" href="../work/cobalt-room/">Cobalt Room</a>
-        
-        <a href="../lab/" aria-current="page">Lab</a>
-        <a href="../journal/">Journal</a>
         <a href="../index.html#services">Services</a>
-        <a href="../index.html#process">Process</a>
-        <a class="nav-action" href="../index.html#contact">Start</a>
+        <a href="../journal/">Journal</a>
+        <a href="../lab/" aria-current="page">Studio Lab</a>
+        <a href="../launch/">Launch kit</a>
+        <a class="button" href="../index.html#contact">Start a project <svg class="arrow up-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
       </nav>
     </header>
+    <main id="top" tabindex="-1">
+  <section class="lab" data-lab>
+    <header class="lab-header">
+      <div>
+        <h1>Studio <em>Lab</em></h1>
+        <p>Turn a phrase into a palette and a type scale.</p>
+      </div>
+      <div class="tools interactive">
+        <button class="text-link" type="button" data-copy-lab-link>Copy lab link <svg class="arrow up-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+        <button class="button" data-save>Save palette</button>
+        <button class="button" data-show-saved>Saved (<span data-count>0</span>)</button>
+        <a class="button primary" href="../launch/" data-launch>Build launch kit <svg class="arrow up-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
+      </div>
+    </header>
+    <dialog aria-labelledby="saved-title">
+      <div class="section-heading">
+        <h2 id="saved-title">Saved palettes</h2>
+        <button class="icon" aria-label="Close saved palettes" data-close>×</button>
+      </div>
+      <p>Saved in this browser. Copy a lab link to share a palette.</p>
+      <div data-saved></div>
+    </dialog>
+    <div role="status" data-status></div>
+    <noscript><p>Enable JavaScript to create palettes and open shared links.</p></noscript>
 
-    <main id="top">
-      
-      <section class="page-hero" aria-label="Studio Lab">
-        <div class="hero-content">
-          <p class="eyebrow">Studio Lab</p>
-          <h1>Color and type, from a seed.</h1>
-          <p class="hero-copy">
-            Hash a phrase into five studio colors, mix two swatches, measure AA, AAA, and UI (3:1)
-            against ink <span data-ink>#101418</span>, call out the closest and farthest CIE76
-            pairs and the best on ink, sort by luminance, recommend a body pair, export CSS, SCSS,
-            JSON, Tailwind, and SVG, and read a modular scale from 16px.
-          </p>
-        </div>
-      </section>
+    <form class="lab-form" action="../lab/" method="get" data-lab-form>
+      <label>Seed phrase
+        <input name="seed" value="asteria" type="text" autocomplete="off" placeholder="asteria">
+      </label>
+      <label>Type ratio
+        <select name="ratio">
 
-      <section class="section lab-section" data-lab>
-        <div class="lab-layout">
-          <form class="contact-form lab-form" method="get" action="../lab/" data-lab-form>
-            <label>
-              Seed
-              <input name="seed" type="text" value="asteria" autocomplete="off" data-lab-seed>
+          <option value="minor-third">Minor third · 1.2</option>
+
+          <option value="major-third" selected>Major third · 1.25</option>
+
+          <option value="perfect-fourth">Perfect fourth · 1.333</option>
+
+          <option value="perfect-fifth">Perfect fifth · 1.5</option>
+
+        </select>
+      </label>
+      <label>Base size
+        <select name="base">
+          <option value="12">12px</option><option value="13">13px</option><option value="14">14px</option><option value="15">15px</option><option value="16" selected>16px</option><option value="17">17px</option><option value="18">18px</option><option value="19">19px</option><option value="20">20px</option><option value="21">21px</option><option value="22">22px</option><option value="23">23px</option><option value="24">24px</option>
+        </select>
+      </label>
+      <button class="button primary interactive" type="button" data-shuffle>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6h3c5 0 9 12 14 12h3m-4-4 4 4-4 4M2 18h3c2 0 3-1 5-3.5M14 9c2-2 3-3 5-3h3m-4-4 4 4-4 4"/></svg>
+        Shuffle
+      </button>
+
+    </form>
+    <div class="swatches">
+
+        <article data-swatch style="background: #66381f; color: #fff">
+          <div class="swatch-actions">
+            <span>01</span>
+            <label class="interactive" title="Edit color">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 21 1-5L17 3l4 4L8 20zM14 6l4 4"/></svg>
+              <input type="color" aria-label="Edit swatch 1" value="#66381f">
             </label>
-            <label>
-              Ratio
-              <select name="ratio" data-lab-ratio>
-                
-                  <option value="minor-third">minor third (1.2)</option>
-                
-                  <option value="major-third" selected>major third (1.25)</option>
-                
-                  <option value="perfect-fourth">perfect fourth (1.333)</option>
-                
-                  <option value="perfect-fifth">perfect fifth (1.5)</option>
-                
-              </select>
+            <button class="interactive" aria-label="Lock swatch 1" aria-pressed="false" data-lock>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+              </svg>
+            </button>
+          </div>
+          <button data-swatch-hex title="Copy hex">#66381f</button>
+          <span data-hsl>21° 53% 26%</span>
+        </article>
+
+        <article data-swatch style="background: #a76538; color: #fff">
+          <div class="swatch-actions">
+            <span>02</span>
+            <label class="interactive" title="Edit color">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 21 1-5L17 3l4 4L8 20zM14 6l4 4"/></svg>
+              <input type="color" aria-label="Edit swatch 2" value="#a76538">
             </label>
-            <button class="button button-primary" type="submit">Compose palette</button>
-            <button class="button button-paper" type="button" data-copy-lab-link>Copy lab link</button>
-            <p class="form-status">SHA-256 of the seed. Same phrase, same five colors.</p>
-          </form>
-
-          <div>
-            <div class="section-heading">
-              <p class="eyebrow">Palette</p>
-              <h2>Swatches against ink.</h2>
-            </div>
-            <div class="swatch-grid" data-swatch-grid>
-              
-                <article class="swatch" data-swatch>
-                  <div class="swatch-chip" data-swatch-chip style="background: #66381f"></div>
-                  <div class="swatch-body">
-                    <p data-swatch-hex>#66381f</p>
-                    <p data-swatch-hsl>21° 53% 26%</p>
-                    <h3><span data-swatch-ratio>1.89</span>:1 vs ink</h3>
-                    <div class="swatch-badges">
-                      <span class="aa-fail" data-swatch-aa>
-                        AA fail
-                      </span>
-                      <span class="aa-fail" data-swatch-aaa>
-                        AAA fail
-                      </span>
-                      <span class="aa-fail" data-swatch-aa-large>
-                        AA large fail
-                      </span>
-                      <span class="aa-fail" data-swatch-aaa-large>
-                        AAA large fail
-                      </span>
-                      <span class="aa-fail" data-swatch-ui>
-                        UI fail
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              
-                <article class="swatch" data-swatch>
-                  <div class="swatch-chip" data-swatch-chip style="background: #a76538"></div>
-                  <div class="swatch-body">
-                    <p data-swatch-hex>#a76538</p>
-                    <p data-swatch-hsl>24° 50% 44%</p>
-                    <h3><span data-swatch-ratio>4.02</span>:1 vs ink</h3>
-                    <div class="swatch-badges">
-                      <span class="aa-fail" data-swatch-aa>
-                        AA fail
-                      </span>
-                      <span class="aa-fail" data-swatch-aaa>
-                        AAA fail
-                      </span>
-                      <span class="aa-pass" data-swatch-aa-large>
-                        AA large pass
-                      </span>
-                      <span class="aa-fail" data-swatch-aaa-large>
-                        AAA large fail
-                      </span>
-                      <span class="aa-pass" data-swatch-ui>
-                        UI pass
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              
-                <article class="swatch" data-swatch>
-                  <div class="swatch-chip" data-swatch-chip style="background: #a9be5c"></div>
-                  <div class="swatch-body">
-                    <p data-swatch-hex>#a9be5c</p>
-                    <p data-swatch-hsl>73° 43% 55%</p>
-                    <h3><span data-swatch-ratio>8.99</span>:1 vs ink</h3>
-                    <div class="swatch-badges">
-                      <span class="aa-pass" data-swatch-aa>
-                        AA pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aaa>
-                        AAA pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aa-large>
-                        AA large pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aaa-large>
-                        AAA large pass
-                      </span>
-                      <span class="aa-pass" data-swatch-ui>
-                        UI pass
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              
-                <article class="swatch" data-swatch>
-                  <div class="swatch-chip" data-swatch-chip style="background: #83d1db"></div>
-                  <div class="swatch-body">
-                    <p data-swatch-hex>#83d1db</p>
-                    <p data-swatch-hsl>187° 55% 69%</p>
-                    <h3><span data-swatch-ratio>10.67</span>:1 vs ink</h3>
-                    <div class="swatch-badges">
-                      <span class="aa-pass" data-swatch-aa>
-                        AA pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aaa>
-                        AAA pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aa-large>
-                        AA large pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aaa-large>
-                        AAA large pass
-                      </span>
-                      <span class="aa-pass" data-swatch-ui>
-                        UI pass
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              
-                <article class="swatch" data-swatch>
-                  <div class="swatch-chip" data-swatch-chip style="background: #a4b0d9"></div>
-                  <div class="swatch-body">
-                    <p data-swatch-hex>#a4b0d9</p>
-                    <p data-swatch-hsl>226° 41% 75%</p>
-                    <h3><span data-swatch-ratio>8.62</span>:1 vs ink</h3>
-                    <div class="swatch-badges">
-                      <span class="aa-pass" data-swatch-aa>
-                        AA pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aaa>
-                        AAA pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aa-large>
-                        AA large pass
-                      </span>
-                      <span class="aa-pass" data-swatch-aaa-large>
-                        AAA large pass
-                      </span>
-                      <span class="aa-pass" data-swatch-ui>
-                        UI pass
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              
-            </div>
-
-            <article class="lab-mix" data-mix>
-              <div class="section-heading">
-                <p class="eyebrow">Mix</p>
-                <h2>A color between two swatches.</h2>
-              </div>
-              <div class="lab-mix-controls">
-                <label>
-                  From
-                  <select data-mix-a>
-                    
-                      <option value="0" selected>0 · #66381f</option>
-                    
-                      <option value="1">1 · #a76538</option>
-                    
-                      <option value="2">2 · #a9be5c</option>
-                    
-                      <option value="3">3 · #83d1db</option>
-                    
-                      <option value="4">4 · #a4b0d9</option>
-                    
-                  </select>
-                </label>
-                <label>
-                  To
-                  <select data-mix-b>
-                    
-                      <option value="0">0 · #66381f</option>
-                    
-                      <option value="1" selected>1 · #a76538</option>
-                    
-                      <option value="2">2 · #a9be5c</option>
-                    
-                      <option value="3">3 · #83d1db</option>
-                    
-                      <option value="4">4 · #a4b0d9</option>
-                    
-                  </select>
-                </label>
-                <label>
-                  <span class="lab-mix-t">t <span data-mix-t-label>0.50</span></span>
-                  <input type="range" min="0" max="1" step="0.01" value="0.5" data-mix-t>
-                </label>
-              </div>
-              <div class="lab-mix-result">
-                <div class="lab-callout-swatch" data-mix-chip style="background: #874f2c"></div>
-                <p data-mix-hex>#874f2c</p>
-                <h3><span data-mix-ratio>2.81</span>:1 vs ink</h3>
-              </div>
-            </article>
-
-            <div class="lab-callouts">
-              <article class="lab-callout" data-best-on-ink>
-                <p class="eyebrow">Best on ink</p>
-                <div class="lab-callout-swatch" data-best-chip style="background: #83d1db"></div>
-                <p data-best-hex>#83d1db</p>
-                <h3><span data-best-ratio>10.67</span>:1 vs ink</h3>
-                <div class="swatch-badges">
-                  <span class="aa-pass" data-best-aa>
-                    AA pass
-                  </span>
-                  <span class="aa-pass" data-best-aaa>
-                    AAA pass
-                  </span>
-                </div>
-              </article>
-              <article class="lab-callout" data-closest-pair>
-                <p class="eyebrow">Closest pair</p>
-                <div class="closest-chips">
-                  <div class="lab-callout-swatch" data-closest-a-chip style="background: #66381f"></div>
-                  <div class="lab-callout-swatch" data-closest-b-chip style="background: #a76538"></div>
-                </div>
-                <p>
-                  <span data-closest-a>#66381f</span>
-                  ·
-                  <span data-closest-b>#a76538</span>
-                </p>
-                <h3>ΔE <span data-closest-delta>24.2</span></h3>
-                <p class="closest-index">swatches <span data-closest-i>0</span> and <span data-closest-j>1</span></p>
-              </article>
-              <article class="lab-callout" data-farthest-pair>
-                <p class="eyebrow">Farthest pair</p>
-                <div class="closest-chips">
-                  <div class="lab-callout-swatch" data-farthest-a-chip style="background: #66381f"></div>
-                  <div class="lab-callout-swatch" data-farthest-b-chip style="background: #83d1db"></div>
-                </div>
-                <p>
-                  <span data-farthest-a>#66381f</span>
-                  ·
-                  <span data-farthest-b>#83d1db</span>
-                </p>
-                <h3>ΔE <span data-farthest-delta>73.9</span></h3>
-                <p class="closest-index">swatches <span data-farthest-i>0</span> and <span data-farthest-j>3</span></p>
-              </article>
-              <article class="lab-callout" data-body-pair hidden>
-                <p class="eyebrow">Body pair</p>
-                <div
-                  class="body-preview"
-                  data-body-preview
-                  
-                >
-                  A line of body copy on the next swatch.
-                </div>
-                <p>
-                  <span data-body-fg></span>
-                  on
-                  <span data-body-bg></span>
-                </p>
-                <h3><span data-body-ratio></span>:1</h3>
-                <div class="swatch-badges">
-                  <span class="aa-fail" data-body-aa>
-                    AA fail
-                  </span>
-                  <span class="aa-fail" data-body-aaa>
-                    AAA fail
-                  </span>
-                </div>
-              </article>
-            </div>
-
-            <article class="luminance-block" data-luminance>
-              <div class="section-heading">
-                <p class="eyebrow">Luminance</p>
-                <h2>Lightest to darkest.</h2>
-              </div>
-              <div class="luminance-row" data-luminance-row>
-                
-                  <div class="luminance-chip">
-                    <div class="lab-callout-swatch" style="background: #83d1db"></div>
-                    <p>#83d1db</p>
-                  </div>
-                
-                  <div class="luminance-chip">
-                    <div class="lab-callout-swatch" style="background: #a9be5c"></div>
-                    <p>#a9be5c</p>
-                  </div>
-                
-                  <div class="luminance-chip">
-                    <div class="lab-callout-swatch" style="background: #a4b0d9"></div>
-                    <p>#a4b0d9</p>
-                  </div>
-                
-                  <div class="luminance-chip">
-                    <div class="lab-callout-swatch" style="background: #a76538"></div>
-                    <p>#a76538</p>
-                  </div>
-                
-                  <div class="luminance-chip">
-                    <div class="lab-callout-swatch" style="background: #66381f"></div>
-                    <p>#66381f</p>
-                  </div>
-                
-              </div>
-            </article>
-
-            <div class="pairing-block">
-              <div class="section-heading">
-                <p class="eyebrow">Pairings</p>
-                <h2>Ink and neighbors.</h2>
-              </div>
-              <div class="pairing-wrap">
-                <table class="pairing-table" data-pairing-table>
-                  <thead>
-                    <tr>
-                      <th>Foreground</th>
-                      <th>Background</th>
-                      <th>Ratio</th>
-                      <th>AA</th>
-                      <th>AAA</th>
-                    </tr>
-                  </thead>
-                  <tbody data-pairing-body>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #66381f"></span>#66381f</td>
-                        <td><span class="pair-chip" style="background: #101418"></span>#101418</td>
-                        <td>1.89:1</td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #a76538"></span>#a76538</td>
-                        <td><span class="pair-chip" style="background: #101418"></span>#101418</td>
-                        <td>4.02:1</td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #a9be5c"></span>#a9be5c</td>
-                        <td><span class="pair-chip" style="background: #101418"></span>#101418</td>
-                        <td>8.99:1</td>
-                        <td>
-                          <span class="aa-pass">
-                            Pass
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-pass">
-                            Pass
-                          </span>
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #83d1db"></span>#83d1db</td>
-                        <td><span class="pair-chip" style="background: #101418"></span>#101418</td>
-                        <td>10.67:1</td>
-                        <td>
-                          <span class="aa-pass">
-                            Pass
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-pass">
-                            Pass
-                          </span>
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #a4b0d9"></span>#a4b0d9</td>
-                        <td><span class="pair-chip" style="background: #101418"></span>#101418</td>
-                        <td>8.62:1</td>
-                        <td>
-                          <span class="aa-pass">
-                            Pass
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-pass">
-                            Pass
-                          </span>
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #66381f"></span>#66381f</td>
-                        <td><span class="pair-chip" style="background: #a76538"></span>#a76538</td>
-                        <td>2.12:1</td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #a76538"></span>#a76538</td>
-                        <td><span class="pair-chip" style="background: #a9be5c"></span>#a9be5c</td>
-                        <td>2.24:1</td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #a9be5c"></span>#a9be5c</td>
-                        <td><span class="pair-chip" style="background: #83d1db"></span>#83d1db</td>
-                        <td>1.19:1</td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td><span class="pair-chip" style="background: #83d1db"></span>#83d1db</td>
-                        <td><span class="pair-chip" style="background: #a4b0d9"></span>#a4b0d9</td>
-                        <td>1.24:1</td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                        <td>
-                          <span class="aa-fail">
-                            Fail
-                          </span>
-                        </td>
-                      </tr>
-                    
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <button class="interactive" aria-label="Lock swatch 2" aria-pressed="false" data-lock>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+              </svg>
+            </button>
           </div>
+          <button data-swatch-hex title="Copy hex">#a76538</button>
+          <span data-hsl>24° 50% 44%</span>
+        </article>
+
+        <article data-swatch style="background: #a9be5c; color: #101418">
+          <div class="swatch-actions">
+            <span>03</span>
+            <label class="interactive" title="Edit color">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 21 1-5L17 3l4 4L8 20zM14 6l4 4"/></svg>
+              <input type="color" aria-label="Edit swatch 3" value="#a9be5c">
+            </label>
+            <button class="interactive" aria-label="Lock swatch 3" aria-pressed="false" data-lock>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+              </svg>
+            </button>
+          </div>
+          <button data-swatch-hex title="Copy hex">#a9be5c</button>
+          <span data-hsl>73° 43% 55%</span>
+        </article>
+
+        <article data-swatch style="background: #83d1db; color: #101418">
+          <div class="swatch-actions">
+            <span>04</span>
+            <label class="interactive" title="Edit color">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 21 1-5L17 3l4 4L8 20zM14 6l4 4"/></svg>
+              <input type="color" aria-label="Edit swatch 4" value="#83d1db">
+            </label>
+            <button class="interactive" aria-label="Lock swatch 4" aria-pressed="false" data-lock>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+              </svg>
+            </button>
+          </div>
+          <button data-swatch-hex title="Copy hex">#83d1db</button>
+          <span data-hsl>187° 55% 69%</span>
+        </article>
+
+        <article data-swatch style="background: #a4b0d9; color: #101418">
+          <div class="swatch-actions">
+            <span>05</span>
+            <label class="interactive" title="Edit color">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 21 1-5L17 3l4 4L8 20zM14 6l4 4"/></svg>
+              <input type="color" aria-label="Edit swatch 5" value="#a4b0d9">
+            </label>
+            <button class="interactive" aria-label="Lock swatch 5" aria-pressed="false" data-lock>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+              </svg>
+            </button>
+          </div>
+          <button data-swatch-hex title="Copy hex">#a4b0d9</button>
+          <span data-hsl>226° 41% 75%</span>
+        </article>
+
+    </div>
+    <div class="swatch-hint interactive">
+      <p>Select a hex code to copy. Edited or locked colors stay when you shuffle.</p>
+      <button data-reset>Unlock all</button>
+    </div>
+    <nav class="lab-nav" aria-label="Lab sections">
+      <a href="#preview">Preview</a>
+      <a href="#contrast">Contrast</a>
+      <a href="#mix">Mixer</a>
+      <a href="#type">Type scale</a>
+      <a href="#exports">Export <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
+    </nav>
+
+    <section class="lab-panel preview" id="preview">
+      <div class="sample" data-sample style="color:#101418; background:#83d1db">
+        <span class="label">Asteria / Type specimen</span>
+        <p data-title style="font-size: 39.06px">After the rain</p>
+        <p data-caption style="font-size: 16px">On the last day of summer, the sky turned silver. We packed up our things and walked home through the orchard.</p>
+      </div>
+      <div class="preview-controls">
+        <h2>Live <em>preview</em></h2>
+        <div class="pair-controls interactive">
+          <label>Foreground<select data-fg>
+    <option value="0">01 · #66381f</option>
+
+    <option value="1">02 · #a76538</option>
+
+    <option value="2">03 · #a9be5c</option>
+
+    <option value="3">04 · #83d1db</option>
+
+    <option value="4">05 · #a4b0d9</option>
+
+    <option value="5" selected>Ink · #101418</option>
+
+    <option value="6">White · #ffffff</option>
+  </select></label>
+          <button class="icon" data-swap aria-label="Swap foreground and background">⇄</button>
+          <label>Background<select data-bg>
+    <option value="0">01 · #66381f</option>
+
+    <option value="1">02 · #a76538</option>
+
+    <option value="2">03 · #a9be5c</option>
+
+    <option value="3" selected>04 · #83d1db</option>
+
+    <option value="4">05 · #a4b0d9</option>
+
+    <option value="5">Ink · #101418</option>
+
+    <option value="6">White · #ffffff</option>
+  </select></label>
+        </div>
+        <p class="score" data-score>10.67:1</p>
+        <p data-grade aria-live="polite">AAA for body text</p>
+        <button class="text-link interactive" data-auto>Use best color on ink <svg class="arrow up-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+      </div>
+    </section>
+
+    <section class="lab-panel" id="contrast">
+      <h2>Contrast <em>report</em></h2>
+      <p>Body text needs 4.5:1 for AA and 7:1 for AAA. Large text needs 3:1 and 4.5:1. UI components need 3:1.</p>
+      <div class="metrics">
+        <div>Best on ink<p data-best><span class="chip" style="background: #83d1db"></span>#83d1db · 10.67:1</p></div>
+        <div>Closest pair<p data-closest><span class="chip" style="background: #66381f"></span>#66381f <span class="chip" style="background: #a76538"></span>#a76538 · ΔE 24.2</p></div>
+        <div>Farthest pair<p data-farthest><span class="chip" style="background: #66381f"></span>#66381f <span class="chip" style="background: #83d1db"></span>#83d1db · ΔE 73.9</p></div>
+        <div data-body-pair hidden>Body pair<p></p></div>
+      </div>
+      <details>
+        <summary>Contrast against ink and adjacent colors</summary>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Contrast ratios">
+          <table>
+            <thead><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>AA</th><th>AAA</th><th>AA large</th><th>AAA large</th><th>UI</th></tr></thead>
+            <tbody data-pairs>
+
+                <tr>
+                  <td><span class="chip" style="background: #66381f"></span>#66381f</td><td><span class="chip" style="background: #101418"></span>#101418</td><td>1.89:1</td>
+
+                    <td class="fail">AA fail</td>
+
+                    <td class="fail">AAA fail</td>
+
+                    <td class="fail">AA large fail</td>
+
+                    <td class="fail">AAA large fail</td>
+
+                    <td class="fail">UI fail</td>
+
+                </tr>
+
+                <tr>
+                  <td><span class="chip" style="background: #a76538"></span>#a76538</td><td><span class="chip" style="background: #101418"></span>#101418</td><td>4.02:1</td>
+
+                    <td class="fail">AA fail</td>
+
+                    <td class="fail">AAA fail</td>
+
+                    <td class="pass">AA large pass</td>
+
+                    <td class="fail">AAA large fail</td>
+
+                    <td class="pass">UI pass</td>
+
+                </tr>
+
+                <tr>
+                  <td><span class="chip" style="background: #a9be5c"></span>#a9be5c</td><td><span class="chip" style="background: #101418"></span>#101418</td><td>8.99:1</td>
+
+                    <td class="pass">AA pass</td>
+
+                    <td class="pass">AAA pass</td>
+
+                    <td class="pass">AA large pass</td>
+
+                    <td class="pass">AAA large pass</td>
+
+                    <td class="pass">UI pass</td>
+
+                </tr>
+
+                <tr>
+                  <td><span class="chip" style="background: #83d1db"></span>#83d1db</td><td><span class="chip" style="background: #101418"></span>#101418</td><td>10.67:1</td>
+
+                    <td class="pass">AA pass</td>
+
+                    <td class="pass">AAA pass</td>
+
+                    <td class="pass">AA large pass</td>
+
+                    <td class="pass">AAA large pass</td>
+
+                    <td class="pass">UI pass</td>
+
+                </tr>
+
+                <tr>
+                  <td><span class="chip" style="background: #a4b0d9"></span>#a4b0d9</td><td><span class="chip" style="background: #101418"></span>#101418</td><td>8.62:1</td>
+
+                    <td class="pass">AA pass</td>
+
+                    <td class="pass">AAA pass</td>
+
+                    <td class="pass">AA large pass</td>
+
+                    <td class="pass">AAA large pass</td>
+
+                    <td class="pass">UI pass</td>
+
+                </tr>
+
+                <tr>
+                  <td><span class="chip" style="background: #66381f"></span>#66381f</td><td><span class="chip" style="background: #a76538"></span>#a76538</td><td>2.12:1</td>
+
+                    <td class="fail">AA fail</td>
+
+                    <td class="fail">AAA fail</td>
+
+                    <td class="fail">AA large fail</td>
+
+                    <td class="fail">AAA large fail</td>
+
+                    <td class="fail">UI fail</td>
+
+                </tr>
+
+                <tr>
+                  <td><span class="chip" style="background: #a76538"></span>#a76538</td><td><span class="chip" style="background: #a9be5c"></span>#a9be5c</td><td>2.24:1</td>
+
+                    <td class="fail">AA fail</td>
+
+                    <td class="fail">AAA fail</td>
+
+                    <td class="fail">AA large fail</td>
+
+                    <td class="fail">AAA large fail</td>
+
+                    <td class="fail">UI fail</td>
+
+                </tr>
+
+                <tr>
+                  <td><span class="chip" style="background: #a9be5c"></span>#a9be5c</td><td><span class="chip" style="background: #83d1db"></span>#83d1db</td><td>1.19:1</td>
+
+                    <td class="fail">AA fail</td>
+
+                    <td class="fail">AAA fail</td>
+
+                    <td class="fail">AA large fail</td>
+
+                    <td class="fail">AAA large fail</td>
+
+                    <td class="fail">UI fail</td>
+
+                </tr>
+
+                <tr>
+                  <td><span class="chip" style="background: #83d1db"></span>#83d1db</td><td><span class="chip" style="background: #a4b0d9"></span>#a4b0d9</td><td>1.24:1</td>
+
+                    <td class="fail">AA fail</td>
+
+                    <td class="fail">AAA fail</td>
+
+                    <td class="fail">AA large fail</td>
+
+                    <td class="fail">AAA large fail</td>
+
+                    <td class="fail">UI fail</td>
+
+                </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p>Lightest to darkest</p>
+      <div data-light><span style="background: #83d1db"><span>#83d1db</span></span><span style="background: #a9be5c"><span>#a9be5c</span></span><span style="background: #a4b0d9"><span>#a4b0d9</span></span><span style="background: #a76538"><span>#a76538</span></span><span style="background: #66381f"><span>#66381f</span></span></div>
+    </section>
+
+    <section class="lab-panel" data-mix id="mix">
+      <h2>Color <em>mixer</em></h2>
+      <div class="mix-controls">
+        <label>From<select data-mix-a>
+    <option value="0" selected>01 · #66381f</option>
+
+    <option value="1">02 · #a76538</option>
+
+    <option value="2">03 · #a9be5c</option>
+
+    <option value="3">04 · #83d1db</option>
+
+    <option value="4">05 · #a4b0d9</option>
+  </select></label>
+        <label>To<select data-mix-b>
+    <option value="0">01 · #66381f</option>
+
+    <option value="1" selected>02 · #a76538</option>
+
+    <option value="2">03 · #a9be5c</option>
+
+    <option value="3">04 · #83d1db</option>
+
+    <option value="4">05 · #a4b0d9</option>
+  </select></label>
+        <label>Blend <span data-amount>50%</span>
+          <input type="range" min="0" max="1" step="0.01" value="0.5" data-mix-t>
+        </label>
+        <div><button data-mix-hex title="Copy hex"><span class="chip" style="background: #874f2c"></span>#874f2c</button><p data-mix-score>2.81:1 vs ink</p></div>
+      </div>
+    </section>
+
+    <section class="lab-panel" id="type">
+      <h2>Type <em>scale</em></h2>
+      <p data-type-heading>Major third from 16px</p>
+      <label class="interactive">Preview text · local only<input maxlength="72" value="After the rain" data-text></label>
+      <div data-scale>
+        <div><span>16px</span><p style="font-size:16.0px">After the rain</p></div><div><span>20px</span><p style="font-size:20.0px">After the rain</p></div><div><span>25px</span><p style="font-size:25.0px">After the rain</p></div><div><span>31.25px</span><p style="font-size:31.25px">After the rain</p></div><div><span>39.06px</span><p style="font-size:39.06px">After the rain</p></div><div><span>48.83px</span><p style="font-size:48.83px">After the rain</p></div>
+      </div>
+    </section>
+    <section class="lab-panel" id="exports">
+      <h2>Export <em>tokens</em></h2>
+      <p>The full theme includes the type scale, foreground and background.</p>
+
+      <details open>
+        <summary>Full CSS theme</summary>
+        <div class="tools interactive">
+          <button class="button" data-copy="theme">Copy</button>
+          <button class="button" data-download="theme">Download <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
         </div>
 
-        <div class="token-exports">
-          <div class="css-export" data-css-export>
-            <div class="css-export-header">
-              <div class="section-heading">
-                <p class="eyebrow">Tokens</p>
-                <h2>CSS variables.</h2>
-              </div>
-              <button class="button button-paper" type="button" data-copy-css>Copy</button>
-            </div>
-            <pre data-css-variables>:root { --studio-1: #66381f; --studio-2: #a76538; --studio-3: #a9be5c; --studio-4: #83d1db; --studio-5: #a4b0d9; --studio-ink: #101418; }</pre>
-          </div>
+        <pre data-export="theme">:root {
+  --studio-1: #66381f;
+  --studio-2: #a76538;
+  --studio-3: #a9be5c;
+  --studio-4: #83d1db;
+  --studio-5: #a4b0d9;
+  --studio-ink: #101418;
+  --studio-text: #101418;
+  --studio-paper: #83d1db;
+  --studio-type-0: 16px;
+  --studio-type-1: 20px;
+  --studio-type-2: 25px;
+  --studio-type-3: 31.25px;
+  --studio-type-4: 39.06px;
+  --studio-type-5: 48.83px;
+}</pre>
+      </details>
 
-          <div class="css-export" data-scss-export>
-            <div class="css-export-header">
-              <div class="section-heading">
-                <p class="eyebrow">Tokens</p>
-                <h2>SCSS map.</h2>
-              </div>
-              <button class="button button-paper" type="button" data-copy-scss>Copy</button>
-            </div>
-            <pre data-scss-map>$studio: ("1": #66381f, "2": #a76538, "3": #a9be5c, "4": #83d1db, "5": #a4b0d9, "ink": #101418);</pre>
-          </div>
-
-          <div class="css-export" data-json-export>
-            <div class="css-export-header">
-              <div class="section-heading">
-                <p class="eyebrow">Tokens</p>
-                <h2>JSON tokens.</h2>
-              </div>
-              <button class="button button-paper" type="button" data-copy-json>Copy</button>
-            </div>
-            <pre data-json-tokens>{"ink":"#101418","studio":{"1":"#66381f","2":"#a76538","3":"#a9be5c","4":"#83d1db","5":"#a4b0d9"}}</pre>
-          </div>
-
-          <div class="css-export" data-tailwind-export>
-            <div class="css-export-header">
-              <div class="section-heading">
-                <p class="eyebrow">Tokens</p>
-                <h2>Tailwind theme.</h2>
-              </div>
-              <button class="button button-paper" type="button" data-copy-tailwind>Copy</button>
-            </div>
-            <pre data-tailwind-theme>theme: { extend: { colors: { studio: { 1: '#66381f', 2: '#a76538', 3: '#a9be5c', 4: '#83d1db', 5: '#a4b0d9', ink: '#101418' } } } }</pre>
-          </div>
-
-          <div class="css-export" data-svg-export>
-            <div class="css-export-header">
-              <div class="section-heading">
-                <p class="eyebrow">Tokens</p>
-                <h2>SVG strip.</h2>
-              </div>
-              <button class="button button-paper" type="button" data-copy-svg>Copy</button>
-            </div>
-            <div class="svg-preview" data-svg-preview><svg xmlns="http://www.w3.org/2000/svg" width="300" height="48" viewBox="0 0 300 48"><rect x="0" y="0" width="60" height="48" fill="#66381f"/><rect x="60" y="0" width="60" height="48" fill="#a76538"/><rect x="120" y="0" width="60" height="48" fill="#a9be5c"/><rect x="180" y="0" width="60" height="48" fill="#83d1db"/><rect x="240" y="0" width="60" height="48" fill="#a4b0d9"/></svg></div>
-            <pre data-svg-strip>&lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; width=&#34;300&#34; height=&#34;48&#34; viewBox=&#34;0 0 300 48&#34;&gt;&lt;rect x=&#34;0&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#66381f&#34;/&gt;&lt;rect x=&#34;60&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#a76538&#34;/&gt;&lt;rect x=&#34;120&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#a9be5c&#34;/&gt;&lt;rect x=&#34;180&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#83d1db&#34;/&gt;&lt;rect x=&#34;240&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#a4b0d9&#34;/&gt;&lt;/svg&gt;</pre>
-          </div>
+      <details >
+        <summary>CSS variables</summary>
+        <div class="tools interactive">
+          <button class="button" data-copy="css">Copy</button>
+          <button class="button" data-download="css">Download <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
         </div>
 
-        <div class="section-heading type-heading">
-          <p class="eyebrow">Type scale</p>
-          <h2 data-type-heading>Major third from 16px.</h2>
-        </div>
-        <div class="type-scale" data-type-scale>
-          
-            <div class="type-row">
-              <span>16px</span>
-              <p style="font-size: 16.0px">Asteria Studio</p>
-            </div>
-          
-            <div class="type-row">
-              <span>20px</span>
-              <p style="font-size: 20.0px">Asteria Studio</p>
-            </div>
-          
-            <div class="type-row">
-              <span>25px</span>
-              <p style="font-size: 25.0px">Asteria Studio</p>
-            </div>
-          
-            <div class="type-row">
-              <span>31.25px</span>
-              <p style="font-size: 31.25px">Asteria Studio</p>
-            </div>
-          
-            <div class="type-row">
-              <span>39.06px</span>
-              <p style="font-size: 39.06px">Asteria Studio</p>
-            </div>
-          
-            <div class="type-row">
-              <span>48.83px</span>
-              <p style="font-size: 48.83px">Asteria Studio</p>
-            </div>
-          
-        </div>
-      </section>
+        <pre data-export="css">:root { --studio-1: #66381f; --studio-2: #a76538; --studio-3: #a9be5c; --studio-4: #83d1db; --studio-5: #a4b0d9; --studio-ink: #101418; }</pre>
+      </details>
 
-    </main>
+      <details >
+        <summary>SCSS map</summary>
+        <div class="tools interactive">
+          <button class="button" data-copy="scss">Copy</button>
+          <button class="button" data-download="scss">Download <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+        </div>
 
+        <pre data-export="scss">$studio: ("1": #66381f, "2": #a76538, "3": #a9be5c, "4": #83d1db, "5": #a4b0d9, "ink": #101418);</pre>
+      </details>
+
+      <details >
+        <summary>JSON tokens</summary>
+        <div class="tools interactive">
+          <button class="button" data-copy="json">Copy</button>
+          <button class="button" data-download="json">Download <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+        </div>
+
+        <pre data-export="json">{"ink":"#101418","studio":{"1":"#66381f","2":"#a76538","3":"#a9be5c","4":"#83d1db","5":"#a4b0d9"}}</pre>
+      </details>
+
+      <details >
+        <summary>Tailwind theme</summary>
+        <div class="tools interactive">
+          <button class="button" data-copy="tailwind">Copy</button>
+          <button class="button" data-download="tailwind">Download <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+        </div>
+
+        <pre data-export="tailwind">theme: { extend: { colors: { studio: { 1: '#66381f', 2: '#a76538', 3: '#a9be5c', 4: '#83d1db', 5: '#a4b0d9', ink: '#101418' } } } }</pre>
+      </details>
+
+      <details >
+        <summary>SVG strip</summary>
+        <div class="tools interactive">
+          <button class="button" data-copy="svg">Copy</button>
+          <button class="button" data-download="svg">Download <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+        </div>
+        <div class="svg-strip"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="48" viewBox="0 0 300 48"><rect x="0" y="0" width="60" height="48" fill="#66381f"/><rect x="60" y="0" width="60" height="48" fill="#a76538"/><rect x="120" y="0" width="60" height="48" fill="#a9be5c"/><rect x="180" y="0" width="60" height="48" fill="#83d1db"/><rect x="240" y="0" width="60" height="48" fill="#a4b0d9"/></svg></div>
+        <pre data-export="svg">&lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; width=&#34;300&#34; height=&#34;48&#34; viewBox=&#34;0 0 300 48&#34;&gt;&lt;rect x=&#34;0&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#66381f&#34;/&gt;&lt;rect x=&#34;60&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#a76538&#34;/&gt;&lt;rect x=&#34;120&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#a9be5c&#34;/&gt;&lt;rect x=&#34;180&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#83d1db&#34;/&gt;&lt;rect x=&#34;240&#34; y=&#34;0&#34; width=&#34;60&#34; height=&#34;48&#34; fill=&#34;#a4b0d9&#34;/&gt;&lt;/svg&gt;</pre>
+      </details>
+
+    </section>
+  </section>
+</main>
     <footer class="site-footer">
-      <span>Asteria Studio</span>
+      <a class="brand" href="../index.html">
+        <img width="32" height="32" alt="" src="../img/favicon.svg">Asteria Studio
+      </a>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="../lab/">Lab</a>
-        <a href="../journal/">Journal</a>
-        
+
           <a href="../work/northline/">Northline</a>
-        
+
           <a href="../work/meridian/">Meridian</a>
-        
+
           <a href="../work/cobalt-room/">Cobalt Room</a>
-        
-        <a href="#top">Back to top</a>
+
+        <a href="../lab/">Studio Lab</a>
+        <a href="../journal/">Journal</a>
+        <a href="#start">Back to top <svg class="arrow up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
       </nav>
     </footer>
-
     <script src="../js/main.js" defer></script>
-    
+
     <script src="../js/lab.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
 
   </body>
 </html>

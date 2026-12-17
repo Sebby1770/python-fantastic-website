@@ -46,6 +46,7 @@ __all__ = [
     "tailwind_theme",
     "tint",
     "type_scale",
+    "theme_tokens",
 ]
 
 _XYZ_D65 = (0.95047, 1.0, 1.08883)
@@ -437,3 +438,12 @@ def palette_from_seed(seed: str) -> list[str]:
         light = _clamp(_LIGHTS[index] + digest[14 + index] / 255.0 * 0.08 - 0.04, 0.18, 0.86)
         colors.append(_hsl_to_hex(hue, sat, light))
     return colors
+
+
+def theme_tokens(palette: list[str], scale: list[float], fg: str, bg: str) -> str:
+    """A complete CSS theme, including the chosen pair and six type sizes."""
+    colors = [f"  --studio-{i}: {hex_value};" for i, hex_value in enumerate(palette, 1)]
+    colors.append(f"  --studio-ink: {INK};")
+    roles = [f"  --studio-text: {fg};", f"  --studio-paper: {bg};"]
+    sizes = [f"  --studio-type-{i}: {px:g}px;" for i, px in enumerate(scale)]
+    return "\n".join([":root {", *colors, *roles, *sizes, "}"])

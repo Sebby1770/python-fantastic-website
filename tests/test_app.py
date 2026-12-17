@@ -90,19 +90,19 @@ def test_contact_rate_limit_per_ip():
             allowed = client.post(
                 "/contact",
                 json=payload,
-                headers={"X-Forwarded-For": "203.0.113.10"},
+                environ_overrides={"REMOTE_ADDR": "203.0.113.10"},
             )
             assert allowed.status_code == 200
 
         limited = client.post(
             "/contact",
             json=payload,
-            headers={"X-Forwarded-For": "203.0.113.10"},
+            environ_overrides={"REMOTE_ADDR": "203.0.113.10"},
         )
         other_ip = client.post(
             "/contact",
             json=payload,
-            headers={"X-Forwarded-For": "203.0.113.20"},
+            environ_overrides={"REMOTE_ADDR": "203.0.113.20"},
         )
 
     assert limited.status_code == 429

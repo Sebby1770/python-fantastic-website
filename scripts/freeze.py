@@ -3,7 +3,8 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
-from shutil import copytree, rmtree
+from shutil import copytree
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -22,16 +23,18 @@ def rewrite_urls(html: str, depth: int) -> str:
     html = re.sub(r'\b(href|action)="/journal/([a-z0-9-]+)"', rf'\1="{prefix}journal/\2/"', html)
     html = re.sub(r'\b(href|action)="/journal"', rf'\1="{prefix}journal/"', html)
     html = re.sub(r'\b(href|action)="/work/([a-z0-9-]+)"', rf'\1="{prefix}work/\2/"', html)
-    html = re.sub(r'\b(href|action)="/lab"', rf'\1="{prefix}lab/"', html)
+    html = re.sub(r'\b(href|action)="/lab(?=[?"#])', rf'\1="{prefix}lab/', html)
+    html = html.replace('href="/launch"', f'href="{prefix}launch/"')
     html = html.replace('href="/#', f'href="{prefix}index.html#')
     html = re.sub(r'\bhref="/"', f'href="{prefix}index.html"', html)
-    return html
+    return re.sub(r"(?m)^[ \t]+$", "", html)
 
 
 def sitemap_locs() -> list[str]:
     locs = [
         f"{PAGES_ORIGIN}/",
         f"{PAGES_ORIGIN}/lab/",
+        f"{PAGES_ORIGIN}/launch/",
         f"{PAGES_ORIGIN}/journal/",
     ]
     locs.extend(f"{PAGES_ORIGIN}/work/{item.slug}/" for item in WORK)
@@ -96,14 +99,34 @@ def write_feed(dest: Path) -> None:
 
 
 def freeze(dest: Path | None = None) -> Path:
-    dest = (dest or DOCS).resolve()
-    if dest == ROOT.resolve():
-        raise ValueError("Refusing to freeze into the project root")
-    if dest.exists():
-        rmtree(dest)
-    dest.mkdir(parents=True)
+    dest = dest or DOCS
+    if dest.is_symlink():
+        raise ValueError("Refusing to replace a symlink")
+    dest = dest.resolve()
+    if dest == ROOT or dest in ROOT.parents:
+        raise ValueError("Refusing to replace the project root or a parent")
+    if dest.exists() and any(dest.iterdir()) and not (dest / ".nojekyll").is_file():
+        raise ValueError("Refusing to replace an unrelated directory")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    # Keep the previous build intact if any template, asset or route fails.
+    with TemporaryDirectory(dir=dest.parent) as temp:
+        staging = Path(temp) / "build"
+        previous = Path(temp) / "previous"
+        staging.mkdir()
+        _render_site(staging)
+        if dest.exists():
+            dest.rename(previous)
+        try:
+            staging.rename(dest)
+        except OSError:
+            if previous.exists():
+                previous.rename(dest)
+            raise
+    return dest
 
-    for folder in ("css", "js", "img"):
+
+def _render_site(dest: Path) -> None:
+    for folder in ("css", "js", "img", "fonts"):
         source = STATIC / folder
         if source.exists():
             copytree(source, dest / folder)
@@ -114,6 +137,7 @@ def freeze(dest: Path | None = None) -> Path:
     pages = [
         ("/", dest / "index.html", 0),
         ("/lab", dest / "lab" / "index.html", 1),
+        ("/launch", dest / "launch" / "index.html", 1),
         ("/journal", dest / "journal" / "index.html", 1),
     ]
     for item in WORK:
@@ -122,6 +146,7 @@ def freeze(dest: Path | None = None) -> Path:
         pages.append((f"/journal/{post.slug}", dest / "journal" / post.slug / "index.html", 2))
 
     app = create_app()
+    app.config["FROZEN"] = True
     with app.test_client() as client:
         for url, path, depth in pages:
             response = client.get(url)
@@ -133,7 +158,6 @@ def freeze(dest: Path | None = None) -> Path:
     write_sitemap(dest)
     write_robots(dest)
     write_feed(dest)
-    return dest
 
 
 def main() -> None:

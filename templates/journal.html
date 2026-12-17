@@ -1,40 +1,21 @@
 {% extends "base.html" %}
-
 {% block title %}{{ post.title }} — Asteria Studio{% endblock %}
 {% block description %}{{ post.dek }}{% endblock %}
-
 {% block content %}
-      <section class="page-hero" aria-label="{{ post.title }}">
-        <div class="hero-content">
-          <p class="eyebrow">Journal · {{ post.date }}</p>
-          <h1>{{ post.title }}</h1>
-          <p class="hero-copy">{{ post.dek }}</p>
-        </div>
-      </section>
-
-      <section class="section journal-section">
-        <article class="journal-prose">
-          {% for paragraph in post.body %}
-            <p>{{ paragraph }}</p>
-          {% endfor %}
-        </article>
-      </section>
-
-      {% if others %}
-        <section class="section">
-          <div class="section-heading">
-            <p class="eyebrow">More from the journal</p>
-            <h2>Keep reading.</h2>
-          </div>
-          <div class="journal-list">
-            {% for entry in others %}
-              <a class="journal-card" href="{{ url_for('journal_detail', slug=entry.slug) }}">
-                <p>{{ entry.date }}</p>
-                <h3>{{ entry.title }}</h3>
-                <span>{{ entry.dek }}</span>
-              </a>
-            {% endfor %}
-          </div>
-        </section>
-      {% endif %}
+  <article class="journal-page">
+    <header class="page-hero">
+      <a class="eyebrow" href="{{ url_for('journal_index') }}">Journal / {{ post.date }}</a>
+      <h1>{{ post.title }}</h1>
+      <p class="hero-copy">{{ post.dek }}</p>
+    </header>
+    <div class="journal-prose">
+      {% for paragraph in post.body %}<p>{{ paragraph }}</p>{% endfor %}
+      <a class="button primary" href="{{ url_for('lab') }}#{{ 'contrast' if post.slug == 'ink-and-paper' else 'type' }}">Try it in Studio Lab {{ arrow() }}</a>
+    </div>
+  </article>
+  {% for entry in others %}
+    <a class="journal-card" href="{{ url_for('journal_detail', slug=entry.slug) }}">
+      <span class="label">Read next</span><h2>{{ entry.title }}</h2>{{ arrow() }}
+    </a>
+  {% endfor %}
 {% endblock %}

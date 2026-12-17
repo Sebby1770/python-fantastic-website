@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+import re
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from email.utils import parseaddr
@@ -24,23 +26,17 @@ from studio import (
     pairing_table,
     passes_aa,
     passes_aaa,
-    passes_ui,
     recommend_body,
     scss_map,
     sort_by_luminance,
     svg_strip,
     tailwind_theme,
+    theme_tokens,
     type_scale,
 )
 
 CONTACT_RATE_LIMIT = 8
 CONTACT_RATE_WINDOW = 600
-
-
-@dataclass(frozen=True)
-class Stat:
-    value: str
-    label: str
 
 
 @dataclass(frozen=True)
@@ -75,12 +71,7 @@ class ProcessStep:
 @dataclass(frozen=True)
 class Swatch:
     hex: str
-    ratio: float
-    aa: bool
-    aa_large: bool
-    aaa: bool
-    aaa_large: bool
-    ui: bool
+    label: str
     hsl: dict[str, int]
 
 
@@ -99,11 +90,17 @@ class RateLimiter:
         self.window_seconds = window_seconds
         self._hits: dict[str, deque[float]] = defaultdict(deque)
         self._lock = Lock()
+        self._next_cleanup = monotonic() + window_seconds
 
     def allow(self, key: str) -> bool:
         now = monotonic()
         cutoff = now - self.window_seconds
         with self._lock:
+            if now >= self._next_cleanup:
+                self._next_cleanup = now + self.window_seconds
+                self._hits = defaultdict(deque, {
+                    k: hits for k, hits in self._hits.items() if hits[-1] > cutoff
+                })
             bucket = self._hits[key]
             while bucket and bucket[0] <= cutoff:
                 bucket.popleft()
@@ -113,18 +110,12 @@ class RateLimiter:
             return True
 
 
-STATS = [
-    Stat("47", "launches shipped"),
-    Stat("1.2s", "typical first load"),
-    Stat("96%", "client retention"),
-]
-
 WORK = [
     WorkItem(
         "Northline",
         "northline",
         "Brand platform",
-        "A high-trust launch system for a technical consulting firm.",
+        "A new identity and website for a technical consulting firm.",
         "img/work-northline.png",
         "2025",
         "Northline Advisory",
@@ -132,31 +123,27 @@ WORK = [
         "The firm needed a public presence as precise as the work behind closed doors. "
         "The previous site buried the offer in generic language, slow templates, and a "
         "contact path that asked for too much too soon.",
-        "We shaped a brand platform in Flask: a tight visual system, a high-trust narrative, "
-        "and pages that load as quickly as the argument they make. Generated studies keep the "
-        "repository portable without depending on a separate asset pipeline.",
-        "A launch system that presents Northline as a serious partner—clear services, selected "
-        "work, and a direct path into conversation.",
-        ("High-trust brand language", "Sub-2s first load target", "One system for brand and site"),
+        "We used a landscape of overlapping ridgelines to frame the Northline mark. "
+        "Each service page pairs a concise description with an example of the work.",
+        "Clients can now read about a service, see an example and start a brief from the same page.",
+        ("Custom landscape artwork", "Sub-2s first load target", "Identity and website"),
     ),
     WorkItem(
         "Meridian",
         "meridian",
         "Product website",
-        "A conversion-focused site with clear paths for buyers and partners.",
+        "One product site with separate paths for buyers and partners.",
         "img/work-meridian.png",
         "2025",
         "Meridian",
         "Product site and conversion",
-        "Buyers and partners were landing in the same funnel. The product story was strong, "
-        "but the next step was not, and comparison pages repeated the same pitch instead of "
-        "routing intent.",
-        "We rebuilt the information architecture around two audiences, with conversion paths "
-        "that stay specific: proof for buyers, context for partners, and a contact brief that "
-        "arrives ready for the next conversation.",
-        "A product website that routes intent without diluting the story, and a visual system "
-        "that can grow with the catalogue.",
-        ("Split paths for buyers and partners", "Proof before pitch", "Contact that ships a brief"),
+        "Buyers and partners arrived on the same page and were both asked to contact sales. "
+        "Buyers wanted to compare products. Partners needed to understand the business.",
+        "The new navigation asks visitors to choose a path early. Buyers can compare the "
+        "catalogue while partners get an overview of the company and a dedicated brief.",
+        "The same product information now serves two audiences. The team can update the "
+        "catalogue once and keep both paths current.",
+        ("Separate buyer and partner pages", "Product comparisons", "Partner briefs"),
     ),
     WorkItem(
         "Cobalt Room",
@@ -169,27 +156,26 @@ WORK = [
         "Editorial site and atmosphere",
         "The room had atmosphere in person and a brochure online. Night photography fought a "
         "generic template, and the booking path felt like an inquiry form rather than an invitation.",
-        "We treated the site as editorial experience design: cinematic pacing, a restrained "
-        "palette, and copy that sounds like the room. The Flask build stays quiet so the images "
-        "and type can carry the evening.",
-        "A presence that feels like the venue—intimate, considered, and ready to book—without "
-        "losing the operational clarity a small team needs.",
-        ("Editorial pacing", "Cinematic stills in a quiet layout", "A booking path with manners"),
+        "We sampled the blue light from the stage for the palette. We gave each photograph "
+        "a full spread and kept the booking details close to the event description.",
+        "Visitors can see what an evening feels like and find booking details without "
+        "leaving the event page.",
+        ("Event pages", "Night photography", "Booking flow"),
     ),
 ]
 
 SERVICES = [
     Service(
         "Python web builds",
-        "Flask foundations, clean routing, production-minded project structure, and fast server-rendered pages.",
+        "We build server-rendered sites in Flask and write tests for the routes your visitors use most.",
     ),
     Service(
         "Visual systems",
-        "A tailored interface language with responsive layouts, crisp sections, and reusable components.",
+        "We design the marks, colors and type that identify your work, then turn them into reusable page components.",
     ),
     Service(
         "Launch readiness",
-        "Accessibility checks, useful tests, simple deployment notes, and a repository that is easy to extend.",
+        "We check keyboard access and mobile layouts, measure page speed and leave your team a deployment guide.",
     ),
 ]
 
@@ -218,18 +204,18 @@ JOURNAL = [
         "2026-08-21",
         "Why the studio measures every swatch against #101418, and why AAA is a different brief from AA.",
         (
-            "The Asteria palette is paper, teal, sky, coral, and gold, held in place by ink. "
+            "Try a new phrase in Studio Lab and the whole palette changes. One color stays put. "
             "#101418 is dark enough to carry headlines and quiet enough to sit under a photograph. "
-            "Every generated swatch is asked the same first question: can it speak against that ink?",
+            "We test each generated swatch against this ink before using it for text.",
             "AA is the floor we will not go below for body copy. It is 4.5:1 for normal text and 3:1 "
-            "for large type—enough for a caption, a chip, a label that still has to be read. "
+            "for large type. Small captions and labels need the full 4.5:1. "
             "AAA is a stricter brief: 7:1 for normal text, 4.5:1 when the type is large. "
             "The pairing table in Studio Lab now reports both, so a seed can be judged instead of guessed.",
             "Consecutive pairs matter as much as the ink test. A five-color ramp can look tuned in isolation "
             "and still fail when two neighbors are asked to sit on top of each other. "
             "If the coral cannot hold a line of type on the gold, the system is not finished.",
-            "We export the result as CSS variables so the same tokens can move from the lab into a layout: "
-            "--studio-1 through --studio-5, plus --studio-ink. Same seed, same five colors, same ink.",
+            "We export the palette as CSS variables. The colors run from --studio-1 through "
+            "--studio-5, with the same --studio-ink for every seed.",
         ),
     ),
     JournalPost(
@@ -243,62 +229,92 @@ JOURNAL = [
             "1.25, which gives a ramp that can hold an eyebrow, a deck, a section title, and a display line "
             "without inventing a new size for each block.",
             "The other ratios in the lab are musical on purpose. A minor third (1.2) stays compact, useful "
-            "when the page is already dense. A perfect fourth (1.333) opens more air between steps. "
-            "A perfect fifth (1.5) is dramatic: fewer useful stops, but the large sizes feel like a poster.",
-            "The point is not to worship the math. It is to keep the paper, teal, sky, coral, and gold "
-            "from competing with type that was chosen at random. When the scale is consistent, the color "
+            "when the page is already dense. A perfect fourth (1.333) adds space between steps. "
+            "A perfect fifth (1.5) gives the larger sizes the scale of a poster.",
+            "A ratio gives you a starting point. Read each line in the face you plan to use, then see "
+            "where you need more space. When the scale is consistent, the color "
             "can be quieter, and the site reads as one system instead of a stack of decisions.",
-            "Pick a ratio, keep the seed, and the lab will show the sizes in place. The same numbers ship "
-            "in Python and in the static twin, so a frozen GitHub Pages build does not drift from Flask.",
+            "Keep the palette and change the ratio. Then try 18px as a base instead of 16px. "
+            "You can keep the steps in tune while making the smallest size easier to read.",
         ),
     ),
 ]
 
 
-def _client_ip() -> str:
-    forwarded = request.headers.get("X-Forwarded-For", "")
-    if forwarded:
-        return forwarded.split(",")[0].strip() or (request.remote_addr or "unknown")
-    return request.remote_addr or "unknown"
-
-
-def _lab_ratio(name: str | None) -> tuple[str, float]:
-    key = (name or "major-third").strip() or "major-third"
-    if key not in TYPE_RATIOS:
-        key = "major-third"
-    return key, TYPE_RATIOS[key]
-
-
-def _ratio_label(name: str) -> str:
-    label = name.replace("-", " ")
-    return label[:1].upper() + label[1:]
-
-
 def _parse_lab_mix(raw: str | None) -> tuple[int, int, float] | None:
-    if raw is None:
+    if not raw:
         return None
     parts = [part.strip() for part in raw.split(",")]
-    if len(parts) not in {2, 3}:
+    if len(parts) not in {2, 3} or any(not re.fullmatch("[0-4]", k) for k in parts[:2]):
         return None
-    try:
-        first = int(parts[0])
-        second = int(parts[1])
-        amount = float(parts[2]) if len(parts) == 3 else 0.5
-    except ValueError:
+    value = parts[2] if len(parts) == 3 else "0.5"
+    if not re.fullmatch(r"[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", value):
         return None
-    if first < 0 or first > 4 or second < 0 or second > 4:
+    amount = float(value)
+    if not math.isfinite(amount):
         return None
-    return first, second, amount
+    return int(parts[0]), int(parts[1]), min(1, max(0, amount))
+
+
+def _lab_data() -> dict:
+    args = request.args
+    seed = (args.get("seed") or "").strip() or "asteria"
+    ratio_name = (args.get("ratio") or "").strip()
+    if ratio_name not in TYPE_RATIOS:
+        ratio_name = "major-third"
+    base = int(args["base"]) if args.get("base") in {str(i) for i in range(12, 25)} else 16
+    palette = palette_from_seed(seed)
+    locks = {}
+    for pin in args.get("locks", "").split(","):
+        if re.fullmatch("[0-4]:[a-fA-F0-9]{6}", pin):
+            slot, color = pin.split(":")
+            locks[int(slot)] = "#" + color.lower()
+    for slot, color in locks.items():
+        palette[slot] = color
+
+    colors = [*palette, INK, "#ffffff"]
+    best = best_on_ink(palette)
+    fg, bg = 5, palette.index(best["hex"])
+    if re.fullmatch("[0-6],[0-6]", args.get("pair", "")):
+        fg, bg = map(int, args["pair"].split(","))
+    score = contrast_ratio(colors[fg], colors[bg])
+    parsed = _parse_lab_mix(args.get("mix"))
+    mix = _mix_view(palette, *parsed) if parsed else _mix_view(palette)
+    scale = type_scale(base, TYPE_RATIOS[ratio_name])
+    return {
+        "seed": seed,
+        "palette": palette,
+        "ink": INK,
+        "scale": scale,
+        "base": base,
+        "ratio_name": ratio_name,
+        "ratio_label": ratio_name.replace("-", " ").capitalize(),
+        "locks": locks,
+        "colors": colors,
+        "fg": fg,
+        "bg": bg,
+        "score": score,
+        "best": best,
+        "mix": mix,
+        "css_vars": css_variables(palette),
+        "scss": scss_map(palette),
+        "tokens": json_tokens(palette),
+        "tailwind": tailwind_theme(palette),
+        "closest": closest_pair(palette),
+        "farthest": farthest_pair(palette),
+        "luminance": sort_by_luminance(palette),
+        "svg": svg_strip(palette),
+        "theme": theme_tokens(palette, scale, colors[fg], colors[bg]),
+    }
 
 
 def _mix_view(palette: list[str], first: int = 0, second: int = 1, amount: float = 0.5) -> dict:
     mixed = mix_hex(palette[first], palette[second], amount)
     ratio = contrast_ratio(mixed, INK)
-    t_clamped = 0.0 if amount < 0 else 1.0 if amount > 1 else float(amount)
     return {
         "a": first,
         "b": second,
-        "t": t_clamped,
+        "t": amount,
         "hex": mixed,
         "ratio": ratio,
         "aa": passes_aa(mixed, INK),
@@ -306,27 +322,17 @@ def _mix_view(palette: list[str], first: int = 0, second: int = 1, amount: float
     }
 
 
-def _lab_swatches(seed: str) -> list[Swatch]:
+def _lab_swatches(palette: list[str]) -> list[Swatch]:
     swatches: list[Swatch] = []
-    for color in palette_from_seed(seed):
-        ratio = contrast_ratio(color, INK)
-        swatches.append(
-            Swatch(
-                hex=color,
-                ratio=ratio,
-                aa=passes_aa(color, INK, large=False),
-                aa_large=passes_aa(color, INK, large=True),
-                aaa=passes_aaa(color, INK, large=False),
-                aaa_large=passes_aaa(color, INK, large=True),
-                ui=passes_ui(color, INK),
-                hsl=hex_to_hsl(color),
-            )
-        )
+    for color in palette:
+        label = INK if passes_aa(color, INK) else "#fff" if passes_aa(color, "#fff") else "#000"
+        swatches.append(Swatch(hex=color, label=label, hsl=hex_to_hsl(color)))
     return swatches
 
 
 def create_app() -> Flask:
     app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = 65536
     limiter = RateLimiter(CONTACT_RATE_LIMIT, CONTACT_RATE_WINDOW)
 
     @app.context_processor
@@ -337,65 +343,46 @@ def create_app() -> Flask:
     def index():
         return render_template(
             "index.html",
-            stats=STATS,
             work=WORK,
             services=SERVICES,
             process=PROCESS,
         )
 
+    @app.get("/launch")
+    def launch():
+        return render_template("launch.html")
+
     @app.get("/lab")
     def lab():
-        seed = (request.args.get("seed") or "asteria").strip() or "asteria"
-        ratio_name, ratio = _lab_ratio(request.args.get("ratio"))
-        palette = palette_from_seed(seed)
-        parsed_mix = _parse_lab_mix(request.args.get("mix"))
-        mix = _mix_view(palette, *parsed_mix) if parsed_mix is not None else _mix_view(palette)
+        data = _lab_data()
+        palette = data["palette"]
         return render_template(
             "lab.html",
-            seed=seed,
-            ink=INK,
-            swatches=_lab_swatches(seed),
-            scale=type_scale(ratio=ratio),
-            ratio_name=ratio_name,
-            ratio_label=_ratio_label(ratio_name),
+            **data,
+            swatches=_lab_swatches(palette),
             ratios=TYPE_RATIOS,
             pairings=pairing_table(palette),
-            css_vars=css_variables(palette),
-            scss=scss_map(palette),
-            tokens=json_tokens(palette),
-            tailwind=tailwind_theme(palette),
-            best=best_on_ink(palette),
             body_pair=recommend_body(palette),
-            closest=closest_pair(palette),
-            farthest=farthest_pair(palette),
-            luminance=sort_by_luminance(palette),
-            svg=svg_strip(palette),
-            mix=mix,
         )
 
     @app.get("/lab.json")
     def lab_json():
-        seed = (request.args.get("seed") or "asteria").strip() or "asteria"
-        ratio_name, _ratio = _lab_ratio(request.args.get("ratio"))
-        palette = palette_from_seed(seed)
-        payload = {
-            "seed": seed,
-            "palette": palette,
-            "ink": INK,
-            "css": css_variables(palette),
-            "scss": scss_map(palette),
-            "tokens": json_tokens(palette),
-            "tailwind": tailwind_theme(palette),
-            "best_on_ink": best_on_ink(palette),
-            "closest": closest_pair(palette),
-            "farthest": farthest_pair(palette),
-            "luminance": sort_by_luminance(palette),
-            "svg": svg_strip(palette),
-            "query": lab_query(seed, ratio_name),
-        }
-        parsed_mix = _parse_lab_mix(request.args.get("mix"))
-        if parsed_mix is not None:
-            payload["mix"] = _mix_view(palette, *parsed_mix)
+        data = _lab_data()
+        fields = ("seed", "palette", "ink", "scss", "tokens", "tailwind",
+                  "closest", "farthest", "luminance", "svg")
+        payload = {name: data[name] for name in fields}
+        payload["css"] = data["css_vars"]
+        payload["best_on_ink"] = data["best"]
+        # Keep the original query field for existing API consumers.
+        payload["query"] = lab_query(data["seed"], data["ratio_name"])
+        if _parse_lab_mix(request.args.get("mix")):
+            payload["mix"] = data["mix"]
+        if request.args.get("detail") == "full":
+            payload["recipe"] = {
+                name: data[name] for name in (
+                    "base", "scale", "ratio_name", "fg", "bg", "score", "locks", "mix", "theme"
+                )
+            }
         return jsonify(payload)
 
     @app.get("/journal")
@@ -422,9 +409,13 @@ def create_app() -> Flask:
     def health():
         return jsonify({"ok": True, "service": "asteria-studio"})
 
+    @app.errorhandler(413)
+    def too_large(_error):
+        return jsonify({"ok": False, "message": "Please send a shorter brief."}), 413
+
     @app.post("/contact")
     def contact():
-        if not limiter.allow(_client_ip()):
+        if not limiter.allow(request.remote_addr or "unknown"):
             return (
                 jsonify(
                     {
@@ -435,10 +426,14 @@ def create_app() -> Flask:
                 429,
             )
 
-        payload = request.get_json(silent=True) or request.form
-        name = str(payload.get("name", "")).strip()
-        email = str(payload.get("email", "")).strip()
-        message = str(payload.get("message", "")).strip()
+        payload = request.get_json(silent=True) if request.is_json else request.form
+        limits = {"name": 100, "email": 254, "message": 4000}
+        if not isinstance(payload, dict) or any(
+            not isinstance(payload.get(key, ""), str) or len(payload.get(key, "")) > limit
+            for key, limit in limits.items()
+        ):
+            return jsonify({"ok": False, "message": "Check the length and format of each field."}), 400
+        name, email, message = (payload.get(key, "").strip() for key in limits)
 
         if not name or not email or not message:
             return (
@@ -452,7 +447,7 @@ def create_app() -> Flask:
             )
 
         parsed_email = parseaddr(email)[1]
-        if "@" not in parsed_email or "." not in parsed_email.rsplit("@", 1)[-1]:
+        if parsed_email != email or not re.fullmatch(r"[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+", email):
             return jsonify({"ok": False, "message": "Please enter a valid email address."}), 400
 
         first_name = name.split()[0]

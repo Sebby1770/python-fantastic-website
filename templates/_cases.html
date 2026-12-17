@@ -1,0 +1,18 @@
+{% macro poster(item) %}
+  <div class="poster {{ item.slug }}" aria-hidden="true">
+    <img width="900" height="675" src="{{ url_for('static', filename=item.image) }}" alt="" loading="lazy">
+    <span>{% if item.slug == 'northline' %}<svg viewBox="0 0 52 40" fill="currentColor"><path d="M0 40V20L20 0v40zm16 0 19-20v20zm16 0 19-20v20z"/></svg>{% endif %}{{ item.name }}</span>
+  </div>
+{% endmacro %}
+
+{% macro cases(items) %}
+  <div class="work-grid">
+    {% for item in items %}
+      <a class="work-card" href="{{ url_for('work_detail', slug=item.slug) }}">
+        {{ poster(item) }}
+        <h3>{{ item.name }} <span aria-hidden="true">↗</span></h3>
+        <p>{{ item.category }} &nbsp;·&nbsp; {{ item.year }}</p>
+      </a>
+    {% endfor %}
+  </div>
+{% endmacro %}
