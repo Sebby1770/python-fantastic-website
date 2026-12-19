@@ -1,0 +1,48 @@
+{
+  "format": "asteria-motion-1",
+  "kit": {
+    "format": "asteria-kit-1",
+    "copy": {
+      "name": "Asteria",
+      "headline": "Give your pitch a pulse.",
+      "description": "Direct the scenes. Compose a score. Share your first product film.",
+      "cta": "Open Motion studio",
+      "href": "https://sebby1770.github.io/python-fantastic-website/motion/"
+    },
+    "style": "bloom",
+    "variant": 0,
+    "lab": "seed=Asteria&ratio=major-third&base=16&mix=0%2C1%2C0.5&locks=0%3A8d1709%2C1%3Af7410f%2C2%3Aff7836%2C3%3Affc84e%2C4%3Afff3d9"
+  },
+  "ratio": "16:9",
+  "sound": true,
+  "scenes": [
+    {
+      "type": "Title",
+      "text": "Asteria",
+      "seconds": 2.5,
+      "move": "Drift",
+      "tone": "Ink"
+    },
+    {
+      "type": "Pitch",
+      "text": "Give your pitch a pulse.",
+      "seconds": 3,
+      "move": "Spin",
+      "tone": "Paper"
+    },
+    {
+      "type": "Story",
+      "text": "Direct the scenes. Compose a score. Share your first product film.",
+      "seconds": 5,
+      "move": "Drift",
+      "tone": "Accent"
+    },
+    {
+      "type": "Action",
+      "text": "Open Motion studio",
+      "seconds": 2.5,
+      "move": "Pulse",
+      "tone": "Ink"
+    }
+  ]
+}

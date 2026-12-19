@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added Motion studio with a launch kit handoff, editable scenes, animated artwork, scrubbing and landscape, square and portrait compositions.
+- Added an optional synthesized score, portable HTML player, WebM video, PNG frames and a reopenable Motion project with an example.
+- Added Flask and static route parity, timeline, soundtrack, import validation and export tests.
+
 - Added Launch kit with editable product copy, three procedural art directions, responsive previews and automatic text contrast correction.
 - Added a ten-file launch bundle including a self-contained HTML page, SVG brand sheet, social card, vector assets, CSS and a reopenable project.
 

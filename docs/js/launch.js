@@ -120,6 +120,15 @@
     try { sessionStorage.setItem(draftKey, writeProject(project)); } catch { /* Optional. */ }
   }
 
+  // Pass the latest form, including edits made while a preview is rendering.
+  get("[data-motion]").addEventListener("click", (event) => {
+    try { sessionStorage.setItem(draftKey, writeProject(project)); }
+    catch {
+      event.preventDefault();
+      notify("Session storage is unavailable. Open your project.json in Motion instead.");
+    }
+  });
+
   function load(next) {
     project = next;
     all("[data-copy]").forEach((input) => { input.value = project.copy[input.dataset.copy]; });

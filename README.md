@@ -1,6 +1,6 @@
 # Asteria Studio
 
-A Flask design studio that turns a product pitch into a working launch page, a visual identity and a social card. The project ships with a standalone static build in [docs/](docs/). Both editions use the same templates, local fonts and artwork.
+A Flask design studio that turns a product pitch into a working launch page, a visual identity, a social card and a scored product trailer. The project ships with a standalone static build in [docs/](docs/). Both editions use the same templates, local fonts and artwork.
 
 ![Asteria Studio homepage with an orange radial paper sculpture](screenshots/studio.png)
 
@@ -16,6 +16,27 @@ flask --app app run --debug
 ```
 
 Open [the studio](http://127.0.0.1:5000/) and cycle through the three paper sculptures. Each case study links to the palette used to draw its artwork. The [journal](http://127.0.0.1:5000/journal) links directly to the relevant tools.
+
+## Direct a trailer in Motion studio
+
+![Asteria trailer editor with the pitch scene, orange folded sculpture, four scene thumbnails and original score enabled](screenshots/motion.png)
+
+Open [Motion studio](http://127.0.0.1:5000/motion) and press **Play**. For the film above, choose **Open project** and select [the editable example](examples/asteria-trailer.json). To tell your own story, start in [Launch kit](http://127.0.0.1:5000/launch) and choose **Make a trailer**, or open a kit’s `project.json` in Motion.
+
+1. Select a thumbnail. Edit its text and choose a layout, movement and color treatment. Each scene lasts 1–10 seconds in half-second increments. Use the arrows to reorder scenes, duplicate one to create a new beat, or remove a scene. A film supports one to eight scenes.
+2. Pick **16:9**, **1:1** or **9:16** to recompose text and artwork for a presentation, square post or vertical reel. The [mobile preview](screenshots/motion-mobile.png) uses the same renderer. Expand the product name to edit the shared logo, direction and action link. Replace any sample email address before sharing.
+3. Turn on **Original score** to hear a synthesized accompaniment. The product identity sets the key and timbre. Scene boundaries trigger chord changes, and the movement setting changes the pattern. Playback starts only on request. Use Space outside controls to play or pause, or focus the timeline and use the arrow keys to scrub.
+4. **Save project** writes a JSON file containing your original kit, including copy, destination and Lab recipe, plus the scene sequence, frame shape and sound setting. The editor remembers one draft in this tab if storage is available. Save before switching to another kit or closing the tab.
+
+Choose **Export film** to download a finished asset. The files are generated locally.
+
+| Format | What you get |
+| --- | --- |
+| HTML | One offline player with the renderer, DM Sans and its license, playback controls, transcript and optional score. The first Action scene supplies the button label when the kit has a valid destination. |
+| WebM | A seekable 24 fps VP8 video, optionally with a 48 kHz mono Opus soundtrack. Sizes are 1280 × 720, 1080 × 1080 or 720 × 1280. |
+| PNG | The exact paused frame at the current output resolution. |
+
+Use HTTPS or localhost with JavaScript enabled. WebM requires WebCodecs support for the selected tracks. The studio checks codec availability before rendering. On browsers without those encoders, the player and still image remain available.
 
 ## Build a launch kit
 
@@ -86,6 +107,7 @@ With Node.js 22 installed, pytest compares the browser and Python engines across
 - `app.py` contains the Flask routes, project descriptions, journal and form validation.
 - `studio.py` and `static/js/lab.js` handle the palette, WCAG contrast, CIE76 distances, mixes, type scales and exports. `static/js/workspace.js` handles interactions and browser storage.
 - `static/js/kit.js` draws the identity and formats the standalone page. `launch.js` manages drafts, previews, imports and PNG rendering. `archive.js` assembles the ZIP locally.
+- `static/js/motion.js` defines the editable film, deterministic frame renderer and score generator. `director.js` runs the editor and `trailer.js` handles playback, the standalone player and WebCodecs export with a small two-track WebM writer.
 - `templates/` and `static/css/` provide layouts, responsive styles, reduced motion and print styles.
 - `python scripts/make_assets.py` redraws the three paper studies and three project prints with the Python standard library. The renderer projects overlapping elliptical sheets into a depth buffer. Each project print uses colors from its own seed.
 - The bundled Latin subsets of DM Sans and Newsreader come from Fontsource. Their SIL Open Font Licenses are in [static/fonts/](static/fonts/).

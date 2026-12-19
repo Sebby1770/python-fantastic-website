@@ -9,7 +9,7 @@ function downloadText(filename, text, type = "text/plain") {
 
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#site-nav");
-const mobile = matchMedia("(max-width: 780px)");
+const mobile = matchMedia("(max-width: 980px)");
 function setMenu(open) {
   menu.hidden = !mobile.matches;
   nav.hidden = mobile.matches && !open;

@@ -14,6 +14,7 @@
       <div class="kit-actions">
         <button class="text-link" type="button" data-open>Open project {{ arrow('up') }}</button>
         <input data-import type="file" accept=".json,application/json" hidden>
+        <a class="button" data-motion href="{{ url_for('motion') }}?from=kit">Make a trailer {{ arrow() }}</a>
         <button class="button primary" type="button" data-zip disabled>Download kit {{ arrow('down') }}</button>
       </div>
     </header>

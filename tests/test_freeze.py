@@ -97,6 +97,7 @@ def test_freeze_writes_pages_and_assets(tmp_path):
         f"{PAGES_ORIGIN}/",
         f"{PAGES_ORIGIN}/lab/",
         f"{PAGES_ORIGIN}/launch/",
+        f"{PAGES_ORIGIN}/motion/",
         f"{PAGES_ORIGIN}/journal/",
         f"{PAGES_ORIGIN}/work/northline/",
         f"{PAGES_ORIGIN}/work/meridian/",

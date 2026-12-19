@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Motion studio — Asteria Studio{% endblock %}
+{% block description %}Direct an animated product trailer from a launch kit. Edit scenes, scrub the timeline and export a standalone player or video in your browser.{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/motion.css') }}">
+{% endblock %}
+{% block content %}
+  <section class="motion" data-motion-studio data-font="{{ url_for('static', filename='fonts/dm-sans-latin-wght-normal.woff2') }}" data-license="{{ url_for('static', filename='fonts/dm-sans.txt') }}">
+    <header class="motion-header">
+      <div>
+        <h1>Motion <em>studio</em></h1>
+        <p>Direct a product trailer from your <a href="{{ url_for('launch') }}">launch kit</a>.</p>
+      </div>
+      <div class="motion-actions">
+        <button data-open class="text-link">Open project {{ arrow('up') }}</button>
+        <input data-import type="file" accept=".json,application/json" hidden>
+        <button data-save class="button">Save project</button>
+        <button data-export class="button primary">Export film {{ arrow('down') }}</button>
+      </div>
+    </header>
+    <noscript>Enable JavaScript to direct and export your trailer.</noscript>
+    <p data-status role="status"></p>
+    <div class="editing">
+      <div class="screen">
+        <div class="viewport">
+          <canvas data-film width="1280" height="720" role="img" aria-label="Trailer preview"></canvas>
+        </div>
+        <div class="transport">
+          <button data-play aria-label="Play" title="Play or pause (Space)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <button data-rewind aria-label="Return to start" title="Return to start">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h2v16H4zm15 0v16L7 12Z"/></svg>
+          </button>
+          <output data-clock aria-live="off"></output>
+          <input type="range" data-seek min="0" max="13" step=".01" value="0" aria-label="Playback position">
+          <div class="ratios" role="group" aria-label="Aspect ratio">
+            {% for ratio in ["16:9", "1:1", "9:16"] %}
+              <button data-ratio="{{ ratio }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ ratio }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="sequence">
+        <div class="scenes" data-scenes role="group" aria-label="Select a scene"></div>
+      </div>
+      <aside class="inspector" aria-label="Scene controls">
+        <div class="scene-head">
+          <p class="eyebrow" data-number>Scene 01</p>
+          <div class="move-controls">
+            <button class="icon" data-earlier aria-label="Move scene earlier" title="Move scene earlier">{{ arrow('left') }}</button>
+            <button class="icon" data-later aria-label="Move scene later" title="Move scene later">{{ arrow('right') }}</button>
+          </div>
+        </div>
+        <label>On-screen text<textarea rows="2" maxlength="180" data-text></textarea></label>
+        <div class="choices">
+          <label>Layout<select data-setting="type">
+            {% for type in ['Title', 'Pitch', 'Story', 'Action'] %}<option>{{ type }}</option>{% endfor %}
+          </select></label>
+          <label>Movement<select data-setting="move">
+            {% for type in ['Drift', 'Spin', 'Pulse'] %}<option>{{ type }}</option>{% endfor %}
+          </select></label>
+        </div>
+        <label>
+          <span class="duration">Duration <output data-seconds for="seconds"></output></span>
+          <input aria-label="Scene duration" id="seconds" type="range" min="1" max="10" step=".5" data-setting="seconds">
+        </label>
+        <fieldset>
+          <legend>Color treatment</legend>
+          <div class="tones">
+            {% for tone in ['Ink','Paper','Accent'] %}
+              <button data-tone="{{ tone }}" aria-pressed="false"><span aria-hidden="true">Aa</span>{{ tone }}</button>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="operations">
+          <button data-add>+ Duplicate</button>
+          <button data-remove>Remove scene</button>
+        </div>
+        <button data-sound aria-pressed="false" title="Generate a soundtrack from this identity">
+          <svg viewBox="0 0 32 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 8v6m5-10v14m5-8v2m5-10v18m5-15v12m5-9v6"/></svg>
+          Original score <span>Off</span>
+        </button>
+        <details class="identity">
+          <summary title="Edit product identity and link"><span data-brand></span><span data-palette aria-hidden="true"></span></summary>
+          <label>Product name<input maxlength="32" data-name></label>
+          <label>Art direction<select data-style><option value="bloom">Bloom</option><option value="orbit">Orbit</option><option value="wave">Wave</option></select></label>
+          <label>Action link for HTML<input data-url maxlength="512" placeholder="https:// or mailto:"></label>
+          <p data-link-info></p>
+          <a class="text-link" href="{{ url_for('launch') }}">Start from a launch kit {{ arrow() }}</a>
+        </details>
+      </aside>
+    </div>
+    <details class="motion-help">
+      <summary>How to direct a trailer</summary>
+      <p>Start with these scenes or choose <strong>Make a trailer</strong> in Launch kit. Open a kit’s <code>project.json</code> or a saved Motion project at any time. Save your changes before switching projects. This tab remembers one film when session storage is available.</p>
+      <p>Select a thumbnail to edit its text, duration and look. Use the arrows to change the order. Duplicate a scene to add a new beat, up to eight scenes. Expand the product name to change the shared identity and link.</p>
+      <p>Press Space outside the controls to play or pause. Use the timeline’s arrow keys for precise scrubbing. Turn on <strong>Original score</strong> for music composed from the product identity. Play the film to listen. Export the current frame, a portable player with a transcript or a video where supported.</p>
+    </details>
+    <dialog data-exports aria-labelledby="export-title">
+      <div class="scene-head">
+        <h2 id="export-title">Export <em>film</em></h2>
+        <button data-close class="icon" aria-label="Close export">×</button>
+      </div>
+      <p data-summary></p>
+      <button data-html><strong>Portable player {{ arrow('down') }}</strong>One offline HTML file with controls and a transcript.</button>
+      <button data-video><strong>WebM video {{ arrow('down') }}</strong><span data-support>Silent VP8 video at 24 frames per second.</span></button>
+      <button data-poster><strong>Current frame {{ arrow('down') }}</strong>Save the paused image as a PNG.</button>
+      <div data-progress hidden>
+        <progress max="1" aria-label="Rendering video"></progress>
+        <button data-cancel class="text-link">Cancel</button>
+      </div>
+      <p data-message role="status"></p>
+    </dialog>
+  </section>
+{% endblock %}
+{% block scripts %}
+  {% for script in ['lab', 'kit', 'motion', 'trailer', 'director'] %}
+    <script src="{{ url_for('static', filename='js/' + script + '.js') }}" defer></script>
+  {% endfor %}
+{% endblock %}
