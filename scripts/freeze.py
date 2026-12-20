@@ -25,6 +25,7 @@ def rewrite_urls(html: str, depth: int) -> str:
     html = re.sub(r'\b(href|action)="/work/([a-z0-9-]+)"', rf'\1="{prefix}work/\2/"', html)
     html = re.sub(r'\b(href|action)="/lab(?=[?"#])', rf'\1="{prefix}lab/', html)
     html = re.sub(r'\bhref="/motion(?=[?"#])', rf'href="{prefix}motion/', html)
+    html = re.sub(r'\bhref="/story(?=[?"#])', rf'href="{prefix}story/', html)
     html = html.replace('href="/launch"', f'href="{prefix}launch/"')
     html = html.replace('href="/#', f'href="{prefix}index.html#')
     html = re.sub(r'\bhref="/"', f'href="{prefix}index.html"', html)
@@ -37,6 +38,7 @@ def sitemap_locs() -> list[str]:
         f"{PAGES_ORIGIN}/lab/",
         f"{PAGES_ORIGIN}/launch/",
         f"{PAGES_ORIGIN}/motion/",
+        f"{PAGES_ORIGIN}/story/",
         f"{PAGES_ORIGIN}/journal/",
     ]
     locs.extend(f"{PAGES_ORIGIN}/work/{item.slug}/" for item in WORK)
@@ -141,6 +143,7 @@ def _render_site(dest: Path) -> None:
         ("/lab", dest / "lab" / "index.html", 1),
         ("/launch", dest / "launch" / "index.html", 1),
         ("/motion", dest / "motion" / "index.html", 1),
+        ("/story", dest / "story" / "index.html", 1),
         ("/journal", dest / "journal" / "index.html", 1),
     ]
     for item in WORK:

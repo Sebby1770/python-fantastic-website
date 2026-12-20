@@ -67,6 +67,67 @@ function locateScene(scenes, time) {
 
 // These functions also run inside the portable player. Keep them independent of
 // the editor, the DOM, external assets and the number of previously drawn frames.
+// Project a twisting spine of elliptical fins. The moving light changes with
+// each surface's angle. Bloom folds back on itself, Orbit traces a torus and
+// Wave opens the loop into a ribbon.
+function drawSculpture(ctx, brand, x, y, radius, phase, color) {
+  const { palette, hash, style } = brand;
+  const tau = Math.PI * 2;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate((hash[1] / 255 - .5) * .7 + Math.sin(phase) * .25);
+  ctx.scale(radius, radius);
+  const count = 162;
+  const fins = [];
+  for (let i = 0; i < count; i++) {
+    const t = i / count;
+    const a = tau * t;
+    const pitch = a * (2 + hash[0] % 3) + phase;
+    const wave = style === "wave";
+    const bloom = style === "bloom";
+    const r = bloom ? .54 + .09 * Math.sin(pitch) : .63;
+    const cx = wave ? (t - .5) * 2.1 : Math.cos(a) * r;
+    const cy = wave ? .4 * Math.sin(a + phase) : Math.sin(a) * r * (bloom ? .96 : .68);
+    const depth = wave ? t : Math.sin((bloom ? pitch : a * 2) + phase * .25);
+    const angle = wave ? .75 * Math.cos(a + phase) : a + Math.sin(pitch + phase * .15) * .92;
+    const rx = wave ? .28 : bloom ? .42 + .095 * depth : .38;
+    const ry = wave ? .67 : .14 + .14 * Math.cos(pitch) ** 2;
+    fins.push({ cx, cy, depth, angle, rx, ry, t });
+  }
+  fins.sort((a, b) => a.depth - b.depth);
+  for (const { cx, cy, depth, angle, rx, ry, t } of fins) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    const light = .5 + .5 * Math.cos(angle + phase + t * tau);
+    const gradient = ctx.createLinearGradient(-rx, -.5 * ry, rx, .5 * ry);
+    gradient.addColorStop(0, palette[0]);
+    gradient.addColorStop(.24, palette[1]);
+    gradient.addColorStop(.35 + .44 * light, palette[2]);
+    gradient.addColorStop(.87, palette[3]);
+    gradient.addColorStop(1, palette[4]);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, tau);
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    const sheen = ctx.createLinearGradient(0, -ry, 0, ry);
+    sheen.addColorStop(0, "rgba(255,255,255,.68)");
+    sheen.addColorStop(.17, "rgba(255,255,255,.03)");
+    sheen.addColorStop(.8, "rgba(0,0,0,.12)");
+    sheen.addColorStop(1, "rgba(0,0,0,.64)");
+    ctx.fillStyle = sheen;
+    ctx.fill();
+    ctx.fillStyle = `rgba(0,0,0,${.4 * (1 - depth)})`;
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = .22 + .63 * light;
+    ctx.lineWidth = .0038;
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 function drawFilm(canvas, brand, scenes, time) {
   const ctx = canvas.getContext("2d", { alpha: false });
   const { width: w, height: h } = canvas;
@@ -74,68 +135,9 @@ function drawFilm(canvas, brand, scenes, time) {
   const wide = w > h;
   const tall = h > w;
   const tau = Math.PI * 2;
-  const { palette, hash, style, name } = brand;
+  const { hash, style, name } = brand;
   const { index, elapsed } = locateScene(scenes, time);
   const ease = t => 1 - (1 - t) ** 3;
-
-  // Project a twisting spine of elliptical fins. The moving light changes with
-  // each surface's angle. Bloom folds back on itself, Orbit traces a torus and
-  // Wave opens the loop into a ribbon.
-  function sculpture(x, y, radius, phase, color) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate((hash[1] / 255 - .5) * .7 + Math.sin(phase) * .25);
-    ctx.scale(radius, radius);
-    const count = 162;
-    const fins = [];
-    for (let i = 0; i < count; i++) {
-      const t = i / count;
-      const a = tau * t;
-      const pitch = a * (2 + hash[0] % 3) + phase;
-      const wave = style === "wave";
-      const bloom = style === "bloom";
-      const r = bloom ? .54 + .09 * Math.sin(pitch) : .63;
-      const cx = wave ? (t - .5) * 2.1 : Math.cos(a) * r;
-      const cy = wave ? .4 * Math.sin(a + phase) : Math.sin(a) * r * (bloom ? .96 : .68);
-      const depth = wave ? t : Math.sin((bloom ? pitch : a * 2) + phase * .25);
-      const angle = wave ? .75 * Math.cos(a + phase) : a + Math.sin(pitch + phase * .15) * .92;
-      const rx = wave ? .28 : bloom ? .42 + .095 * depth : .38;
-      const ry = wave ? .67 : .14 + .14 * Math.cos(pitch) ** 2;
-      fins.push({ cx, cy, depth, angle, rx, ry, t });
-    }
-    fins.sort((a, b) => a.depth - b.depth);
-    for (const { cx, cy, depth, angle, rx, ry, t } of fins) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angle);
-      const light = .5 + .5 * Math.cos(angle + phase + t * tau);
-      const gradient = ctx.createLinearGradient(-rx, -.5 * ry, rx, .5 * ry);
-      gradient.addColorStop(0, palette[0]);
-      gradient.addColorStop(.24, palette[1]);
-      gradient.addColorStop(.35 + .44 * light, palette[2]);
-      gradient.addColorStop(.87, palette[3]);
-      gradient.addColorStop(1, palette[4]);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, tau);
-      ctx.fillStyle = gradient;
-      ctx.fill();
-      const sheen = ctx.createLinearGradient(0, -ry, 0, ry);
-      sheen.addColorStop(0, "rgba(255,255,255,.68)");
-      sheen.addColorStop(.17, "rgba(255,255,255,.03)");
-      sheen.addColorStop(.8, "rgba(0,0,0,.12)");
-      sheen.addColorStop(1, "rgba(0,0,0,.64)");
-      ctx.fillStyle = sheen;
-      ctx.fill();
-      ctx.fillStyle = `rgba(0,0,0,${.4 * (1 - depth)})`;
-      ctx.fill();
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = .22 + .63 * light;
-      ctx.lineWidth = .0038;
-      ctx.stroke();
-      ctx.restore();
-    }
-    ctx.restore();
-  }
 
   // Same geometry and seed bytes as kitMark, drawn natively at every resolution.
   function mark(x, y, size, phase) {
@@ -228,7 +230,7 @@ function drawFilm(canvas, brand, scenes, time) {
       const radius = wide ? (ribbon ? .39 : .5) : tall ? (ribbon ? .48 : .565) : (ribbon ? .29 : .36);
       const x = wide ? (story ? .12 : .87) : (story ? .095 : .68);
       const y = wide ? (title ? .49 : .59) : (story ? (tall ? .14 : .055) : (tall ? .79 : .875));
-      sculpture(w * x, h * y, radius * unit * zoom, phase, fg);
+      drawSculpture(ctx, brand, w * x, h * y, radius * unit * zoom, phase, fg);
       const left = wide && story ? .51 * w : pad;
       const room = wide ? (story ? .43 : .48) : .85;
       const cy = wide ? .53 : story ? .72 : tall ? .265 : .272;

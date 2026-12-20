@@ -27,6 +27,7 @@
         <a href="{{ url_for('lab') }}"{% if request.path == '/lab' %} aria-current="page"{% endif %}>Studio Lab</a>
         <a href="{{ url_for('launch') }}"{% if request.path == '/launch' %} aria-current="page"{% endif %}>Launch kit</a>
         <a href="{{ url_for('motion') }}"{% if request.path == '/motion' %} aria-current="page"{% endif %}>Motion</a>
+        <a href="{{ url_for('story') }}"{% if request.path == '/story' %} aria-current="page"{% endif %}>Story</a>
         <a class="button" href="{{ url_for('index') }}#contact">Start a project {{ arrow() }}</a>
       </nav>
     </header>

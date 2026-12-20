@@ -1,6 +1,6 @@
 # Asteria Studio
 
-A Flask design studio that turns a product pitch into a working launch page, a visual identity, a social card and a scored product trailer. The project ships with a standalone static build in [docs/](docs/). Both editions use the same templates, local fonts and artwork.
+A Flask design studio that turns a product pitch into a working launch page, a visual identity, a social card, a scored product trailer and an interactive scrolling website. The project ships with a standalone static build in [docs/](docs/). Both editions use the same templates, local fonts and artwork.
 
 ![Asteria Studio homepage with an orange radial paper sculpture](screenshots/studio.png)
 
@@ -16,6 +16,24 @@ flask --app app run --debug
 ```
 
 Open [the studio](http://127.0.0.1:5000/) and cycle through the three paper sculptures. Each case study links to the palette used to draw its artwork. The [journal](http://127.0.0.1:5000/journal) links directly to the relevant tools.
+
+## Build a scrolling website in Story studio
+
+[Explore Far Orbit](https://sebby1770.github.io/python-fantastic-website/story/?view=worlds) · [Try the Forma 01 camera](https://sebby1770.github.io/python-fantastic-website/story/?view=camera) · [Open the editor](https://sebby1770.github.io/python-fantastic-website/story/)
+
+[![A ringed planet with two explorable points in Far Orbit](screenshots/far-orbit.png)](https://sebby1770.github.io/python-fantastic-website/story/?view=worlds)
+
+Far Orbit is a fictional field guide to a ringed giant, an ocean world, a volcanic planet and a frozen moon. Drag a globe to turn it, select a **+** to uncover a detail, and scroll or open the index to change chapters. The stars and artwork move at different rates. The [phone layout](screenshots/story-mobile.png) stacks the scene above the story. In Forma 01, drag the camera to adjust its nine-blade iris.
+
+![Story studio editor with a live preview, chapter list and artwork controls](screenshots/story.png)
+
+1. Open [Story studio locally](http://127.0.0.1:5000/story). Select a template, or choose **Build an interactive story** in Launch kit or Motion studio to bring across your copy, colors, kinetic artwork and destination. **Open project** also reads JSON from all three studios. A film import uses its scene order, copy and movements. The reader uses scroll position to direct the transitions and plays no audio.
+2. Add, duplicate and reorder up to eight chapters. Give each a heading, short label, body, artwork and transition. Turn the artwork to set the starting view. To use your own image, select a PNG, JPEG or WebP up to 16 MB. The editor resizes it to at most 1600 pixels on the long edge and embeds the result. If a detailed image still exceeds the embed limit, use a smaller source. Add alternative text for screen readers.
+3. Open **Hotspots** to add up to five details per chapter. Select a position on the artwork or use the horizontal and vertical sliders. Points on a globe follow the surface and disappear as they rotate out of view.
+4. Open **Site** to set the site name, light or dark theme, accent and optional final button. HTTPS, local HTTP and mailto destinations are supported. The preview keeps the link inactive. Review the expanded view, phone layout and index before exporting.
+5. **Save project** downloads an editable JSON file with the images. **Export HTML** downloads a responsive standalone site with all visible images, fonts, artwork and interactions embedded. Open that file locally or serve it from a static host. A chapter link ends in `#chapter-2`, for example.
+
+The editor needs JavaScript and a local or HTTPS server. It stores one working draft in IndexedDB where available. Save a project file before switching templates, opening another project or clearing browser data. Project imports are limited to 24 MB. The reader supports left and right arrows, Home, End and reduced motion. Escape closes details, the index or the expanded preview.
 
 ## Direct a trailer in Motion studio
 
@@ -108,6 +126,7 @@ With Node.js 22 installed, pytest compares the browser and Python engines across
 - `studio.py` and `static/js/lab.js` handle the palette, WCAG contrast, CIE76 distances, mixes, type scales and exports. `static/js/workspace.js` handles interactions and browser storage.
 - `static/js/kit.js` draws the identity and formats the standalone page. `launch.js` manages drafts, previews, imports and PNG rendering. `archive.js` assembles the ZIP locally.
 - `static/js/motion.js` defines the editable film, deterministic frame renderer and score generator. `director.js` runs the editor and `trailer.js` handles playback, the standalone player and WebCodecs export with a small two-track WebM writer.
+- `static/js/story.js` handles templates, project validation and portable HTML. `story-editor.js` manages the sandboxed preview and draft storage. `reader.js` handles scrolling, keyboard navigation and hotspots. `worlds.js` projects cached, tileable terrain maps onto lit spheres. `object.js` draws the camera and adjustable iris.
 - `templates/` and `static/css/` provide layouts, responsive styles, reduced motion and print styles.
 - `python scripts/make_assets.py` redraws the three paper studies and three project prints with the Python standard library. The renderer projects overlapping elliptical sheets into a depth buffer. Each project print uses colors from its own seed.
 - The bundled Latin subsets of DM Sans and Newsreader come from Fontsource. Their SIL Open Font Licenses are in [static/fonts/](static/fonts/).

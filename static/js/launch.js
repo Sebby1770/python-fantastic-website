@@ -121,13 +121,13 @@
   }
 
   // Pass the latest form, including edits made while a preview is rendering.
-  get("[data-motion]").addEventListener("click", (event) => {
+  all("[data-motion], [data-story]").forEach(link => link.addEventListener("click", (event) => {
     try { sessionStorage.setItem(draftKey, writeProject(project)); }
     catch {
       event.preventDefault();
-      notify("Session storage is unavailable. Open your project.json in Motion instead.");
+      notify("Session storage is unavailable. Use Open project to import your project.json instead.");
     }
-  });
+  }));
 
   function load(next) {
     project = next;

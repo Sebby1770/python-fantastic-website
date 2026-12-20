@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added Story studio with editable scrolling chapters, clickable hotspots, photo imports, a sandboxed responsive preview and portable single-file HTML.
+- Added Far Orbit, an interactive fictional planet guide, and Forma 01, a product story with an adjustable camera iris.
+- Added imports from Launch kit and Motion, local story drafts, JSON round trips and tests for the standalone reader.
+
 - Added Motion studio with a launch kit handoff, editable scenes, animated artwork, scrubbing and landscape, square and portrait compositions.
 - Added an optional synthesized score, portable HTML player, WebM video, PNG frames and a reopenable Motion project with an example.
 - Added Flask and static route parity, timeline, soundtrack, import validation and export tests.

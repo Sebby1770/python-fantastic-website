@@ -1,0 +1,133 @@
+/* This stylesheet is embedded in both the sandboxed viewer and the download. */
+* { box-sizing: border-box; }
+:root {
+  --paper: #090c15;
+  --ink: #fff8ef;
+  --soft: #d2d2d9;
+  --line: #fff3;
+  --bar: clamp(3.9rem, 11svh, 6.5rem);
+  --gutter: 5.3vw;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  background: var(--paper);
+  color: var(--ink);
+  font: 100%/1.5 "DM Sans", Arial, sans-serif;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="Paper"] { --paper: #f4f1e9; --ink: #1d211f; --soft: #454440; --line: #10131542; }
+:root::-webkit-scrollbar { display: none; }
+body, h1, p { margin: 0; }
+button, a { font: inherit; color: inherit; background: none; cursor: pointer; padding: 0; border: 0; text-decoration: none; }
+button:disabled { opacity: .33; cursor: default; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[hidden] { display: none !important; }
+#steps div { height: 100dvh; scroll-snap-align: start; }
+main {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: var(--bar) 1fr var(--bar);
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 78% 37%, #42304c66, transparent 55%),
+              radial-gradient(ellipse at 72% 74%, #1226408c, transparent 61%), var(--paper);
+}
+[data-theme="Paper"] main { background: radial-gradient(ellipse at 75% 48%, #e7dcc7, transparent 58%), var(--paper); }
+[data-media="ocean"] main, [data-media="frost"] main {
+  background: radial-gradient(ellipse at 76% 42%, #174b745f, transparent 64%), var(--paper);
+}
+#stars { position: absolute; z-index: -2; width: 100%; height: 115%; pointer-events: none; }
+header, footer, .signature, #index, #next, #rotate { display: flex; align-items: center; }
+header, footer { margin: 0 var(--gutter); z-index: 2; min-width: 0; gap: 1rem; }
+header { justify-content: space-between; border-bottom: 1px solid var(--line); }
+.signature { gap: .65em; font-size: clamp(1rem, 1.85vw, 1.75rem); font-weight: 590; letter-spacing: -.05em; min-width: 0; }
+.signature svg { width: 1.7em; flex-shrink: 0; }
+#name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#next, #index { gap: .75em; font-size: clamp(.8rem, 1.25vw, 1.15rem); letter-spacing: -.02em; font-weight: 530; }
+#next span, #index span { font-size: 1.5em; }
+#spread { min-height: 0; position: relative; display: grid; align-items: center; }
+#visual { position: absolute; inset: 0; display: grid; place-items: center; left: 40%; }
+#object { position: relative; width: min(39vw, 61svh); aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+#object:active { cursor: grabbing; }
+[data-media="identity"] #object, [data-media="camera"] #object, [data-media="photo"] #object { width: min(44vw,65svh); }
+[data-media="photo"] #object { cursor: auto; }
+#photo, #points, #subject { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+#photo { object-fit: contain; }
+#subject { width: 200%; height: 200%; inset: -50%; pointer-events: none; }
+#points { pointer-events: none; }
+#points button {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
+  width: clamp(1.7rem, 2.7vw, 2.6rem); aspect-ratio: 1; background: #101217bf; color: #fff;
+  border: 1px solid white; border-radius: 50%; display: grid; place-items: center;
+  font-size: clamp(1.15rem, 1.55vw, 2rem); line-height: 1;
+  box-shadow: 0 0 0 5px #fff3, 0 0 23px #0004;
+}
+#points button:hover, #points button:focus-visible { color: black; background: white; outline-color: white; }
+[data-placing="true"] #object { cursor: crosshair; outline: 1px dashed currentColor; }
+[data-placing="true"] #points button { pointer-events: none; }
+#rotate {
+  position: absolute; bottom: 1.25svh; gap: .85em;
+  font: .67rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--soft);
+}
+#rotate button { font: 1.1rem "DM Sans", Arial; color: var(--ink); min-height: 2rem; width: 2rem; }
+article {
+  position: relative; width: 40%; margin-left: var(--gutter); max-height: 100%;
+  padding: 1rem 0; overflow-y: auto; overflow-wrap: anywhere; scrollbar-width: thin;
+}
+#label { display: flex; align-items: center; gap: .85rem; font: 500 clamp(.62rem, 1vw, 1.1rem)/1.35 var(--mono); letter-spacing: .105em; text-transform: uppercase; }
+#label::before { content: ""; width: 1.85em; height: 2px; background: var(--accent); flex-shrink: 0; }
+h1 { font-weight: 470; letter-spacing: -.084em; font-size: min(10vw, 18svh); line-height: .99; margin: .18em 0 .21em -.04em; text-wrap: balance; }
+h1[data-length="medium"] { font-size: min(6.65vw, 12.4svh); margin-block: .3em; }
+h1[data-length="long"] { font-size: min(4.25vw, 9svh); margin-block: .45em; }
+#body { font-size: clamp(.9rem, min(1.74vw, 3.2svh), 1.62rem); line-height: 1.48; color: var(--soft); letter-spacing: -.023em; max-width: 21em; text-wrap: pretty; }
+#action { display: inline-block; margin-top: 1.3em; font-weight: 540; font-size: clamp(.85rem, 1.25vw, 1.2rem); padding: .8em 1.25em; color: var(--paper); background: var(--ink); border-radius: 3rem; }
+footer { border-top: 1px solid var(--line); font-size: clamp(.82rem, 1.2vw, 1rem); }
+#previous { width: 2.4em; height: 2.4em; border: 1px solid var(--line); border-radius: 50%; line-height: 1; font-size: 1.22em; }
+#previous:hover:enabled { border-color: currentColor; }
+#counter, #total { font: .85em var(--mono); }
+#total { color: var(--soft); }
+#progress { height: 2px; background: var(--line); flex: 1; }
+#progress span { display: block; height: 100%; background: var(--accent); }
+#next { margin-left: 2vw; }
+#contents {
+  position: absolute; top: var(--bar); right: var(--gutter); display: grid; z-index: 5;
+  max-height: 75svh; overflow-y: auto; width: min(25rem, 90vw); background: var(--paper);
+  padding: 1rem 1.5rem; border: 1px solid var(--line); box-shadow: 0 1.4rem 3rem #0002;
+}
+#contents button { padding: .9rem 0; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+#contents button + button { border-top: 1px solid var(--line); }
+#contents [aria-current=true], #contents button:hover { text-decoration: underline; text-underline-offset: .28rem; }
+#callout, #notice { position: absolute; bottom: calc(var(--bar) + .8rem); right: var(--gutter); background: var(--ink); color: var(--paper); padding: 1.4rem; width: min(22rem, 85vw); z-index: 4; box-shadow: 0 1rem 3rem #0005; border-radius: .65rem; overflow-wrap: anywhere; max-height: 55svh; overflow-y: auto; }
+#dismiss { line-height: 1; float: right; font-size: 1.55rem; width: 1.8rem; height: 1.8rem; margin: -.2rem -.3rem 0 .4rem; }
+#pin-title { font-weight: 620; font-size: 1.25rem; letter-spacing: -.04em; }
+#pin-note { margin-top: .35rem; line-height: 1.42; font-size: .95rem; }
+@media (max-aspect-ratio: 1/1) {
+  :root { --bar: clamp(3.3rem, 8svh, 5.2rem); --gutter: 6vw; }
+  header, footer { gap: .75rem; }
+  #spread { display: grid; grid-template-rows: 56% 44%; grid-template-columns: 100%; align-items: center; }
+  #visual { position: relative; height: 100%; left: 0; }
+  #object { width: min(70vw, 37svh); margin-top: -3svh; }
+  [data-media="camera"] #object, [data-media="photo"] #object, [data-media="identity"] #object { width: min(79vw,39svh); }
+  #rotate { bottom: .25svh; }
+  article { width: calc(100% - 2 * var(--gutter)); padding: 1rem 0; align-self: center; }
+  h1 { font-size: min(17vw, 9.7svh); }
+  h1[data-length="medium"] { font-size: min(11vw, 6.5svh); }
+  h1[data-length="long"] { font-size: min(7.5vw, 5.5svh); }
+  #label { font-size: .67rem; }
+  #body { max-width: 30em; font-size: clamp(.9rem, 2.05svh, 1.25rem); }
+  #callout { bottom: calc(var(--bar) + .7rem); }
+}
+@media (max-height: 500px) {
+  :root { --bar: 2.95rem; }
+  .signature { font-size: .95rem; }
+  #rotate { bottom: 0; }
+  #object { margin-top: -3svh; width: min(36vw, 53svh); }
+  #body { font-size: .81rem; }
+  #label { font-size: .58rem; }
+}
+@media (min-aspect-ratio: 1/1) {
+  [data-media="rings"] #visual { left: 44%; }
+  [data-media="rings"] #object { width: min(36vw, 59svh); }
+  [data-media="rings"] article { width: 34%; }
+}

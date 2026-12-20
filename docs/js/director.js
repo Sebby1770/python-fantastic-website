@@ -193,6 +193,13 @@
     checkLink();
     saveDraft();
   });
+  root.querySelector('a[href*="from=motion"]').addEventListener("click", event => {
+    try { sessionStorage.setItem(key, writeFilm(film)); }
+    catch {
+      event.preventDefault();
+      status.textContent = "Use Save project, then open the JSON in Story studio.";
+    }
+  });
   get("save").addEventListener("click", () => downloadText(filename() + ".json", writeFilm(film), "application/json"));
   get("open").addEventListener("click", () => {
     player.stop();

@@ -129,6 +129,7 @@ ${action && link ? `<a href="${xml(link)}">${xml(action)} ↗</a>` : ""}
 <template id="dm-sans-license">${license.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</template>
 <script>
 ${locateScene}
+${drawSculpture}
 ${drawFilm}
 ${scoreFilm}
 ${createTransport}

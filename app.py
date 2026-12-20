@@ -348,6 +348,10 @@ def create_app() -> Flask:
             process=PROCESS,
         )
 
+    @app.get("/story")
+    def story():
+        return render_template("story.html")
+
     @app.get("/motion")
     def motion():
         return render_template("motion.html")

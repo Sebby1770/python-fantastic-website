@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Story studio — Asteria Studio{% endblock %}
+{% block description %}Build an interactive scrolling site from chapters, photographs and explorable 3D worlds. Take it offline as a single HTML file.{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/story.css') }}">
+{% endblock %}
+{% block content %}
+  <section class="story" data-story data-font="{{ url_for('static', filename='fonts/dm-sans-latin-wght-normal.woff2') }}"
+    data-license="{{ url_for('static', filename='fonts/dm-sans.txt') }}" data-reader="{{ url_for('static', filename='css/reader.css') }}">
+    <header class="story-header">
+      <div>
+        <h1>Story <em>studio</em></h1>
+        <p>Build a scrolling website, one chapter at a time.</p>
+      </div>
+      <div class="story-actions">
+        <button class="text-link" data-open>Open project {{ arrow('up') }}</button>
+        <input hidden data-file type="file" accept=".json,application/json">
+        <button class="button" data-save>Save project</button>
+        <button class="button primary" data-export disabled>Export HTML {{ arrow('down') }}</button>
+      </div>
+    </header>
+    <noscript>Enable JavaScript to build and explore interactive stories.</noscript>
+    <p role="status" data-status></p>
+    <div class="workspace">
+      <section class="workbench" aria-label="Story preview">
+        <div class="preview-head">
+          <label class="choice">
+            <span class="sr-only">Story template</span>
+            <select data-template>
+              <option value="worlds">Far Orbit · Planets</option>
+              <option value="camera">Forma 01 · Camera</option>
+              <option value="custom" disabled>My story</option>
+            </select>
+          </label>
+          <div class="devices" role="group" aria-label="Screen size">
+            <button data-device="desktop" aria-pressed="true" aria-label="Desktop" title="Desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg></button>
+            <button data-device="phone" aria-pressed="false" aria-label="Phone" title="Phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></button>
+          </div>
+          <button data-expand class="text-link">Preview {{ arrow() }}</button>
+        </div>
+        <div class="viewer" data-viewer data-size="desktop">
+          <iframe data-frame sandbox="allow-scripts" title="Interactive story preview"></iframe>
+          <button data-exit class="button" hidden>Edit story {{ arrow('right') }}</button>
+          <p data-loading>Preparing the preview…</p>
+        </div>
+        <div class="chapters-head">
+          <p class="label" data-count>Chapters</p>
+          <button data-add>+ Add chapter</button>
+        </div>
+        <div data-chapters class="chapters" role="group" aria-label="Chapters"></div>
+      </section>
+      <aside class="inspector" aria-label="Story controls">
+        <div class="tabs" role="group" aria-label="Inspector">
+          <button data-tab="chapter" aria-pressed="true">Chapter</button>
+          <button data-tab="pins" aria-pressed="false">Hotspots</button>
+          <button data-tab="site" aria-pressed="false">Site</button>
+        </div>
+        <section data-panel="chapter">
+          <div class="section-head">
+            <p class="eyebrow" data-number>Chapter 01</p>
+            <button class="icon" data-earlier aria-label="Move chapter earlier" title="Move chapter earlier">{{ arrow('left') }}</button>
+            <button class="icon" data-later aria-label="Move chapter later" title="Move chapter later">{{ arrow('right') }}</button>
+          </div>
+          <label>Heading<input maxlength="60" data-field="title"></label>
+          <label>Eyebrow<input maxlength="48" data-field="label"></label>
+          <label>Story text<textarea maxlength="260" data-field="body" rows="4"></textarea></label>
+          <div class="pair">
+            <label>Artwork<select data-media></select></label>
+            <label>Transition<select data-field="transition">
+              <option>Orbit</option><option>Lift</option><option>Dissolve</option>
+            </select></label>
+          </div>
+          <label data-angle-box><span class="row">Starting angle <output data-angle></output></span><input type="range" aria-label="Starting angle" min="0" max="360" step="1" data-field="angle"></label>
+          <div class="row">
+            <button data-upload class="image-upload">+ Upload image</button>
+            <button data-clear hidden>Clear image</button>
+            <input hidden data-image type="file" accept="image/jpeg,image/webp,image/png">
+          </div>
+          <label data-alt-box hidden>Describe your image<input maxlength="160" data-field="alt"></label>
+          <div class="row manage">
+            <button data-duplicate>Duplicate</button>
+            <button data-remove>Remove chapter</button>
+          </div>
+        </section>
+        <section data-panel="pins" hidden>
+          <p class="explain">Place a detail on the artwork. Readers can select the + to open it. Hotspots on a planet follow its rotation.</p>
+          <div class="row">
+            <label class="choice">
+              <span class="sr-only">Selected hotspot</span>
+              <select data-pin></select>
+            </label>
+            <button class="small" data-add-pin>+ Add</button>
+          </div>
+          <div data-pin-controls>
+            <label>Hotspot title<input data-point="label" maxlength="40"></label>
+            <label>Detail<textarea data-point="note" rows="4" maxlength="220"></textarea></label>
+            <button class="button" data-place>Place on artwork</button>
+            <label>Horizontal position<input aria-label="Horizontal position" type="range" min="0" max="100" data-point="x"></label>
+            <label>Vertical position<input aria-label="Vertical position" type="range" min="0" max="100" data-point="y"></label>
+            <button data-delete-pin class="danger">Remove hotspot</button>
+          </div>
+        </section>
+        <section data-panel="site" hidden>
+          <label>Site name<input data-site="name" maxlength="32"></label>
+          <div class="pair">
+            <label>Theme<select data-site="theme"><option>Night</option><option>Paper</option></select></label>
+            <label>Accent<input type="color" data-site="accent"></label>
+          </div>
+          <label>Final button<input data-site="cta" maxlength="32" placeholder="Explore the collection"></label>
+          <label>Destination<input data-site="href" maxlength="512" placeholder="https:// or mailto:"></label>
+          <p class="explain" data-destination></p>
+          <p class="explain">Start with the copy and artwork from your own project. Use <strong>Open project</strong> to load a Launch kit, Motion or Story JSON file.</p>
+          <a class="text-link" href="{{ url_for('launch') }}">Build a launch kit {{ arrow() }}</a>
+        </section>
+      </aside>
+    </div>
+    <details class="story-help">
+      <summary>How to build a story</summary>
+      <p>Scroll the preview or open its index. Drag a planet sideways to turn it or adjust the camera iris. Use the left and right keys inside the preview to switch chapters. Press Escape to return from the expanded view.</p>
+      <p>Each story has one to eight chapters. Upload a PNG, JPEG or WebP, or choose built-in artwork. Add up to five hotspots per chapter. Select <strong>Place on artwork</strong> and click a spot in the preview, or adjust the position sliders.</p>
+      <p><strong>Save project</strong> keeps all edits and images in a JSON file for later. <strong>Export HTML</strong> creates one self-contained website. The final button opens its destination in the exported version. The preview keeps links inactive.</p>
+    </details>
+  </section>
+{% endblock %}
+{% block scripts %}
+  {% for script in ['lab', 'kit', 'motion', 'worlds', 'object', 'reader', 'story', 'story-editor'] %}
+    <script src="{{ url_for('static', filename='js/' + script + '.js') }}" defer></script>
+  {% endfor %}
+{% endblock %}
