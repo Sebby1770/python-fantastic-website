@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publish · Deepfield</title>
+<link rel="icon" href="data:,">
+<style id="reader-style">{{READER_STYLE}}</style>
+<style>{{EDITOR_STYLE}}</style>
+</head>
+<body>
+<div class="publisher">
+  <header class="actions">
+    <div>
+      <p class="stamp">Asteria Studio &nbsp; / &nbsp; Deepfield</p>
+      <h1>Expedition <em>journal</em></h1>
+    </div>
+    <div class="tools">
+      <button id="preview">Preview ↗</button>
+      <button id="download">Download HTML ↓</button>
+    </div>
+  </header>
+  <main class="desk">
+    <div class="monitor">
+      <div class="viewer">
+        <section id="edition" aria-label="Journal preview"></section>
+        <button id="exit" hidden>Edit journal ×</button>
+      </div>
+      <nav class="chapters" aria-label="Edit chapter"></nav>
+    </div>
+    <aside class="inspector">
+      <div class="row"><span id="chapter"></span><button id="reset">Reset text ↺</button></div>
+      <label><span id="title-label">Journal title</span><input id="title" maxlength="68"></label>
+      <label>Field notes<textarea id="caption" maxlength="340" rows="4"></textarea></label>
+      <div id="cover">
+        <label>Byline<input id="author" maxlength="64"></label>
+        <fieldset>
+          <legend>Cover illustration</legend>
+          <div class="worlds">
+            <button data-world="rings"><i></i>Rings</button>
+            <button data-world="ocean"><i></i>Ocean</button>
+            <button data-world="ember"><i></i>Ember</button>
+            <button data-world="frost"><i></i>Frost</button>
+          </div>
+        </fieldset>
+      </div>
+      <div id="landing" hidden>
+        <label>Annotation<select id="site"></select></label>
+        <label>Site note<textarea id="note" maxlength="240" rows="3"></textarea></label>
+      </div>
+      <div class="source"><span id="origin"></span><p id="explain"></p></div>
+      <p role="status" id="status"></p>
+    </aside>
+  </main>
+  <button id="project" class="hub">Save for Story studio ↓</button>
+  <a class="hub" href="https://sebby1770.github.io/murmurarium/deepfield.html">Explore the full Deepfield mission ↗</a>
+  <noscript>Enable JavaScript to assemble the expedition journal.</noscript>
+</div>
+<template id="font-licenses">{{LICENSES}}</template>
+<template id="pages">{{PAGES}}</template>
+<script>
+{{SCRIPTS}}
+</script>
+</body>
+</html>

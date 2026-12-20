@@ -17,6 +17,27 @@ flask --app app run --debug
 
 Open [the studio](http://127.0.0.1:5000/) and cycle through the three paper sculptures. Each case study links to the palette used to draw its artwork. The [journal](http://127.0.0.1:5000/journal) links directly to the relevant tools.
 
+## Publish a Deepfield expedition
+
+[Open the standalone publisher](https://sebby1770.github.io/python-fantastic-website/deepfield.html) · [Play the full mission](https://sebby1770.github.io/murmurarium/deepfield.html) · [View the phone layout](screenshots/deepfield-mobile.png)
+
+![Deepfield expedition journal editor with a rotating planet, simulated measurements and four editable chapters](screenshots/deepfield.png)
+
+**Publish** assembles a four-chapter journal from the simulated mission. The cover planet is an artistic reconstruction. The transit, receiver and surface pages use the mission’s captured images and readings. Opening [the local build](docs/deepfield.html) directly starts a synthetic sample with a light curve, an audio transmission and an illustrated landscape.
+
+1. Change the title, byline and cover illustration. Drag the globe or use its turn buttons.
+2. Review the period, depth and holdout measurement on the transit page. Use **Inspect** to enlarge an observation. Play the received WAV and add an interpretation beside the original decoded message.
+3. Select a landing site to edit its annotation. **Preview** opens a reading view. Use the arrows to move between pages and Escape to return.
+4. **Download HTML** packages the journal, audio, images, renderer and licensed fonts into one offline file. No data upload or external service is required. Inside Deepfield, downloading also marks the publishing stage complete.
+
+In standalone mode, **Save for Story studio** creates a separate editable JSON project. Open it in Story studio to reuse the chapter art and copy. That format supports up to 260 characters of body text and five markers per chapter. The HTML journal preserves the full readings, audio and annotations.
+
+### Building the publisher
+
+Run `python scripts/deepfield.py` to regenerate only the portable editor, or `python scripts/freeze.py` for the full Pages build. Flask serves the same bytes at `/deepfield.html`. The builder combines the files in `deepfield/` with Story studio’s globe renderer and bundled fonts. No JavaScript bundler or CDN is needed.
+
+The hub injects `window.deepfieldMission` before the editor starts. The editor posts only editable fields through `deepfield:draft` and the published title through `deepfield:complete`. In a standalone browser it uses local storage for edits where available. The completed journal contains the displayed mission record and omits unrelated hub state.
+
 ## Build a scrolling website in Story studio
 
 [Explore Far Orbit](https://sebby1770.github.io/python-fantastic-website/story/?view=worlds) · [Try the Forma 01 camera](https://sebby1770.github.io/python-fantastic-website/story/?view=camera) · [Open the editor](https://sebby1770.github.io/python-fantastic-website/story/)

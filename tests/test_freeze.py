@@ -99,6 +99,7 @@ def test_freeze_writes_pages_and_assets(tmp_path):
         f"{PAGES_ORIGIN}/launch/",
         f"{PAGES_ORIGIN}/motion/",
         f"{PAGES_ORIGIN}/story/",
+        f"{PAGES_ORIGIN}/deepfield.html",
         f"{PAGES_ORIGIN}/journal/",
         f"{PAGES_ORIGIN}/work/northline/",
         f"{PAGES_ORIGIN}/work/meridian/",
@@ -108,7 +109,7 @@ def test_freeze_writes_pages_and_assets(tmp_path):
     ]
     for loc in locs:
         assert loc in sitemap
-        assert loc.endswith("/")
+        assert loc.endswith("/") or loc == f"{PAGES_ORIGIN}/deepfield.html"
     assert "lab.json" not in sitemap
     assert "Allow: /" in robots
     assert f"Sitemap: {PAGES_ORIGIN}/sitemap.xml" in robots

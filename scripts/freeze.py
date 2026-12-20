@@ -26,6 +26,7 @@ def rewrite_urls(html: str, depth: int) -> str:
     html = re.sub(r'\b(href|action)="/lab(?=[?"#])', rf'\1="{prefix}lab/', html)
     html = re.sub(r'\bhref="/motion(?=[?"#])', rf'href="{prefix}motion/', html)
     html = re.sub(r'\bhref="/story(?=[?"#])', rf'href="{prefix}story/', html)
+    html = html.replace('href="/deepfield.html"', f'href="{prefix}deepfield.html"')
     html = html.replace('href="/launch"', f'href="{prefix}launch/"')
     html = html.replace('href="/#', f'href="{prefix}index.html#')
     html = re.sub(r'\bhref="/"', f'href="{prefix}index.html"', html)
@@ -39,6 +40,7 @@ def sitemap_locs() -> list[str]:
         f"{PAGES_ORIGIN}/launch/",
         f"{PAGES_ORIGIN}/motion/",
         f"{PAGES_ORIGIN}/story/",
+        f"{PAGES_ORIGIN}/deepfield.html",
         f"{PAGES_ORIGIN}/journal/",
     ]
     locs.extend(f"{PAGES_ORIGIN}/work/{item.slug}/" for item in WORK)
@@ -161,6 +163,8 @@ def _render_site(dest: Path) -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(rewrite_urls(response.get_data(as_text=True), depth), encoding="utf-8")
 
+    from scripts.deepfield import build_editor
+    (dest / "deepfield.html").write_text(build_editor(), encoding="utf-8")
     write_sitemap(dest)
     write_robots(dest)
     write_feed(dest)

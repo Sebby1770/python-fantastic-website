@@ -10,6 +10,7 @@ from time import monotonic
 
 from flask import Flask, abort, jsonify, render_template, request
 
+from scripts.deepfield import build_editor
 from studio import (
     INK,
     TYPE_RATIOS,
@@ -347,6 +348,10 @@ def create_app() -> Flask:
             services=SERVICES,
             process=PROCESS,
         )
+
+    @app.get("/deepfield.html")
+    def deepfield():
+        return build_editor()
 
     @app.get("/story")
     def story():

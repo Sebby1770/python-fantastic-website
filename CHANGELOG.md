@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the offline Deepfield expedition publisher with a rotating cover, recorded mission imagery, transit statistics, playable radio captures and editable surface annotations.
+- Added an independent simulated example, standalone HTML journals, Story studio project exports and deterministic builds for Flask and Pages.
+
 - Added Story studio with editable scrolling chapters, clickable hotspots, photo imports, a sandboxed responsive preview and portable single-file HTML.
 - Added Far Orbit, an interactive fictional planet guide, and Forma 01, a product story with an adjustable camera iris.
 - Added imports from Launch kit and Motion, local story drafts, JSON round trips and tests for the standalone reader.
