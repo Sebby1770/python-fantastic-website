@@ -124,13 +124,14 @@
     download(JSON.stringify(project, null, 2), "application/json", project.name, "-story.json");
     $("status").textContent = "Open this project in Story studio. The HTML export also includes audio and instrument readings.";
   };
+  const journalAssets = () => ({
+    style: $("reader-style").textContent, pages: $("pages").innerHTML,
+    license: $("font-licenses").innerHTML,
+  });
   $("download").onclick = () => {
     const book = applyEdits(mission, edits);
     const title = book.chapters[0].title;
-    const html = portableExpedition(book, {
-      style: $("reader-style").textContent, pages: $("pages").innerHTML,
-      license: $("font-licenses").innerHTML,
-    });
+    const html = portableExpedition(book, journalAssets());
     download(html, "text/html;charset=utf-8", title, "-journal.html");
     $("status").textContent = "Journal ready. Open the HTML file in a browser to explore offline.";
     if (hub) setTimeout(() => {
@@ -138,4 +139,11 @@
     }, 200);
   };
   select(current);
+  cinemaPlayer(() => applyEdits(mission, edits), film => {
+    edits.film = film;
+    save();
+  }, book => {
+    const html = portableExpedition(book, journalAssets(), true);
+    download(html, "text/html;charset=utf-8", book.chapters[0].title, "-film.html");
+  }, location.hash === "#cinema");
 })();

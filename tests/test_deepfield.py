@@ -35,7 +35,9 @@ def publisher():
     if not shutil.which("node"):
         pytest.skip("Node.js needed for client-side tests")
     sources = [
-        "static/js/kit.js", "static/js/worlds.js", "static/js/story.js", "deepfield/mission.js", "deepfield/reader.js",
+        "static/js/kit.js", "static/js/worlds.js", "static/js/story.js", "static/js/webm.js",
+        "deepfield/mission.js", "deepfield/reader.js", "deepfield/score.js",
+        "deepfield/frames.js", "deepfield/cinema.js",
     ]
     scripts = "\n".join((ROOT / name).read_text() for name in sources)
     prelude = """
@@ -116,4 +118,66 @@ def test_export_is_inert_until_reader_starts(publisher):
       assert(!html.includes("postMessage"));
       assert(html.includes(audio));
       new Function(html.split("<script>")[1].split("</script>")[0]);
+    """)
+
+
+def test_optional_science_fields_and_old_missions(publisher):
+    publisher("""
+      const previous = expedition(source);
+      const old = applyEdits(previous, initialEdits(previous, { version:1, author:"Kai" }));
+      assert.deepEqual(filmPlan(old).scenes.map(s => s.id), ["arrival", "transit", "signal", "landing"]);
+      assert.equal(old.author, "Kai");
+      source.discover.spectrum = { gases:["CO", "O2", "CO"], target:"CO", confidence:.93, exposure:5 };
+      source.listen.contact = { notes:[2, 5, 7, 3, 0], reply:"echo", answer:"We hear you" };
+      source.land.samples = [{name:"Quartz", x:.45, y:.32, detail:"Violet"}];
+      const mission = expedition(source);
+      assert.deepEqual(mission.chapters[1].spectrum.gases, ["CO", "O2"]);
+      assert.equal(mission.chapters[2].contact.answer, "We hear you");
+      assert.equal(mission.chapters[3].samples[0].detail, "Violet");
+      const draft = initialEdits(mission);
+      draft.film = { cut:"Teaser", score:"Pulse", look:"Silver", frame:"Vertical" };
+      const book = applyEdits(mission, initialEdits(mission, draft));
+      const plan = filmPlan(book);
+      assert.equal(plan.scenes.length, 6);
+      assert.equal(plan.frame, "Vertical");
+      assert.equal(plan.look, "Silver");
+      assert.equal(plan.scenes[0].start, 0);
+      assert.equal(plan.total, plan.scenes.at(-1).end);
+      assert(plan.scenes.every((s,i) => s.end - s.start === s.seconds && (!i || s.start === plan.scenes[i-1].end)));
+      source.listen.contact.notes = [0, 8, 1, 2, 3];
+      source.discover.spectrum.confidence = 2;
+      source.land.samples.push({name:"Outside", x:1.01, y:.3});
+      const malformed = expedition(source);
+      assert.equal(malformed.chapters[1].spectrum, null);
+      assert.equal(malformed.chapters[2].contact, null);
+      assert.equal(malformed.chapters[3].samples.length, 1);
+      assert.equal(initialEdits(mission, {version:1,film:{score:"toString"}}).film.score, "Aurora");
+    """)
+
+
+def test_score_uses_the_recording_and_returned_notes(publisher):
+    publisher("""
+      source.listen.contact = { notes:[3, 4, 0, 6, 7], reply:"trace", answer:"A point of light" };
+      const mission = expedition(source);
+      const book = applyEdits(mission, initialEdits(mission));
+      book.film.cut = "Teaser";
+      book.film.score = "Field";
+      const plan = filmPlan(book);
+      const clip = new Float32Array(48000).fill(.4);
+      const pcm = filmSound(book, plan, clip);
+      assert.equal(pcm.length, plan.total * 48000);
+      const radio = plan.scenes.find(s => s.id === "signal");
+      assert.equal(pcm[radio.start * 48000], 0);
+      assert(pcm[(radio.start + 1) * 48000] > .3);
+      const reply = plan.scenes.find(s => s.id === "contact");
+      assert(pcm.slice(reply.start * 48000, reply.end * 48000).some(v => Math.abs(v) > .1));
+      // Pad four (zero-based note 3) is 19 semitones above 110 Hz.
+      const start = Math.round(48000 * (reply.start + .1 * reply.seconds + .025));
+      let cycles = 0;
+      for (let i = start; i < start + 9600; i++) {
+        if (pcm[i] <= 0 && pcm[i + 1] > 0) cycles++;
+      }
+      assert(Math.abs(cycles / .2 - 329.63) < 5);
+      assert(pcm.every(n => Math.abs(n) <= 1));
+      assert.equal(filmSound(book, {...plan, score:"Silent"}, clip), null);
     """)

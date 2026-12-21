@@ -26,7 +26,7 @@ def rewrite_urls(html: str, depth: int) -> str:
     html = re.sub(r'\b(href|action)="/lab(?=[?"#])', rf'\1="{prefix}lab/', html)
     html = re.sub(r'\bhref="/motion(?=[?"#])', rf'href="{prefix}motion/', html)
     html = re.sub(r'\bhref="/story(?=[?"#])', rf'href="{prefix}story/', html)
-    html = html.replace('href="/deepfield.html"', f'href="{prefix}deepfield.html"')
+    html = html.replace('href="/deepfield.html', f'href="{prefix}deepfield.html')
     html = html.replace('href="/launch"', f'href="{prefix}launch/"')
     html = html.replace('href="/#', f'href="{prefix}index.html#')
     html = re.sub(r'\bhref="/"', f'href="{prefix}index.html"', html)

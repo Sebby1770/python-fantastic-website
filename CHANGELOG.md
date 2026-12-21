@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added Deepfield Cinema to the publisher and exported journals. Direct a wide or vertical expedition film with chapter navigation, a transcript, three cuts, three color treatments and a soundtrack that includes the radio signal.
+- Added optional atmospheric findings, beacon replies and collected samples to the journal and film. Existing four-chapter missions still play.
+- Added standalone HTML film players, PNG frame captures and 24 fps WebM exports using Motion studio’s shared encoder.
+
 - Added the offline Deepfield expedition publisher with a rotating cover, recorded mission imagery, transit statistics, playable radio captures and editable surface annotations.
 - Added an independent simulated example, standalone HTML journals, Story studio project exports and deterministic builds for Flask and Pages.
 

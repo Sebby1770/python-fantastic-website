@@ -75,3 +75,12 @@ legend { margin-bottom:.48rem; }
 .chapters i[data-world="frost"] { filter:hue-rotate(190deg) saturate(.7) brightness(1.5); }
 .chapters i[data-world="ember"] { filter:hue-rotate(-30deg) saturate(1.6); }
 @media(max-width:500px){.hub + .hub{margin-left:0;display:block}}
+#watch { color:#ffd5a4; border-color:#ffab6277; }
+#watch:hover { background:#ffab6210; }
+@media(max-width:760px){
+  .tools { flex-wrap:wrap; gap:.38rem; }
+  .tools button { white-space:nowrap; padding:.55rem .62rem; font-size:.81rem; }
+}
+@media(max-width:365px){
+  .tools button { font-size:.73rem; padding-inline:.43rem; }
+}

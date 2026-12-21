@@ -17,6 +17,20 @@ flask --app app run --debug
 
 Open [the studio](http://127.0.0.1:5000/) and cycle through the three paper sculptures. Each case study links to the palette used to draw its artwork. The [journal](http://127.0.0.1:5000/journal) links directly to the relevant tools.
 
+## Direct an expedition film
+
+[Open Deepfield Cinema](https://sebby1770.github.io/python-fantastic-website/deepfield.html#cinema) · [View the vertical cut](screenshots/cinema-mobile.png)
+
+![A ringed planet fills the opening shot of Lyra 47 b in Deepfield Cinema](screenshots/cinema.png)
+
+Choose **Play film** in the publisher or in any newly exported journal. The film follows your expedition from orbit to the landing site. The eclipse uses your recorded transit depth. A moving cursor traces the received waveform and the soundtrack includes a clip of your radio capture. A spectrum adds a molecular illustration, a successful contact plays back the five beacon pitches, and collected samples guide the camera over the landing photo. Older mission records work with four core scenes.
+
+1. Scrub the timeline, select a chapter or read the **Film transcript**. Go **Back to journal** to change the title, credits, text and cover planet.
+2. Choose a cut and a color treatment. **Aurora** and **Pulse** build musical arrangements from the mission seed. **Field audio** keeps the radio and beacon tones. **Mute** affects playback only. Choose **Silent** for a video without audio.
+3. Switch between wide (1280 × 720) and vertical (720 × 1280) compositions. **Save frame** downloads a PNG of the current shot.
+4. **Save film player** in the publisher packages the film and journal in one offline HTML file. It opens paused. In the mission hub, use **Download HTML** in the journal editor to complete the expedition.
+5. **Export video** renders a 24 fps WebM with VP8 video and optional Opus audio. It requires browser support for the corresponding WebCodecs encoders, usually on HTTPS or localhost. The standalone player and PNG snapshots also work without WebCodecs.
+
 ## Publish a Deepfield expedition
 
 [Open the standalone publisher](https://sebby1770.github.io/python-fantastic-website/deepfield.html) · [Play the full mission](https://sebby1770.github.io/murmurarium/deepfield.html) · [View the phone layout](screenshots/deepfield-mobile.png)
@@ -34,7 +48,7 @@ In standalone mode, **Save for Story studio** creates a separate editable JSON p
 
 ### Building the publisher
 
-Run `python scripts/deepfield.py` to regenerate only the portable editor, or `python scripts/freeze.py` for the full Pages build. Flask serves the same bytes at `/deepfield.html`. The builder combines the files in `deepfield/` with Story studio’s globe renderer and bundled fonts. No JavaScript bundler or CDN is needed.
+Run `python scripts/deepfield.py` to regenerate only the portable editor, or `python scripts/freeze.py` for the full Pages build. Flask serves the same bytes at `/deepfield.html`. The builder combines the files in `deepfield/` with Story studio’s globe renderer, the shared WebM encoder and bundled fonts. No JavaScript bundler or CDN is needed.
 
 The hub injects `window.deepfieldMission` before the editor starts. The editor posts only editable fields through `deepfield:draft` and the published title through `deepfield:complete`. In a standalone browser it uses local storage for edits where available. The completed journal contains the displayed mission record and omits unrelated hub state.
 
@@ -146,7 +160,7 @@ With Node.js 22 installed, pytest compares the browser and Python engines across
 - `app.py` contains the Flask routes, project descriptions, journal and form validation.
 - `studio.py` and `static/js/lab.js` handle the palette, WCAG contrast, CIE76 distances, mixes, type scales and exports. `static/js/workspace.js` handles interactions and browser storage.
 - `static/js/kit.js` draws the identity and formats the standalone page. `launch.js` manages drafts, previews, imports and PNG rendering. `archive.js` assembles the ZIP locally.
-- `static/js/motion.js` defines the editable film, deterministic frame renderer and score generator. `director.js` runs the editor and `trailer.js` handles playback, the standalone player and WebCodecs export with a small two-track WebM writer.
+- `static/js/motion.js` defines the editable film, deterministic frame renderer and score generator. `director.js` runs the editor and `trailer.js` handles playback and the standalone player. Motion and Deepfield Cinema share the two-track WebCodecs encoder and WebM writer in `static/js/webm.js`.
 - `static/js/story.js` handles templates, project validation and portable HTML. `story-editor.js` manages the sandboxed preview and draft storage. `reader.js` handles scrolling, keyboard navigation and hotspots. `worlds.js` projects cached, tileable terrain maps onto lit spheres. `object.js` draws the camera and adjustable iris.
 - `templates/` and `static/css/` provide layouts, responsive styles, reduced motion and print styles.
 - `python scripts/make_assets.py` redraws the three paper studies and three project prints with the Python standard library. The renderer projects overlapping elliptical sheets into a depth buffer. Each project print uses colors from its own seed.

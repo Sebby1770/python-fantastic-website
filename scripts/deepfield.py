@@ -27,12 +27,13 @@ def build_editor() -> str:
     licenses = "\n".join((FONTS / name).read_text(encoding="utf-8")
                          for name in ("dm-sans.txt", "newsreader.txt"))
     scripts = [(ROOT / "static/js/worlds.js").read_text(encoding="utf-8")]
-    scripts.extend(read(name) for name in ("mission.js", "example.js", "reader.js", "publisher.js"))
+    scripts.append((ROOT / "static/js/webm.js").read_text(encoding="utf-8"))
+    scripts.extend(read(name) for name in ("mission.js", "example.js", "reader.js", "score.js", "frames.js", "cinema.js", "publisher.js"))
     if any("</script" in script.lower() for script in scripts):
         raise ValueError("A source file contains an unescaped script terminator")
     return (
         read("editor.html")
-        .replace("{{READER_STYLE}}", "\n".join(faces) + "\n" + read("reader.css"))
+        .replace("{{READER_STYLE}}", "\n".join(faces) + "\n" + read("reader.css") + "\n" + read("cinema.css"))
         .replace("{{EDITOR_STYLE}}", read("editor.css"))
         .replace("{{LICENSES}}", escape(licenses))
         .replace("{{PAGES}}", read("pages.html"))

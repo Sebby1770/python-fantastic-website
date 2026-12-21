@@ -26,6 +26,24 @@ function expedition(source, example = false) {
   const code = string(l.code, "—", 72);
   const signal = media(l.audio, "audio");
   const seed = Number.isInteger(source.seed) ? source.seed >>> 0 : 0;
+  const s = d.spectrum;
+  const validGas = g => typeof g === "string" && /^[A-Z][A-Za-z0-9]{0,11}$/.test(g);
+  const spectrum = s && Array.isArray(s.gases) && validGas(s.target) &&
+    Number.isFinite(s.confidence) && s.confidence >= 0 && s.confidence <= 1 &&
+    Number.isFinite(s.exposure) && s.exposure >= 0
+    ? { gases: [...new Set(s.gases.filter(validGas))].slice(0, 12), target: s.target,
+        exposure: s.exposure, confidence: s.confidence } : null;
+  const t = l.contact;
+  const contact = t && Array.isArray(t.notes) && t.notes.length === 5 &&
+    t.notes.every(n => Number.isInteger(n) && n >= 0 && n <= 7) &&
+    ["greet", "trace", "echo"].includes(t.reply)
+    ? { notes: [...t.notes], reply: t.reply, answer: string(t.answer, "", 200) } : null;
+  const samples = (Array.isArray(m.samples) ? m.samples : [])
+    .filter(p => p && [p.x, p.y].every(n => Number.isFinite(n) && n >= 0 && n <= 1))
+    .slice(0, 8).map((p, i) => ({
+      name: string(p.name, "Sample " + (i + 1), 64), x: p.x, y: p.y,
+      detail: string(p.detail, "", 320),
+    }));
   const chapters = [
     {
       section: "Cover", title: planet,
@@ -39,7 +57,8 @@ function expedition(source, example = false) {
       caption: Number.isFinite(d.period) && Number.isFinite(d.depth)
         ? `Each pass of ${planet} dims its star by ${depth}. The pattern returns every ${d.period.toFixed(3)} days.`
         : "No transit was recorded. This observation remains open.",
-      image: media(d.image), alt: "Transit light curve",
+      image: media(d.image), alt: "Transit light curve", spectrum,
+      depth: Number.isFinite(d.depth) && d.depth >= 0 && d.depth <= 1 ? d.depth : null,
       metrics: [["Period", period], ["Depth", depth], ["Duration", value(d.duration, " h")],
         ["Holdout depth", value(d.holdout, "%", 3, 100)], ["Repeats", value(d.repeats, "", 0)]],
     },
@@ -47,7 +66,7 @@ function expedition(source, example = false) {
       section: "Signal", title: "A voice in the noise",
       caption: message ? "The receiver resolved a sequence of pulses. The original decoded transmission is reproduced below."
         : "The receiver is still listening. No message was decoded.",
-      image: media(l.image), alt: "Receiver observation", audio: signal, message,
+      image: media(l.image), alt: "Receiver observation", audio: signal, message, contact,
       metrics: [["Carrier", frequency], ["Call sign", code]],
     },
     {
@@ -56,7 +75,7 @@ function expedition(source, example = false) {
         : "The mission has no landing record yet.",
       image: media(m.image), alt: "Terrain survey of " + terrain,
       metrics: [["Elevation", value(m.elevation, " m", 0)], ["Sites", String(sites.length)]],
-      sites,
+      sites, samples,
     },
   ];
   return { name, seed, planet, example, chapters };
@@ -68,6 +87,7 @@ function initialEdits(mission, draft = {}) {
   return {
     version: 1,
     chapter: Number.isInteger(edits.chapter) && edits.chapter >= 0 && edits.chapter < 4 ? edits.chapter : 0,
+    film: filmOptions(edits.film),
     author: text(edits.author, "Deepfield survey team", 64),
     world: ["rings", "ocean", "ember", "frost"].includes(edits.world) ? edits.world : "rings",
     chapters: mission.chapters.map((chapter, i) => ({
@@ -84,12 +104,12 @@ function applyEdits(mission, edits) {
     ...c, title: edits.chapters[i].title.trim() || c.title, caption: edits.chapters[i].caption.trim(),
   }));
   chapters[3].sites = chapters[3].sites.map((site, i) => ({ ...site, note: edits.notes[i].trim() }));
-  return { ...mission, chapters, author: edits.author.trim(), world: edits.world };
+  return { ...mission, chapters, film: filmOptions(edits.film), author: edits.author.trim(), world: edits.world };
 }
 
 // JSON is inert inside the script even if any title or annotation contains a
 // script end tag. Only the reader, visible data and licensed typography travel.
-function portableExpedition(book, assets) {
+function portableExpedition(book, assets, premiere = false) {
   const title = book.chapters[0].title.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   const record = JSON.stringify(book).replaceAll("<", "\\u003c");
   return `<!doctype html>
@@ -107,7 +127,18 @@ function portableExpedition(book, assets) {
 <script>
 ${createWorldRenderer}
 ${editionReader}
-editionReader(document.querySelector("#edition"), ${record});
+${webmWriter}
+const AUDIO_CONFIG = ${JSON.stringify(AUDIO_CONFIG)};
+${encodeScore}
+${recordWebM}
+${filmOptions}
+${filmPlan}
+${filmSound}
+${filmArtist}
+${cinemaPlayer}
+const publication = ${record};
+editionReader(document.querySelector("#edition"), publication);
+cinemaPlayer(() => publication, null, null, ${Boolean(premiere)});
 <\/script>
 </body>
 </html>`;

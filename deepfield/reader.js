@@ -11,6 +11,12 @@ function editionReader(container, initial, change) {
   const book = el(".book");
   let data = initial, page = -1, rotation = 0, hold, frame = 0, previous;
   const chapter = () => data.chapters[page];
+  if (!change) {
+    const watch = document.createElement("button");
+    watch.id = "watch";
+    watch.textContent = "▶ Play film";
+    el(".mast").append(watch);
+  }
   function paint() {
     if (page !== 0 || frame) return;
     frame = requestAnimationFrame(() => {
@@ -67,6 +73,25 @@ function editionReader(container, initial, change) {
       group.lastChild.textContent = value;
       return group;
     }));
+    const findings = el(".findings");
+    findings.replaceChildren();
+    if (c.spectrum) {
+      const s = c.spectrum;
+      findings.textContent = "Search for " + s.target + " · " + (s.confidence * 100).toFixed(1) +
+        "% confidence · Exposure " + s.exposure + ". Gases: " + (s.gases.join(", ") || "none") + ".";
+    }
+    if (c.contact) {
+      findings.textContent = "Reply · " + c.contact.reply + "  /  " + c.contact.notes.map(n => n + 1).join(" ") +
+        (c.contact.answer ? " — " + c.contact.answer : "");
+    }
+    for (const sample of c.samples || []) {
+      const item = document.createElement("details");
+      const name = document.createElement("summary");
+      name.textContent = sample.name;
+      item.append(name, sample.detail);
+      findings.append(item);
+    }
+    findings.hidden = !findings.childNodes.length;
     if (moved) {
       el(".copy").scrollTop = 0;
       panel.hidden = true;
@@ -145,6 +170,7 @@ function editionReader(container, initial, change) {
     b.onclick = () => { rotation += i ? .43 : -.43; paint(); };
   });
   document.addEventListener("keydown", e => {
+    if (document.querySelector("#cinema[open]")) return;
     if (e.key === "Escape" && (!lightbox.hidden || !panel.hidden)) { e.stopImmediatePropagation(); close(); return; }
     if (e.target.closest("input,textarea,select,audio,button:not(#edition button)") || !lightbox.hidden) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {

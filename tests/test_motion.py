@@ -24,7 +24,7 @@ def test_motion_entry_points_and_assets(tmp_path):
     page = (site / "motion/index.html").read_text()
     assert "/static/" not in page
     assert 'href="../launch/"' in page
-    for file in ("js/motion.js", "js/director.js", "js/trailer.js", "css/motion.css",
+    for file in ("js/motion.js", "js/director.js", "js/webm.js", "js/trailer.js", "css/motion.css",
                  "fonts/dm-sans-latin-wght-normal.woff2", "fonts/dm-sans.txt"):
         assert f'"../{file}"' in page
         assert (site / file).read_bytes() == (ROOT / "static" / file).read_bytes()
@@ -35,7 +35,7 @@ def motion():
     if not shutil.which("node"):
         pytest.skip("Node.js needed to exercise the browser renderer")
     engine = "\n".join((ROOT / "static/js" / name).read_text()
-                       for name in ("lab.js", "kit.js", "motion.js", "trailer.js"))
+                       for name in ("lab.js", "kit.js", "motion.js", "webm.js", "trailer.js"))
 
     def execute(script):
         code = (

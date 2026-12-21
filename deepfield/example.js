@@ -108,10 +108,17 @@ function exampleMission() {
 
   return {
     name: "Lyra 47", seed: 43118,
-    discover: { name: "Lyra 47 b", period: 3.2, depth: .01315, duration: 3.84, holdout: .01289, repeats: 9, image: transit },
-    listen: { frequency: 142.303, code: "AE-714", message: "AE-714", image: spectrum, audio: "data:audio/wav;base64," + btoa(bytes) },
+    discover: { name: "Lyra 47 b", period: 3.2, depth: .01315, duration: 3.84, holdout: .01289, repeats: 9, image: transit,
+      spectrum: { gases: ["H2O", "CO2", "CH4"], target: "H2O", exposure: 5, confidence: .927 } },
+    listen: { frequency: 142.303, code: "AE-714", message: "AE-714", image: spectrum,
+      contact: { notes: [1, 4, 3, 6, 5], reply: "echo", answer: "The mountains remember your first transmission." }, audio: "data:audio/wav;base64," + btoa(bytes) },
     land: {
       title: "Amethyst Reach", elevation: 831, image: terrainImage,
+      samples: [
+        { name: "Violet basalt", x: .21, y: .57, detail: "A ribbon of pale crystals crosses the fractured rock." },
+        { name: "Sunlit shale", x: .63, y: .66, detail: "Thin layers of sediment follow the western slope." },
+        { name: "Glass beads", x: .86, y: .76, detail: "Small spheres scatter light across the valley floor." },
+      ],
       sites: [{ name: "Sunfall Ridge", x: .7, y: .49 }, { name: "The saddle", x: .35, y: .64 }, { name: "Aster landing", x: .53, y: .82 }],
     },
   };

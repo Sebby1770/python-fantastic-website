@@ -101,6 +101,100 @@ body.standalone{height:100dvh;width:100vw}
   .book[data-cover=true] dl{column-gap:3cqw}
   .book[data-cover=true] dd{font-size:clamp(11px,3.4cqw,21px)}
 }
+
+.book .findings { margin-top:1.2rem; font:450 clamp(13px,1.35cqw,20px)/1.45 "DM Sans",sans-serif; color:#dddfe8; }
+.book .findings details { border-top:1px solid #ffffff36; padding:.5rem 0; }
+.book .findings summary { color:var(--gold); cursor:pointer; }
+.book #watch { color:#ffcb94; margin-left:.5em; white-space:nowrap; font-weight:550; border:1px solid #ffb47763; padding:.41em .8em; border-radius:4em; }
+.book #watch:hover { background:#ffbd81; color:#080b12; }
+body:has(#cinema[open]) { overflow:hidden; }
+#cinema {
+  --focus:#ffb06b; --line:#ffffff2e; --dim:#adb5c6; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none;
+  border:none; margin:0; padding:0; background:#080b12; color:#fff8ee;
+  overflow:auto; color-scheme:dark; overscroll-behavior:contain;
+}
+#cinema:focus { outline:none; }
+#cinema::backdrop { background:#080b12; }
+.cinema-inner { max-width:1560px; margin:auto; width:94%; padding:clamp(1.2rem,3.3vh,2.8rem) 0; }
+.film-head,.film-transport,.film-title-row,.film-actions button { display:flex; align-items:center; justify-content:space-between; gap:.84rem; }
+.film-head { margin-bottom:clamp(1.15rem,3vh,2rem); }
+.film-head h2 { margin:.25rem 0 0; font-weight:490; letter-spacing:-.058em; line-height:1.02; font-size:clamp(2rem,3.5vw,3.65rem); overflow-wrap:anywhere; }
+.film-tag,#runtime,#film-time,.film-chapters small,.film-actions span { font:500 .73rem/1.4 var(--mono); }
+.film-tag { color:var(--focus); text-transform:uppercase; letter-spacing:.12em; margin:0; }
+#close-film { padding:.62rem 1rem; border:1px solid var(--line); border-radius:3rem; font-size:.9rem; white-space:nowrap; }
+#close-film:hover,.film-actions button:enabled:hover,.film-chapters button:enabled:hover { border-color:var(--focus); }
+.cinema-work { display:grid; grid-template-columns:minmax(0,1fr) clamp(17.5rem,22.2vw,21rem); gap:clamp(1.5rem,2.7vw,3.3rem); }
+.screening { min-width:0; }
+.movie-wrap { position:relative; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; aspect-ratio:16/9; border-radius:.75rem; overflow:hidden; background:#020306; box-shadow:0 0 0 1px #ffffff1f; }
+#movie { display:block; min-width:0; min-height:0; width:100%; height:auto; cursor:pointer; }
+#movie[width="720"] { width:31.640625%; }
+#preparing { position:absolute; inset:0; margin:0; display:grid; place-items:center; background:#0d121d; }
+.film-transport { padding:1rem 0; }
+.film-transport button { min-height:2.3rem; }
+#play { height:2.7rem; width:2.7rem; flex-shrink:0; border-radius:3rem; font-size:1.08rem; font-weight:650; background:var(--focus); color:#100d0d; }
+#rewind { font-size:1.38rem; min-width:1.7rem; }
+#mute { color:var(--dim); width:4rem; font-size:.88rem; }
+#film-time { font-size:.83rem; white-space:nowrap; letter-spacing:0; }
+#scrub { flex:1; min-width:0; accent-color:var(--focus); height:2.3rem; cursor:pointer; }
+.film-chapters { display:grid; gap:.55rem; grid-template-columns:repeat(auto-fit,minmax(95px,1fr)); }
+.film-chapters button { border:1px solid var(--line); border-radius:.48rem; background:#0e131e; font-size:clamp(.85rem,1.1vw,1rem); font-weight:550; padding:.78rem; text-align:left; letter-spacing:-.025em; }
+.film-chapters small { color:var(--dim); display:block; margin-bottom:.2rem; }
+.film-chapters [aria-current=true] { background:#231c1a; border-color:var(--focus); }
+.film-chapters [aria-current=true] small { color:var(--focus); }
+.cut-room { min-width:0; }
+.film-title-row { padding:0 0 1rem; margin-bottom:1.1rem; border-bottom:1px solid var(--line); }
+#runtime { color:var(--dim); }
+.film-settings { display:grid; grid-template-columns:1fr 1fr; gap:1rem .6rem; }
+.film-settings label { display:grid; min-width:0; gap:.38rem; font-size:.85rem; font-weight:500; }
+.film-settings select { padding:.6rem .36rem; border-radius:.4rem; cursor:pointer; background:#111723; width:100%; min-width:0; font-size:.92rem; font-weight:400; border:1px solid #ffffff45; }
+.film-actions { display:grid; gap:.68rem; margin:1.45rem 0 .75rem; }
+.film-actions button { border:1px solid #ffffff4a; font-size:.95rem; font-weight:540; letter-spacing:-.02em; border-radius:2rem; padding:.76rem 1rem; }
+.film-actions span { font-size:.78rem; }
+#film-html, #film-html[hidden] + #video { background:var(--focus); color:#100e09; border-color:transparent; }
+#film-html:hover, #film-html[hidden] + #video:hover:enabled { background:#ffcc9d; }
+#video-progress { width:100%; accent-color:var(--focus); }
+#film-status:empty { display:none; }
+#film-status { color:var(--focus); font-size:.85rem; }
+#transcript { margin-top:1.3rem; border-block:1px solid var(--line); padding:.9rem 0; font-size:.92rem; overflow-wrap:anywhere; }
+#transcript summary { cursor:pointer; }
+#transcript strong { display:block; color:var(--focus); font-weight:500; }
+#transcript p,.film-note { color:var(--dim); font-size:.86rem; }
+.film-note { margin:1rem 0 0; }
+@media (max-width:1100px) {
+  .film-chapters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .film-chapters button { padding:.5rem; }
+}
+@media(max-width:890px){
+  .cinema-work { grid-template-columns:minmax(0,1fr); }
+  .film-settings { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .film-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .film-settings select { font-size:1rem; }
+  .movie-wrap:has(#movie[width="720"]) { aspect-ratio:auto; height:min(65svh,145vw); }
+  #movie[width="720"] { width:auto; height:100%; max-width:100%; object-fit:contain; }
+}
+@media(max-width:610px){
+  .cinema-inner { width:92%; }
+  .film-head { align-items:start; }
+  .film-head h2 { font-size:1.72rem; }
+  .film-tag { font-size:.66rem; }
+  #close-film { font-size:.78rem; padding:.5rem .65rem; }
+  .film-transport { gap:.32rem .6rem; flex-wrap:wrap; padding:.5rem 0 .92rem; }
+  #scrub { order:-1; flex-basis:100%; margin:0; }
+  #film-time { margin-right:auto; font-size:.76rem; }
+  .film-chapters button { font-size:.8rem; }
+  .film-chapters small { font-size:.63rem; }
+  .film-settings { grid-template-columns:1fr 1fr; }
+  .film-actions { grid-template-columns:1fr; }
+  .film-title-row { padding-bottom:.7rem; margin-bottom:.82rem; }
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+  .film-head { margin-bottom:.7rem; }
+  .film-head h2 { font-size:1.4rem; }
+  .cinema-inner { padding: .7rem 0; }
+  .movie-wrap { max-height:62dvh; margin:auto; }
+  .film-transport { padding:.45rem 0; }
+}
 </style>
 <style>body { --amber:#ffab62; --muted:#a8adbb; --line:#ffffff28; --mono:Consolas,monospace; color-scheme:dark; }
 .publisher { width:min(94%,1536px); margin:auto; padding:clamp(1.1rem,3vh,2.2rem) 0 1.5rem; }
@@ -179,6 +273,15 @@ legend { margin-bottom:.48rem; }
 .chapters i[data-world="frost"] { filter:hue-rotate(190deg) saturate(.7) brightness(1.5); }
 .chapters i[data-world="ember"] { filter:hue-rotate(-30deg) saturate(1.6); }
 @media(max-width:500px){.hub + .hub{margin-left:0;display:block}}
+#watch { color:#ffd5a4; border-color:#ffab6277; }
+#watch:hover { background:#ffab6210; }
+@media(max-width:760px){
+  .tools { flex-wrap:wrap; gap:.38rem; }
+  .tools button { white-space:nowrap; padding:.55rem .62rem; font-size:.81rem; }
+}
+@media(max-width:365px){
+  .tools button { font-size:.73rem; padding-inline:.43rem; }
+}
 </style>
 </head>
 <body>
@@ -190,6 +293,7 @@ legend { margin-bottom:.48rem; }
     </div>
     <div class="tools">
       <button id="preview">Preview ↗</button>
+      <button id="watch">▶ Play film</button>
       <button id="download">Download HTML ↓</button>
     </div>
   </header>
@@ -428,6 +532,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <blockquote hidden></blockquote>
       <p class="byline"></p>
       <dl></dl>
+      <div class="findings" hidden></div>
     </div>
     <div class="subject">
       <div class="sphere">
@@ -618,6 +723,153 @@ function createWorldRenderer(canvas, width = 1024) {
   };
 }
 
+/* Seekable WebM with an optional mono Opus track. Each one-second cluster starts on a VP8 key
+   frame. Times are encoded in milliseconds, derived from absolute frame numbers. */
+function webmWriter(width, height, fps, audio) {
+  const text = value => new TextEncoder().encode(value);
+  const bytes = (n, count) => Uint8Array.from({ length: count }, (_, i) =>
+    Math.floor(n / 256 ** (count - i - 1)) & 255);
+  const uint = n => bytes(n, Math.max(1, Math.ceil(Math.log2(n + 1) / 8)));
+  function element(id, ...parts) {
+    const payload = new Blob(parts);
+    // EBML variable integers reserve the all-ones value for unknown lengths.
+    const count = Math.ceil(Math.log2(payload.size + 2) / 7);
+    return new Blob([uint(id), bytes(2 ** (7 * count) + payload.size, count), payload]);
+  }
+  const header = element(0x1a45dfa3,
+    element(0x4286, uint(1)), element(0x42f7, uint(1)), element(0x42f2, uint(4)),
+    element(0x42f3, uint(8)), element(0x4282, text("webm")),
+    element(0x4287, uint(2)), element(0x4285, uint(2)));
+  const soundTrack = [];
+  if (audio) {
+    const sampleRate = new DataView(new ArrayBuffer(8));
+    sampleRate.setFloat64(0, 48000);
+    soundTrack.push(element(0xae, element(0xd7, uint(2)), element(0x73c5, uint(2)),
+      element(0x83, uint(2)), element(0x86, text("A_OPUS")), element(0x63a2, audio.header),
+      element(0x56aa, uint(audio.delay)), element(0x56bb, uint(80000000)),
+      element(0xe1, element(0xb5, sampleRate), element(0x9f, uint(1)))));
+  }
+  const tracks = element(0x1654ae6b, element(0xae,
+    element(0xd7, uint(1)), element(0x73c5, uint(1)), element(0x83, uint(1)),
+    element(0x86, text("V_VP8")), element(0x23e383, uint(Math.round(1e9 / fps))),
+    element(0xe0, element(0xb0, uint(width)), element(0xba, uint(height)))), ...soundTrack);
+  const clusters = [];
+  let frames = 0;
+  return {
+    append(chunk) {
+      const ms = Math.round(chunk.timestamp / 1000);
+      const key = chunk.type === "key";
+      if (key) clusters.push({ start: ms, blocks: [] });
+      const cluster = clusters.at(-1);
+      const data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      cluster.blocks.push({ ms, data, key, track: 0x81 });
+      frames++;
+    },
+    finish(expected) {
+      if (!frames || frames !== expected) throw new Error("Incomplete video");
+      const duration = new DataView(new ArrayBuffer(8));
+      duration.setFloat64(0, frames * 1000 / fps);
+      const info = element(0x1549a966, element(0x2ad7b1, uint(1000000)),
+        element(0x4d80, text("Asteria")), element(0x5741, text("Asteria")), element(0x4489, duration));
+      let offset = info.size + tracks.size;
+      const cues = [];
+      let audioIndex = 0;
+      const blocks = clusters.map(({ start, blocks }, i) => {
+        const end = clusters[i + 1]?.start ?? frames * 1000 / fps;
+        while (audio && audioIndex < audio.blocks.length && audio.blocks[audioIndex].ms < end) {
+          blocks.push(audio.blocks[audioIndex++]);
+        }
+        blocks.sort((a, b) => a.ms - b.ms);
+        cues.push(element(0xbb, element(0xb3, uint(start)),
+          element(0xb7, element(0xf7, uint(1)), element(0xf1, uint(offset)))));
+        const packets = blocks.map(({ ms, data, key, track }) =>
+          element(0xa3, uint(track), bytes(ms - start, 2), uint(key ? 0x80 : 0), data));
+        const cluster = element(0x1f43b675, element(0xe7, uint(start)), ...packets);
+        offset += cluster.size;
+        return cluster;
+      });
+      const segment = element(0x18538067, info, tracks, ...blocks, element(0x1c53bb6b, ...cues));
+      return new Blob([header, segment], { type: "video/webm" });
+    },
+  };
+}
+
+const AUDIO_CONFIG = { codec: "opus", sampleRate: 48000, numberOfChannels: 1, bitrate: 96000 };
+
+async function encodeScore(samples, signal) {
+  const blocks = [];
+  let header, failure;
+  const encoder = new AudioEncoder({
+    output(chunk, metadata) {
+      header ??= metadata?.decoderConfig?.description;
+      const data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      // Opus packets cover exactly 960 samples at 48kHz.
+      blocks.push({ ms: blocks.length * 20, track: 0x82, data, key: true });
+    },
+    error(error) { failure = error; },
+  });
+  try {
+    encoder.configure(AUDIO_CONFIG);
+    for (let pos = 0; pos < samples.length; pos += 960) {
+      if (failure) throw failure;
+      signal.throwIfAborted();
+      const packet = new AudioData({ format: "f32", sampleRate: 48000, numberOfChannels: 1,
+        numberOfFrames: 960, timestamp: pos / 960 * 20000, data: samples.subarray(pos, pos + 960) });
+      try { encoder.encode(packet); } finally { packet.close(); }
+      if (encoder.encodeQueueSize > 64) await new Promise(resolve => setTimeout(resolve, 4));
+    }
+    await encoder.flush();
+    if (!header || blocks.length < samples.length / 960) throw new Error("Incomplete soundtrack");
+    const delay = Math.round(new DataView(header).getUint16(10, true) * 1e9 / 48000);
+    return { header, delay, blocks };
+  } finally {
+    if (encoder.state !== "closed") encoder.close();
+  }
+}
+
+// Shared by Motion studio and Deepfield. Render against frame timestamps,
+// independent of playback speed and the browser's display refresh rate.
+async function recordWebM(config, seconds, samples, draw, signal, progress) {
+  const fps = config.framerate;
+  const length = Math.round(seconds * fps);
+  const canvas = document.createElement("canvas");
+  canvas.width = config.width;
+  canvas.height = config.height;
+  const audio = samples ? await encodeScore(samples, signal) : null;
+  const muxer = webmWriter(canvas.width, canvas.height, fps, audio);
+  let failure;
+  const encoder = new VideoEncoder({
+    output: chunk => muxer.append(chunk),
+    error: error => { failure = error; },
+  });
+  try {
+    encoder.configure(config);
+    for (let i = 0; i < length; i++) {
+      signal.throwIfAborted();
+      if (failure) throw failure;
+      draw(canvas, i / fps);
+      const frame = new VideoFrame(canvas, { timestamp: Math.round(i * 1e6 / fps) });
+      try { encoder.encode(frame, { keyFrame: i % fps === 0 }); }
+      finally { frame.close(); }
+      if (i % 4 === 0 || encoder.encodeQueueSize > 6) {
+        progress((i + 1) / length);
+        // Bound memory and give cancel, progress and browser painting a turn.
+        do {
+          await new Promise(resolve => setTimeout(resolve, 4));
+          signal.throwIfAborted();
+        } while (encoder.encodeQueueSize > 6 && !failure);
+      }
+    }
+    await encoder.flush();
+    signal.throwIfAborted();
+    return muxer.finish(length);
+  } finally {
+    if (encoder.state !== "closed") encoder.close();
+  }
+}
+
 /* Import only the public observations. The hub's other drafts, internal state
    and unpublished fields never reach the portable journal. */
 function expedition(source, example = false) {
@@ -646,6 +898,24 @@ function expedition(source, example = false) {
   const code = string(l.code, "—", 72);
   const signal = media(l.audio, "audio");
   const seed = Number.isInteger(source.seed) ? source.seed >>> 0 : 0;
+  const s = d.spectrum;
+  const validGas = g => typeof g === "string" && /^[A-Z][A-Za-z0-9]{0,11}$/.test(g);
+  const spectrum = s && Array.isArray(s.gases) && validGas(s.target) &&
+    Number.isFinite(s.confidence) && s.confidence >= 0 && s.confidence <= 1 &&
+    Number.isFinite(s.exposure) && s.exposure >= 0
+    ? { gases: [...new Set(s.gases.filter(validGas))].slice(0, 12), target: s.target,
+        exposure: s.exposure, confidence: s.confidence } : null;
+  const t = l.contact;
+  const contact = t && Array.isArray(t.notes) && t.notes.length === 5 &&
+    t.notes.every(n => Number.isInteger(n) && n >= 0 && n <= 7) &&
+    ["greet", "trace", "echo"].includes(t.reply)
+    ? { notes: [...t.notes], reply: t.reply, answer: string(t.answer, "", 200) } : null;
+  const samples = (Array.isArray(m.samples) ? m.samples : [])
+    .filter(p => p && [p.x, p.y].every(n => Number.isFinite(n) && n >= 0 && n <= 1))
+    .slice(0, 8).map((p, i) => ({
+      name: string(p.name, "Sample " + (i + 1), 64), x: p.x, y: p.y,
+      detail: string(p.detail, "", 320),
+    }));
   const chapters = [
     {
       section: "Cover", title: planet,
@@ -659,7 +929,8 @@ function expedition(source, example = false) {
       caption: Number.isFinite(d.period) && Number.isFinite(d.depth)
         ? `Each pass of ${planet} dims its star by ${depth}. The pattern returns every ${d.period.toFixed(3)} days.`
         : "No transit was recorded. This observation remains open.",
-      image: media(d.image), alt: "Transit light curve",
+      image: media(d.image), alt: "Transit light curve", spectrum,
+      depth: Number.isFinite(d.depth) && d.depth >= 0 && d.depth <= 1 ? d.depth : null,
       metrics: [["Period", period], ["Depth", depth], ["Duration", value(d.duration, " h")],
         ["Holdout depth", value(d.holdout, "%", 3, 100)], ["Repeats", value(d.repeats, "", 0)]],
     },
@@ -667,7 +938,7 @@ function expedition(source, example = false) {
       section: "Signal", title: "A voice in the noise",
       caption: message ? "The receiver resolved a sequence of pulses. The original decoded transmission is reproduced below."
         : "The receiver is still listening. No message was decoded.",
-      image: media(l.image), alt: "Receiver observation", audio: signal, message,
+      image: media(l.image), alt: "Receiver observation", audio: signal, message, contact,
       metrics: [["Carrier", frequency], ["Call sign", code]],
     },
     {
@@ -676,7 +947,7 @@ function expedition(source, example = false) {
         : "The mission has no landing record yet.",
       image: media(m.image), alt: "Terrain survey of " + terrain,
       metrics: [["Elevation", value(m.elevation, " m", 0)], ["Sites", String(sites.length)]],
-      sites,
+      sites, samples,
     },
   ];
   return { name, seed, planet, example, chapters };
@@ -688,6 +959,7 @@ function initialEdits(mission, draft = {}) {
   return {
     version: 1,
     chapter: Number.isInteger(edits.chapter) && edits.chapter >= 0 && edits.chapter < 4 ? edits.chapter : 0,
+    film: filmOptions(edits.film),
     author: text(edits.author, "Deepfield survey team", 64),
     world: ["rings", "ocean", "ember", "frost"].includes(edits.world) ? edits.world : "rings",
     chapters: mission.chapters.map((chapter, i) => ({
@@ -704,12 +976,12 @@ function applyEdits(mission, edits) {
     ...c, title: edits.chapters[i].title.trim() || c.title, caption: edits.chapters[i].caption.trim(),
   }));
   chapters[3].sites = chapters[3].sites.map((site, i) => ({ ...site, note: edits.notes[i].trim() }));
-  return { ...mission, chapters, author: edits.author.trim(), world: edits.world };
+  return { ...mission, chapters, film: filmOptions(edits.film), author: edits.author.trim(), world: edits.world };
 }
 
 // JSON is inert inside the script even if any title or annotation contains a
 // script end tag. Only the reader, visible data and licensed typography travel.
-function portableExpedition(book, assets) {
+function portableExpedition(book, assets, premiere = false) {
   const title = book.chapters[0].title.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   const record = JSON.stringify(book).replaceAll("<", "\\u003c");
   return `<!doctype html>
@@ -727,7 +999,18 @@ function portableExpedition(book, assets) {
 <script>
 ${createWorldRenderer}
 ${editionReader}
-editionReader(document.querySelector("#edition"), ${record});
+${webmWriter}
+const AUDIO_CONFIG = ${JSON.stringify(AUDIO_CONFIG)};
+${encodeScore}
+${recordWebM}
+${filmOptions}
+${filmPlan}
+${filmSound}
+${filmArtist}
+${cinemaPlayer}
+const publication = ${record};
+editionReader(document.querySelector("#edition"), publication);
+cinemaPlayer(() => publication, null, null, ${Boolean(premiere)});
 <\/script>
 </body>
 </html>`;
@@ -866,10 +1149,17 @@ function exampleMission() {
 
   return {
     name: "Lyra 47", seed: 43118,
-    discover: { name: "Lyra 47 b", period: 3.2, depth: .01315, duration: 3.84, holdout: .01289, repeats: 9, image: transit },
-    listen: { frequency: 142.303, code: "AE-714", message: "AE-714", image: spectrum, audio: "data:audio/wav;base64," + btoa(bytes) },
+    discover: { name: "Lyra 47 b", period: 3.2, depth: .01315, duration: 3.84, holdout: .01289, repeats: 9, image: transit,
+      spectrum: { gases: ["H2O", "CO2", "CH4"], target: "H2O", exposure: 5, confidence: .927 } },
+    listen: { frequency: 142.303, code: "AE-714", message: "AE-714", image: spectrum,
+      contact: { notes: [1, 4, 3, 6, 5], reply: "echo", answer: "The mountains remember your first transmission." }, audio: "data:audio/wav;base64," + btoa(bytes) },
     land: {
       title: "Amethyst Reach", elevation: 831, image: terrainImage,
+      samples: [
+        { name: "Violet basalt", x: .21, y: .57, detail: "A ribbon of pale crystals crosses the fractured rock." },
+        { name: "Sunlit shale", x: .63, y: .66, detail: "Thin layers of sediment follow the western slope." },
+        { name: "Glass beads", x: .86, y: .76, detail: "Small spheres scatter light across the valley floor." },
+      ],
       sites: [{ name: "Sunfall Ridge", x: .7, y: .49 }, { name: "The saddle", x: .35, y: .64 }, { name: "Aster landing", x: .53, y: .82 }],
     },
   };
@@ -888,6 +1178,12 @@ function editionReader(container, initial, change) {
   const book = el(".book");
   let data = initial, page = -1, rotation = 0, hold, frame = 0, previous;
   const chapter = () => data.chapters[page];
+  if (!change) {
+    const watch = document.createElement("button");
+    watch.id = "watch";
+    watch.textContent = "▶ Play film";
+    el(".mast").append(watch);
+  }
   function paint() {
     if (page !== 0 || frame) return;
     frame = requestAnimationFrame(() => {
@@ -944,6 +1240,25 @@ function editionReader(container, initial, change) {
       group.lastChild.textContent = value;
       return group;
     }));
+    const findings = el(".findings");
+    findings.replaceChildren();
+    if (c.spectrum) {
+      const s = c.spectrum;
+      findings.textContent = "Search for " + s.target + " · " + (s.confidence * 100).toFixed(1) +
+        "% confidence · Exposure " + s.exposure + ". Gases: " + (s.gases.join(", ") || "none") + ".";
+    }
+    if (c.contact) {
+      findings.textContent = "Reply · " + c.contact.reply + "  /  " + c.contact.notes.map(n => n + 1).join(" ") +
+        (c.contact.answer ? " — " + c.contact.answer : "");
+    }
+    for (const sample of c.samples || []) {
+      const item = document.createElement("details");
+      const name = document.createElement("summary");
+      name.textContent = sample.name;
+      item.append(name, sample.detail);
+      findings.append(item);
+    }
+    findings.hidden = !findings.childNodes.length;
     if (moved) {
       el(".copy").scrollTop = 0;
       panel.hidden = true;
@@ -1022,6 +1337,7 @@ function editionReader(container, initial, change) {
     b.onclick = () => { rotation += i ? .43 : -.43; paint(); };
   });
   document.addEventListener("keydown", e => {
+    if (document.querySelector("#cinema[open]")) return;
     if (e.key === "Escape" && (!lightbox.hidden || !panel.hidden)) { e.stopImmediatePropagation(); close(); return; }
     if (e.target.closest("input,textarea,select,audio,button:not(#edition button)") || !lightbox.hidden) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -1034,6 +1350,818 @@ function editionReader(container, initial, change) {
   new ResizeObserver(background).observe(book);
   background();
   return { show, annotate };
+}
+
+/* One clock drives playback, frame rendering, sample positions and WebM time.
+   Whole-second cuts line up with both 24 fps and the 20 ms Opus packet grid. */
+function filmOptions(input) {
+  const choice = (value, values) => values.includes(value) ? value : values[0];
+  return {
+    cut: choice(input?.cut, ["Voyage", "Teaser", "Extended"]),
+    score: choice(input?.score, ["Aurora", "Pulse", "Field", "Silent"]),
+    look: choice(input?.look, ["Solar", "Glacier", "Silver"]),
+    frame: choice(input?.frame, ["Wide", "Vertical"]),
+  };
+}
+
+function filmPlan(book) {
+  const options = filmOptions(book.film);
+  const [cover, transit, signal, landing] = book.chapters;
+  const shift = { Voyage: 0, Teaser: -2, Extended: 3 }[options.cut];
+  const scenes = [];
+  let total = 0;
+  function add(id, label, title, caption, base) {
+    const seconds = base + shift;
+    scenes.push({ id, label, title, caption, seconds, start: total, end: total + seconds });
+    total += seconds;
+  }
+  add("arrival", "Arrival", cover.title, cover.caption, 5);
+  add("transit", "Transit", transit.title, transit.caption, 6);
+  const s = transit.spectrum;
+  if (s) add("air", "Atmosphere", s.target,
+    "Gases: " + (s.gases.join(", ") || "none") + ". Search confidence " + (s.confidence * 100).toFixed(1) + "%.", 5);
+  add("signal", "Signal", signal.title, signal.message || signal.caption, 7);
+  const reply = signal.contact;
+  if (reply) add("contact", "Contact", reply.reply, reply.answer || "Five notes returned.", 6);
+  const samples = landing.samples || [];
+  add("landing", "Landing", landing.title, landing.caption, Math.max(7, Math.ceil(samples.length * 1.65)));
+  return { scenes, total, ...options };
+}
+
+/* Mix the actual reception and five contact tones with a keyed synthesizer.
+   The 48 kHz mono master is used unchanged by Web Audio and the video encoder. */
+function filmSound(book, plan, reception) {
+  if (plan.score === "Silent") return null;
+  const rate = 48000;
+  const samples = new Float32Array(rate * plan.total);
+  const tau = 2 * Math.PI;
+  const frequency = semitones => 110 * 2 ** (semitones / 12);
+  const root = book.seed % 7;
+  function tone(start, duration, hz, volume, attack, decay, phase = 0) {
+    const offset = Math.round(start * rate);
+    const count = Math.min(Math.round(duration * rate), samples.length - offset);
+    const step = tau * hz / rate;
+    const drop = Math.exp(-decay / rate);
+    const fadeIn = 1 / (attack * rate);
+    const fadeOut = 1 / Math.min(count * .38, rate * .75);
+    for (let j = 0; j < count; j++) {
+      const env = Math.min(1, j * fadeIn, (count - j) * fadeOut);
+      samples[offset + j] += Math.sin(j * step + phase) * env * volume;
+      volume *= drop;
+    }
+  }
+  const pulse = plan.score === "Pulse";
+  for (const [i, scene] of plan.scenes.entries()) {
+    const { id, start, seconds } = scene;
+    if (plan.score !== "Field") {
+      const key = root + [0, -4, 3, -2, -5, 0][i];
+      const volume = id === "signal" || id === "contact" ? .042 : .089;
+      tone(start, seconds + .35, frequency(key - 12), volume, .58, .06);
+      tone(start, seconds + .44, frequency(key), volume * .85, .31, .18);
+      tone(start, seconds + .5, frequency(key + 7) + .55, volume * .64, .65, .12);
+      tone(start, seconds + .5, frequency(key + 19), volume * .35, .47, .13);
+      const scale = [12, 19, 24, 26, 31, 26, 19, 24];
+      const interval = pulse ? .5 : 1;
+      for (let beat = 0; beat * interval < seconds; beat++) {
+        const offset = start + beat * interval;
+        const pitch = frequency(key + scale[(book.seed + i + beat) % scale.length]);
+        tone(offset, 1.6, pitch, volume, .012, pulse ? 5 : 2.7);
+        tone(offset + .375, 1.3, pitch * 1.001, volume * .32, .016, 3.4);
+        if (pulse && beat % 2 === 0) tone(offset, .38, frequency(key - 7), .13, .006, 11);
+      }
+    }
+    if (id === "contact") {
+      const tones = book.chapters[2].contact.notes;
+      tones.forEach((note, index) => {
+        const pitch = frequency([12, 14, 16, 19, 21, 24, 26, 28][note]);
+        const offset = start + (index + .5) / tones.length * seconds;
+        tone(offset, 1.15, pitch, .225, .018, 3.1);
+        tone(offset, .68, pitch * 2, .085, .008, 7);
+        tone(offset + .29, .72, pitch, .047, .014, 3.7);
+      });
+    }
+    if (id === "signal" && reception?.length) {
+      const offset = Math.round((start + .28) * rate);
+      const size = Math.min(reception.length, (seconds - .5) * rate);
+      let peak = .01;
+      for (let k = 0; k < size; k++) peak = Math.max(peak, Math.abs(reception[k]));
+      const gain = Math.min(3, .44 / peak);
+      for (let k = 0; k < size; k++) {
+        samples[offset + k] += reception[k] * gain * Math.min(1, k / 960, (size - k) / 3800);
+      }
+    }
+  }
+  const fade = rate * .72;
+  for (let i = 0; i < samples.length; i++) {
+    samples[i] = Math.max(-.96, Math.min(.96, samples[i])) * Math.min(1, (samples.length - i) / fade);
+  }
+  return samples;
+}
+
+/* A seekable canvas renderer. Every pose and camera move is derived from the
+   absolute time. Scrubbing and exporting therefore pass through the same shot. */
+function filmArtist(book, plan, images, reception) {
+  const [cover, transit, signal, landing] = book.chapters;
+  const wide = plan.frame === "Wide";
+  const W = wide ? 1280 : 720;
+  const H = wide ? 720 : 1280;
+  const pad = 60;
+  const number = id => String(plan.scenes.findIndex(scene => scene.id === id)).padStart(2, "0");
+  const tau = 2 * Math.PI;
+  const clamp = n => Math.max(0, Math.min(n, 1));
+  const ease = n => n * n * (3 - 2 * n);
+  const white = "#fff7ec";
+  const [gold, deep, glow] = {
+    Solar: ["#ffc38a", "#3c203b", "#de6529"],
+    Glacier: ["#a7ebff", "#073555", "#26aadb"],
+    Silver: ["#e8e4dd", "#2b2e34", "#a6a8b1"],
+  }[plan.look];
+  let seed = book.seed;
+  const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const surface = document.createElement("canvas");
+  const renderWorld = createWorldRenderer(surface);
+  let c;
+  function circle(x, y, r, color) {
+    c.beginPath();
+    c.arc(x, y, r, 0, tau);
+    c.fillStyle = color;
+    c.fill();
+  }
+  function line(x, y, u, v, color, thickness = 1) {
+    c.strokeStyle = color;
+    c.lineWidth = thickness;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(u, v);
+    c.stroke();
+  }
+  function bloom(x, y, radius, color) {
+    const g = c.createRadialGradient(x, y, 0, x, y, radius);
+    g.addColorStop(0, color);
+    g.addColorStop(1, color.slice(0, 7) + "00");
+    circle(x, y, radius, g);
+  }
+  function vignette(vertical, reverse = false) {
+    const gradient = c.createLinearGradient(0, 0, vertical ? 0 : W, vertical ? H : 0);
+    gradient.addColorStop(0, "#030610e8");
+    gradient.addColorStop(.44, "#030610a6");
+    gradient.addColorStop(.78, "#03061000");
+    c.save();
+    if (reverse) { c.translate(W, H); c.rotate(Math.PI); }
+    c.fillStyle = gradient;
+    c.fillRect(0, 0, W, H);
+    c.restore();
+  }
+  function lettering(size, font = "sans") {
+    const fonts = {
+      sans: `540 ${size}px "DM Sans", Arial, sans-serif`,
+      serif: `italic ${size}px Newsreader, Georgia, serif`,
+      tag: `500 ${size}px "SFMono-Regular", Consolas, monospace`,
+    };
+    c.font = fonts[font];
+    c.letterSpacing = (font === "tag" ? size * .09 : -size * .048) + "px";
+    c.textBaseline = "alphabetic";
+    c.textAlign = "left";
+  }
+  function tag(text, x, y, maxWidth = W - 2 * pad, color = gold, size = 17) {
+    lettering(size, "tag");
+    c.fillStyle = color;
+    c.fillText(text.toUpperCase(), x, y, maxWidth);
+  }
+  function title(text, x, y, width, height, maxSize, font = "sans", color = white) {
+    const words = text.trim().split(/\s+/);
+    let lines = [], size = maxSize;
+    for (;;) {
+      lettering(size, font);
+      lines = [""];
+      for (const word of words) {
+        let candidate = (lines.at(-1) + " " + word).trim();
+        if (c.measureText(candidate).width <= width || !lines.at(-1)) lines[lines.length - 1] = candidate;
+        else lines.push(word);
+      }
+      if ((lines.length * size * 1.07 <= height && lines.every(l => c.measureText(l).width <= width)) || size <= 21) break;
+      size *= .945;
+    }
+    c.fillStyle = color;
+    const lead = size * 1.07;
+    lines.slice(0, Math.floor(height / lead) || 1).forEach((s, i) => {
+      const clipped = (i + 2) * lead > height && i < lines.length - 1;
+      c.fillText(s + (clipped ? "…" : ""), x, y + size * .82 + i * lead, width);
+    });
+    return Math.min(lines.length * lead, height);
+  }
+  function plate(w, h) {
+    const p = document.createElement("canvas");
+    p.width = w;
+    p.height = h;
+    c = p.getContext("2d");
+    return p;
+  }
+
+  // Two depth planes of stars and a static long-exposure texture.
+  const sky = plate(W + 190, H + 128);
+  c.fillStyle = "#050811";
+  c.fillRect(0, 0, sky.width, sky.height);
+  bloom(W * .85, H * .42, 690, deep);
+  bloom(W * .59, H * .83, 570, "#22345d80");
+  for (let i = 0; i < 520; i++) {
+    const x = random() * sky.width;
+    const y = sky.height * .78 - x * .34 + (random() + random() - 1) * 280;
+    bloom(x, y, 30 + random() * 109, i % 3 ? "#8d8eb608" : gold + "08");
+  }
+  const starLayer = plate(W + 190, H + 128);
+  for (let i = 0; i < 1700; i++) {
+    const x = random() * starLayer.width, y = random() * starLayer.height;
+    const r = .36 + random() ** 13 * 1.4;
+    c.globalAlpha = .26 + random() * .72;
+    circle(x, y, r, i % 3 ? "#eaf3ff" : "#ffe4bd");
+    if (r > 1.65) {
+      bloom(x, y, 11, "#d6eeff66");
+      line(x - 5, y, x + 5, y, "#ffffff88");
+      line(x, y - 5, x, y + 5, "#ffffff88");
+    }
+  }
+  c.globalAlpha = 1;
+  const star = plate(660, 660);
+  const disc = c.createRadialGradient(304, 320, 0, 330, 330, 325);
+  disc.addColorStop(0, white);
+  disc.addColorStop(.6, gold);
+  disc.addColorStop(.96, glow);
+  disc.addColorStop(1, gold);
+  circle(330, 330, 325, disc);
+  c.beginPath(); c.arc(330, 330, 325, 0, tau); c.clip();
+  for (let i = 0; i < 38000; i++) {
+    const x = random() * 660, y = random() * 660;
+    const a = .6 + 1.8 * random();
+    circle(x, y, a, i % 3 ? "#ffd39517" : "#56231920");
+  }
+  const peaks = Array.from({ length: 180 }, (_, i) => {
+    if (!reception) return 0;
+    const a = Math.floor(i * reception.length / 180), b = Math.floor((i + 1) * reception.length / 180);
+    let max = 0;
+    for (let n = a; n < b; n++) max = Math.max(max, Math.abs(reception[n]));
+    return max;
+  });
+  const peak = Math.max(.01, ...peaks);
+  function opening(p) {
+    const radius = (wide ? 366 : 280) * (1 + .16 * p);
+    const x = W * (wide ? .791 : .49) + 42 * (1 - p);
+    const y = H * (wide ? .53 : .7) - 36 * p;
+    bloom(x, y, radius * 1.58, glow + "77");
+    renderWorld(book.world, book.seed % 360 / 360 * tau + p * .82, 528);
+    c.drawImage(surface, x - 2 * radius, y - 2 * radius, radius * 4, radius * 4);
+    vignette(!wide);
+    const top = (wide ? 188 : 157) - 16 * p;
+    const width = wide ? W * .53 : W - pad * 2;
+    tag("A Deepfield expedition", pad + 4, top, width, gold, 19);
+    const size = title(cover.title, pad, top + 32, width, 230, wide ? 130 : 125);
+    if (book.author) title("By " + book.author, pad + 5, top + 59 + size, width, 85, 38, "serif");
+    tag("Orbit  " + cover.metrics[0][1], pad, H - 90, 290, "#fff1d8");
+  }
+
+  function eclipse(p) {
+    const x = wide ? 936 : 360, y = wide ? 311 : 408;
+    const radius = 224 + p * 35;
+    bloom(x, y, radius * 1.72, glow + "ec");
+    c.drawImage(star, x - radius, y - radius, radius * 2, radius * 2);
+    const planetRadius = radius * Math.sqrt(transit.depth ?? .018);
+    const path = (p - .5) * (radius * 2.67);
+    const px = x + path, py = y - path * .19;
+    bloom(px, py, planetRadius + 9, "#090813d0");
+    circle(px, py, planetRadius, "#100f19");
+    const top = wide ? 174 : 742;
+    tag("01   /   Transit model", pad, top);
+    const height = title(transit.title, pad, top + 24, wide ? 505 : W - 2 * pad, 185, 83);
+    tag("Depth   " + transit.metrics[1][1], pad, top + height + 72, 420, white, 21);
+    tag("Period  " + transit.metrics[0][1], pad, top + height + 108, 420, white, 21);
+    // The actual observed plate enters alongside its geometric reconstruction.
+    if (images[1] && p > .57) {
+      c.save();
+      c.globalAlpha = ease(clamp((p - .57) / .22));
+      const scale = Math.min((wide ? 568 : 604) / images[1].width, 440 / images[1].height);
+      const w = images[1].width * scale, h = images[1].height * scale;
+      c.fillStyle = "#070812";
+      c.fillRect(x - w / 2 - 8, y - h / 2 - 8, w + 16, h + 16);
+      c.drawImage(images[1], x - w / 2, y - h / 2, w, h);
+      tag("Recorded light curve", x - w / 2, y + h / 2 + 45, w, white);
+      c.restore();
+    }
+  }
+
+  function atmosphere(p) {
+    const s = transit.spectrum;
+    const x = wide ? 920 : 360, y = wide ? 356 : 400;
+    const r = wide ? 224 : 231;
+    bloom(x, y, r * 1.8, glow + "80");
+    // A projected ball-and-stick diagram for common targets. Unknown molecules
+    // use a neutral orbital graphic rather than a fabricated structure.
+    const atoms = {
+      H2O: [["O",0,0,0],["H",.79,.61,0],["H",-.79,.61,0]],
+      CO2: [["C",0,0,0],["O",-1,0,0],["O",1,0,0]],
+      O2: [["O",-.56,0,0],["O",.56,0,0]], CO: [["C",-.56,0,0],["O",.56,0,0]],
+      CH4: [["C",0,0,0],["H",.64,.64,.64],["H",-.64,-.64,.64],["H",-.64,.64,-.64],["H",.64,-.64,-.64]],
+      NH3: [["N",0,-.36,0],["H",-.8,.4,.36],["H",.8,.4,.36],["H",0,.4,-.9]],
+    }[s.target];
+    for (let i = 0; i < 6; i++) {
+      c.beginPath();
+      c.ellipse(x, y, r * 1.3, r * .74, p * 1.4 + i * .16, 0, tau);
+      c.strokeStyle = gold + "48"; c.lineWidth = 1; c.stroke();
+    }
+    if (atoms) {
+      const a = (p - .5) * 2.05;
+      const particles = atoms.map(([symbol, u, v, z]) => {
+        const depth = Math.sin(a) * u + Math.cos(a) * z;
+        const rx = (Math.cos(a) * u - Math.sin(a) * z) * r * .82;
+        return { symbol, depth, x: x + rx, y: y + v * r * .84 - rx * .24 };
+      });
+      for (const atom of particles.slice(1)) line(particles[0].x, particles[0].y, atom.x, atom.y, gold + "ba", 10);
+      for (const atom of particles.sort((a, b) => a.depth - b.depth)) {
+        const radius = (atom.symbol === "H" ? 59 : 88) * (1 + atom.depth * .24);
+        const g = c.createRadialGradient(atom.x - .42 * radius, atom.y - .55 * radius, 1, atom.x, atom.y, radius);
+        g.addColorStop(0, "#ffffff"); g.addColorStop(.28, atom.symbol === "H" ? "#d6e8ff" : gold);
+        g.addColorStop(.82, "#1c2036"); g.addColorStop(1, "#050918");
+        circle(atom.x, atom.y, radius, g);
+        tag(atom.symbol, atom.x - 8, atom.y + 10, 44, white, 28);
+      }
+    }
+    const top = wide ? 172 : 790;
+    tag("02   /   Atmospheric search", pad, top);
+    title(s.target, pad, top + 26, 495, 153, 140);
+    title((s.confidence * 100).toFixed(1) + "% confidence", pad, top + 197, 590, 70, 52, "serif", gold);
+    tag("Exposure  " + s.exposure, pad, top + 287, 430, white);
+    if (s.gases.length) tag("Gases  " + s.gases.join(" · "), pad, top + 324, 550, gold, 18);
+  }
+
+  function radio(p, local) {
+    const art = images[2];
+    if (art) {
+      c.save();
+      const span = Math.min(W * .72, 900);
+      c.globalAlpha = .32;
+      c.drawImage(art, W - span + 160 * p, H * .08, span, span * art.height / art.width);
+      c.restore();
+      vignette(false);
+    }
+    const y = wide ? 365 : 667;
+    const top = wide ? 140 : 255;
+    tag(number("signal") + "   /   Receiver · " + signal.metrics[1][1], pad, top, W - pad * 2);
+    title(signal.metrics[0][1], pad, top + 24, W - pad * 2, 129, wide ? 102 : 86);
+    const progress = reception ? clamp((local - .28) / (reception.length / 48000)) : p;
+    const cursor = pad + (W - pad * 2) * progress;
+    bloom(cursor, y, 155, glow + "a8");
+    line(cursor, y - 120, cursor, y + 120, white, 2);
+    peaks.forEach((v, i) => {
+      const x = pad + i / (peaks.length - 1) * (W - pad * 2);
+      const h = 1.6 + v / peak * (wide ? 71 : 121) * (.8 + .2 * Math.sin(i * .3 + p * 3));
+      line(x, y - h, x, y + h, x <= cursor ? gold : "#b7cce587", wide ? 3 : 2);
+    });
+    const message = signal.message || signal.title;
+    const end = Math.ceil(message.length * clamp(p * 1.6));
+    title(message.slice(0, end), pad, y + (wide ? 117 : 188), W - 2 * pad, 140, wide ? 52 : 58, "serif");
+  }
+
+  function exchange(p) {
+    const contact = signal.contact;
+    const center = wide ? 280 : 434;
+    const span = W - 2 * pad - 108;
+    tag(number("contact") + "   /   Contact · " + contact.reply, pad, wide ? 125 : 177);
+    const dots = contact.notes.map((n, i) => ({
+      x: pad + 54 + i / 4 * span, y: center + (3.5 - n) * (wide ? 22 : 41),
+    }));
+    for (let j = 0; j < 27; j++) {
+      c.beginPath();
+      c.moveTo(dots[0].x, dots[0].y);
+      for (let i = 1; i < dots.length; i++) {
+        const a = dots[i - 1], b = dots[i];
+        const offset = (j - 13) * 3 * Math.sin(p * tau + i);
+        c.bezierCurveTo(a.x + span / 10, a.y + offset, b.x - span / 10, b.y - offset, b.x, b.y);
+      }
+      c.strokeStyle = j === 13 ? gold : gold + "25";
+      c.lineWidth = j === 13 ? 2 : 1;
+      c.stroke();
+    }
+    dots.forEach(({ x, y }, i) => {
+      const t = p * 5 - i - .5;
+      bloom(x, y, 70, t >= 0 ? glow + "b0" : "#54799870");
+      if (t >= 0 && t < 1) {
+        c.beginPath(); c.arc(x, y, 20 + t * 95, 0, tau);
+        c.strokeStyle = gold; c.globalAlpha = 1 - t; c.stroke(); c.globalAlpha = 1;
+      }
+      circle(x, y, 11, t >= 0 ? white : "#8797b3");
+      tag(String(contact.notes[i] + 1), x - 7, y + 53, 40, white, 20);
+    });
+    title(contact.answer || signal.title, pad, wide ? 478 : 785, W - 2 * pad, wide ? 153 : 298, 63, "serif");
+  }
+
+  function descent(p) {
+    const img = images[3];
+    const samples = landing.samples?.length ? landing.samples : landing.sites;
+    const i = Math.min(samples.length - 1, Math.floor(clamp((p - .22) / .71) * samples.length));
+    const site = p > .22 ? samples[i] : null;
+    const captionAbove = site && site.y > .5;
+    if (img) {
+      const scale = Math.max(W / img.width, H / img.height) * (1.04 + .2 * p);
+      const iw = img.width * scale, ih = img.height * scale;
+      const x = (W - iw) * (site?.x ?? .5);
+      const y = (H - ih) * (site?.y ?? .5);
+      c.drawImage(img, x, y, iw, ih);
+      vignette(true, !captionAbove);
+      if (site) {
+        const mx = x + site.x * iw, my = y + site.y * ih;
+        bloom(mx, my, 52, glow + "d0");
+        circle(mx, my, 6, white);
+        [20, 27 + 9 * Math.sin(p * tau * 7)].forEach(radius => {
+          c.beginPath(); c.arc(mx, my, radius, 0, tau); c.strokeStyle = white; c.stroke();
+        });
+      }
+    }
+    const y = captionAbove ? (wide ? 125 : 205) : (wide ? 378 : 854);
+    tag(site ? "Field record   /   " + (i + 1) + " of " + samples.length : "Surface · " + landing.metrics[0][1], pad, y);
+    const height = title(site?.name || landing.title, pad, y + 22, W - 2 * pad, 141, 87);
+    title(site?.detail || site?.note || landing.caption, pad, y + 40 + height, W - 2 * pad, 125, 31);
+  }
+
+  return (canvas, time) => {
+    c = canvas.getContext("2d", { alpha: false });
+    const scene = plan.scenes.find(item => item.end > time) || plan.scenes.at(-1);
+    const local = Math.max(0, time - scene.start);
+    const p = clamp(local / scene.seconds);
+    c.save();
+    c.scale(canvas.width / W, canvas.height / H);
+    if (plan.look === "Silver") c.filter = "grayscale(100%)";
+    c.drawImage(sky, -55 - p * 46, -58 + p * 27);
+    c.drawImage(starLayer, -16 - p * 112, -22 - p * 45);
+    const shots = { arrival: opening, transit: eclipse, air: atmosphere, signal: radio, contact: exchange, landing: descent };
+    shots[scene.id](p, local);
+    tag("DEEPFIELD    /    " + (book.example ? "SAMPLE" : "SIMULATION"), pad, 55, W * .5, "#ffffffcc", 15);
+    lettering(15, "tag");
+    c.textAlign = "right";
+    c.fillText(book.name.toUpperCase(), W - pad, 55, W * .37);
+    const fade = Math.min(scene.start ? clamp(local / .32) : 1,
+      scene.end < plan.total ? clamp((scene.end - time) / .34) : 1);
+    if (fade < 1) {
+      c.globalAlpha = 1 - ease(fade);
+      c.fillStyle = "#04060c";
+      c.fillRect(0, 0, W, H);
+    }
+    c.restore();
+  };
+}
+
+/* This function travels with the journal. All styles, fonts and media are
+   embedded. The two optional callbacks belong only to the publishing editor. */
+function cinemaPlayer(getBook, saveOptions, savePlayer, premiere) {
+  const dialog = document.createElement("dialog");
+  dialog.id = "cinema";
+  dialog.setAttribute("aria-labelledby", "film-title");
+  dialog.innerHTML = `
+    <div class="cinema-inner">
+      <header class="film-head">
+        <div><span class="film-tag">Deepfield &nbsp; / &nbsp; Cinema</span><h2 id="film-title">Expedition film</h2></div>
+        <button id="close-film">Back to journal &nbsp; ×</button>
+      </header>
+      <div class="cinema-work">
+        <section class="screening" aria-label="Documentary player">
+          <div class="movie-wrap">
+            <canvas id="movie" width="1280" height="720" role="img" aria-label="Documentary"></canvas>
+            <p id="preparing">Preparing the film…</p>
+          </div>
+          <div class="film-transport">
+            <button id="play" aria-label="Play" disabled>▶</button>
+            <button id="rewind" aria-label="Return to beginning" title="Return to beginning">↺</button>
+            <input id="scrub" type="range" min="0" max="1" value="0" step="0.01" aria-label="Film position">
+            <output id="film-time" aria-live="off"></output>
+            <button id="mute" aria-pressed="false">Mute</button>
+          </div>
+          <nav class="film-chapters" aria-label="Film chapters"></nav>
+        </section>
+        <aside class="cut-room" aria-label="Film settings">
+          <div class="film-title-row">
+            <p class="film-tag">Direction</p>
+            <span id="runtime"></span>
+          </div>
+          <div class="film-settings">
+            <label>Cut<select id="cut">
+              <option value="Voyage">Voyage</option><option value="Teaser">Teaser</option><option value="Extended">Extended</option>
+            </select></label>
+            <label>Sound<select id="score">
+              <option value="Aurora">Aurora</option><option value="Pulse">Pulse</option><option value="Field">Field audio</option><option value="Silent">Silent</option>
+            </select></label>
+            <label>Color<select id="look">
+              <option value="Solar">Solar</option><option value="Glacier">Glacier</option><option value="Silver">Silver</option>
+            </select></label>
+            <label>Frame<select id="frame">
+              <option value="Wide">16:9 wide</option><option value="Vertical">9:16 vertical</option>
+            </select></label>
+          </div>
+          <div class="film-actions">
+            <button id="film-html">Save film player <span>HTML ↓</span></button>
+            <button id="video">Export video <span>WebM ↓</span></button>
+            <button id="still">Save frame <span>PNG ↓</span></button>
+            <button id="cancel-video" hidden>Cancel export</button>
+            <progress id="video-progress" aria-label="Encoding progress" max="1" hidden></progress>
+          </div>
+          <p id="film-status" role="status"></p>
+          <details id="transcript"><summary>Film transcript</summary><div></div></details>
+          <p class="film-note">Simulated mission. The planet and molecular diagrams are illustrations. The soundtrack uses a clip of the recording when available.</p>
+        </aside>
+      </div>
+    </div>`;
+  document.body.append(dialog);
+  const $ = id => document.getElementById(id);
+  const canvas = $("movie");
+  const play = $("play");
+  const scrub = $("scrub");
+  const video = $("video");
+  const status = $("film-status");
+  const choices = ["cut", "score", "look", "frame"];
+  const clock = n => Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0");
+  let book, plan, draw, images, clip, samples, audio, audioSource, active = -1;
+  let position = 0, raf = 0, origin = 0, muted = false, rendering, ready = false, revision = 0;
+  let config, canExport = false, masterVolume, soundWarning = "";
+  const title = () => book.chapters[0].title;
+  const name = () => title().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "deepfield";
+  const chapters = dialog.querySelector(".film-chapters");
+  const controls = [play, $("rewind"), scrub, $("mute"), $("still"), $("film-html"), ...choices.map($)];
+  $("film-html").hidden = !savePlayer;
+
+  function setControls() {
+    const disabled = !ready || Boolean(rendering);
+    controls.forEach(control => { control.disabled = disabled; });
+    video.disabled = disabled || !canExport;
+    $("mute").disabled = disabled || !samples;
+    $("cancel-video").hidden = $("video-progress").hidden = !rendering;
+    Array.from(chapters.children).forEach(button => { button.disabled = disabled; });
+    $("preparing").hidden = ready;
+  }
+
+  function pause() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (audioSource) {
+      audioSource.stop();
+      audioSource.disconnect();
+      audioSource = null;
+    }
+    play.textContent = position >= (plan?.total || Infinity) ? "↻" : "▶";
+    play.setAttribute("aria-label", position >= (plan?.total || Infinity) ? "Replay" : "Play");
+  }
+
+  function show(time) {
+    position = Math.max(0, Math.min(time, plan.total));
+    scrub.value = position;
+    scrub.setAttribute("aria-valuetext", position.toFixed(1) + " seconds");
+    $("film-time").textContent = clock(position) + " / " + clock(plan.total);
+    const index = plan.scenes.findLastIndex(scene => position >= scene.start);
+    if (index !== active) {
+      active = index;
+      const scene = plan.scenes[index];
+      canvas.setAttribute("aria-label", scene.label + ". " + scene.title + ". " + scene.caption);
+      Array.from(chapters.children).forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
+    }
+    draw(canvas, position);
+  }
+
+  function jump(time) {
+    if (rendering || !ready) return;
+    pause();
+    show(time);
+    pause();
+  }
+  function tick(now) {
+    show((now - origin) / 1000);
+    if (position >= plan.total) pause();
+    else raf = requestAnimationFrame(tick);
+  }
+
+  // Resume audio within the click gesture, before any asynchronous media work.
+  function unlock() {
+    if (book.film.score === "Silent" || !window.AudioContext) return;
+    try {
+      if (!audio) {
+        audio = new AudioContext();
+        masterVolume = audio.createGain();
+        masterVolume.connect(audio.destination);
+      }
+      if (audio.state === "suspended") audio.resume().catch(() => {
+        status.textContent = "Audio is paused by this browser. Press play to resume.";
+      });
+    } catch { soundWarning = "Audio preview is unavailable in this browser."; }
+  }
+
+  function toggle() {
+    if (!ready || rendering) return;
+    if (raf) { pause(); return; }
+    if (position >= plan.total) position = 0;
+    unlock();
+    if (samples && audio && masterVolume) {
+      const buffer = audio.createBuffer(1, samples.length, 48000);
+      buffer.copyToChannel(samples, 0);
+      audioSource = audio.createBufferSource();
+      audioSource.buffer = buffer;
+      audioSource.connect(masterVolume);
+      masterVolume.gain.value = muted ? 0 : 1;
+      audioSource.start(0, position);
+    }
+    origin = performance.now() - position * 1000;
+    play.textContent = "Ⅱ";
+    play.setAttribute("aria-label", "Pause");
+    raf = requestAnimationFrame(tick);
+  }
+
+  function download(blob, extension) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = name() + "-expedition." + extension;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
+
+  async function movieSupport(request) {
+    let supported = false;
+    try {
+      const vp8 = await VideoEncoder.isConfigSupported(config);
+      supported = vp8.supported && (!samples || (await AudioEncoder.isConfigSupported(AUDIO_CONFIG)).supported);
+    } catch { /* Portable HTML works without WebCodecs. */ }
+    if (request !== revision) return;
+    canExport = supported;
+    status.textContent = [soundWarning, supported ? "" : "WebM encoding is unavailable. Try a current Chromium browser."].filter(Boolean).join(" ");
+    setControls();
+  }
+
+  function configure(time = 0) {
+    pause();
+    const request = ++revision;
+    const wide = book.film.frame === "Wide";
+    config = { codec: "vp8", width: wide ? 1280 : 720, height: wide ? 720 : 1280, framerate: 24, bitrate: 4600000 };
+    canvas.width = config.width;
+    canvas.height = config.height;
+    plan = filmPlan(book);
+    samples = filmSound(book, plan, clip);
+    draw = filmArtist(book, plan, images, clip);
+    choices.forEach(id => { $(id).value = book.film[id]; });
+    $("cut").querySelectorAll("option").forEach(option => {
+      const other = filmPlan({ ...book, film: { ...book.film, cut: option.value } });
+      option.textContent = option.value + " · " + other.total + "s";
+    });
+    $("runtime").textContent = plan.total + "s · 24 fps";
+    $("score").querySelector('[value="Field"]').disabled = !clip && !book.chapters[2].contact;
+    scrub.max = plan.total;
+    active = -1;
+    chapters.replaceChildren(...plan.scenes.map((scene, i) => {
+      const button = document.createElement("button");
+      button.dataset.jump = scene.id;
+      const start = document.createElement("small");
+      start.textContent = clock(scene.start);
+      button.append(start, scene.label);
+      button.addEventListener("click", () => jump(scene.start + .37));
+      return button;
+    }));
+    const transcript = $("transcript").querySelector("div");
+    transcript.replaceChildren(...plan.scenes.map(scene => {
+      const p = document.createElement("p");
+      const heading = document.createElement("strong");
+      heading.textContent = clock(scene.start) + "   " + scene.label;
+      p.append(heading, scene.title + ". " + scene.caption);
+      return p;
+    }));
+    for (const record of book.chapters[3].samples || []) {
+      const p = document.createElement("p");
+      p.textContent = record.name + " · " + record.detail;
+      transcript.append(p);
+    }
+    status.textContent = "";
+    ready = true;
+    canExport = false;
+    setControls();
+    jump(time);
+    movieSupport(request);
+  }
+
+  async function decode(url) {
+    if (!url) return null;
+    try {
+      const binary = atob(url.split(",")[1]);
+      const reader = new OfflineAudioContext(1, 1, 48000);
+      const decoded = await reader.decodeAudioData(Uint8Array.from(binary, char => char.charCodeAt(0)).buffer);
+      return decoded.getChannelData(0);
+    } catch {
+      soundWarning = "The receiver clip could not be decoded. Other sound remains available.";
+      return null;
+    }
+  }
+
+  async function open(autoplay) {
+    book = getBook();
+    book.film = filmOptions(book.film);
+    $("film-title").textContent = title();
+    document.querySelectorAll("audio").forEach(a => a.pause());
+    const request = ++revision;
+    ready = false;
+    soundWarning = "";
+    if (autoplay) unlock();
+    setControls();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    try {
+      const [pictures, radio] = await Promise.all([
+        Promise.all(book.chapters.map(async chapter => {
+          if (!chapter.image) return null;
+          const img = new Image();
+          img.src = chapter.image;
+          try { await img.decode(); return img; } catch { return null; }
+        })),
+        decode(book.chapters[2].audio),
+        document.fonts.load('540 60px "DM Sans"'),
+        document.fonts.load('italic 60px Newsreader'),
+      ]);
+      if (request !== revision || !dialog.open) return;
+      images = pictures;
+      clip = radio;
+      configure();
+      if (autoplay) toggle();
+    } catch {
+      $("preparing").textContent = "Could not prepare this film. Return to the journal to inspect the mission.";
+    }
+  }
+
+  choices.forEach(key => $(key).addEventListener("change", () => {
+    if (!ready || rendering) return;
+    const scene = plan.scenes[active];
+    const relative = (position - scene.start) / scene.seconds;
+    const playing = Boolean(raf);
+    book.film[key] = $(key).value;
+    const next = filmPlan(book).scenes[active];
+    configure(next.start + next.seconds * relative);
+    saveOptions?.({ ...book.film });
+    if (playing) toggle();
+  }));
+  play.onclick = toggle;
+  canvas.onclick = toggle;
+  scrub.oninput = () => jump(Number(scrub.value));
+  $("rewind").onclick = () => jump(0);
+  $("mute").onclick = () => {
+    muted = !muted;
+    $("mute").textContent = muted ? "Unmute" : "Mute";
+    $("mute").setAttribute("aria-pressed", String(muted));
+    if (masterVolume) masterVolume.gain.value = muted ? 0 : 1;
+  };
+  $("film-html").onclick = () => {
+    pause();
+    savePlayer?.(book);
+    status.textContent = "Offline player saved with your current cut and soundtrack.";
+  };
+  $("still").onclick = () => {
+    pause();
+    canvas.toBlob(blob => {
+      if (blob) download(blob, "png");
+      else status.textContent = "The browser could not save this frame.";
+    });
+  };
+  $("cancel-video").onclick = () => rendering?.abort();
+  video.onclick = async () => {
+    pause();
+    const controller = new AbortController();
+    rendering = controller;
+    setControls();
+    const meter = $("video-progress");
+    meter.value = 0;
+    status.textContent = "Preparing soundtrack…";
+    try {
+      const file = await recordWebM(config, plan.total, samples, draw, controller.signal, fraction => {
+        meter.value = fraction;
+        status.textContent = "Rendering " + Math.round(100 * fraction) + "%";
+      });
+      download(file, "webm");
+      status.textContent = "Film ready. Check your downloads.";
+    } catch (error) {
+      status.textContent = error.name === "AbortError" ? "Render cancelled." : "Encoding failed. Try the HTML player or the Silent soundtrack.";
+    } finally {
+      rendering = null;
+      setControls();
+    }
+  };
+  dialog.addEventListener("keydown", event => {
+    if (!ready || rendering || event.target.closest("input,select,summary")) return;
+    if (event.key === " " && !event.target.closest("button")) {
+      event.preventDefault(); toggle();
+    }
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault(); jump(position + (event.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+  dialog.onclose = () => {
+    ++revision;
+    rendering?.abort();
+    pause();
+    audio?.suspend().catch(() => {});
+  };
+  $("close-film").onclick = () => dialog.close();
+  $("watch").onclick = () => open(true);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+  if (premiere) open(false);
 }
 
 (() => {
@@ -1162,13 +2290,14 @@ function editionReader(container, initial, change) {
     download(JSON.stringify(project, null, 2), "application/json", project.name, "-story.json");
     $("status").textContent = "Open this project in Story studio. The HTML export also includes audio and instrument readings.";
   };
+  const journalAssets = () => ({
+    style: $("reader-style").textContent, pages: $("pages").innerHTML,
+    license: $("font-licenses").innerHTML,
+  });
   $("download").onclick = () => {
     const book = applyEdits(mission, edits);
     const title = book.chapters[0].title;
-    const html = portableExpedition(book, {
-      style: $("reader-style").textContent, pages: $("pages").innerHTML,
-      license: $("font-licenses").innerHTML,
-    });
+    const html = portableExpedition(book, journalAssets());
     download(html, "text/html;charset=utf-8", title, "-journal.html");
     $("status").textContent = "Journal ready. Open the HTML file in a browser to explore offline.";
     if (hub) setTimeout(() => {
@@ -1176,6 +2305,13 @@ function editionReader(container, initial, change) {
     }, 200);
   };
   select(current);
+  cinemaPlayer(() => applyEdits(mission, edits), film => {
+    edits.film = film;
+    save();
+  }, book => {
+    const html = portableExpedition(book, journalAssets(), true);
+    download(html, "text/html;charset=utf-8", book.chapters[0].title, "-film.html");
+  }, location.hash === "#cinema");
 })();
 
 </script>
