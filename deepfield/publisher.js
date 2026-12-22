@@ -105,7 +105,7 @@
   $("preview").onclick = () => expand(true);
   $("exit").onclick = () => expand(false);
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && viewer.classList.contains("expanded")) expand(false);
+    if (!document.querySelector("dialog[open]") && event.key === "Escape" && viewer.classList.contains("expanded")) expand(false);
   });
 
   function download(content, type, title, ext) {
@@ -146,4 +146,11 @@
     const html = portableExpedition(book, journalAssets(), true);
     download(html, "text/html;charset=utf-8", book.chapters[0].title, "-film.html");
   }, location.hash === "#cinema");
+  exhibition(() => applyEdits(mission, edits), settings => {
+    edits.exhibition = settings;
+    save();
+  }, book => {
+    const html = portableExpedition(book, journalAssets(), "exhibition");
+    download(html, "text/html;charset=utf-8", book.chapters[0].title, "-exhibition.html");
+  }, location.hash === "#exhibition");
 })();

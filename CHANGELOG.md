@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added Moonfall, a walkable exhibition with a guided tour, interactive planet and moon models, original mission observations and an optional score.
+- Added a flight recorder with measured XYZ positions, a rotating settlement model and selectable terrain markers. Older missions omit missing exhibits.
+- Added gallery lighting, opening exhibit and pacing controls, 1080p PNG snapshots and single-file offline exhibitions that include the journal and film.
+
 - Added Deepfield Cinema to the publisher and exported journals. Direct a wide or vertical expedition film with chapter navigation, a transcript, three cuts, three color treatments and a soundtrack that includes the radio signal.
 - Added optional atmospheric findings, beacon replies and collected samples to the journal and film. Existing four-chapter missions still play.
 - Added standalone HTML film players, PNG frame captures and 24 fps WebM exports using Motion studio’s shared encoder.

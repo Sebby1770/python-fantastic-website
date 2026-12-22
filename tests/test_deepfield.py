@@ -21,6 +21,8 @@ def test_publisher_is_self_contained_and_reproducible(tmp_path):
     site = freeze(tmp_path / "pages")
     assert (site / "deepfield.html").read_text() == editor
     assert 'href="../deepfield.html"' in (site / "story/index.html").read_text()
+    assert 'href="deepfield.html#exhibition"' in (site / "index.html").read_text()
+    assert 'id="visit"' in editor
     assert '<script src=' not in editor
     assert 'fetch(' not in editor
     assert 'url(http' not in editor
@@ -38,6 +40,7 @@ def publisher():
         "static/js/kit.js", "static/js/worlds.js", "static/js/story.js", "static/js/webm.js",
         "deepfield/mission.js", "deepfield/reader.js", "deepfield/score.js",
         "deepfield/frames.js", "deepfield/cinema.js",
+        "deepfield/collection.js", "deepfield/models.js", "deepfield/hall.js", "deepfield/exhibition.js",
     ]
     scripts = "\n".join((ROOT / name).read_text() for name in sources)
     prelude = """
@@ -180,4 +183,68 @@ def test_score_uses_the_recording_and_returned_notes(publisher):
       assert(Math.abs(cycles / .2 - 329.63) < 5);
       assert(pcm.every(n => Math.abs(n) <= 1));
       assert.equal(filmSound(book, {...plan, score:"Silent"}, clip), null);
+    """)
+
+
+def test_moonfall_artifacts_are_optional_and_bounded(publisher):
+    publisher("""
+      const legacy = expedition(source);
+      assert.deepEqual(collection(legacy).map(a => a.id), ["planet","transit","receiver","terrain"]);
+      source.discover.moon = {name:"Siva",period:1.2,phase:.44,radius:.19,confidence:.73,window:22,secret:"hidden"};
+      source.listen.flight = {destination:"Siva",time:75,fuel:25,beacons:3,assisted:false};
+      const part = {type:"solar",x:.12,y:.83,private:"hidden"};
+      source.land.outpost = { name:"Outpost", modules:[{type:"hub",x:-1,y:0}, ...Array(42).fill(part)],
+        crew:3, power:-2.5, days:1, stable:false };
+      const mission = expedition(source);
+      assert.deepEqual(collection(mission).map(a=>a.id), ["planet","transit","receiver","flight","moon","outpost","terrain"]);
+      assert.equal(mission.chapters[1].moon.phase, .44);
+      assert.equal(mission.chapters[3].outpost.modules.length, 36);
+      assert.deepEqual(mission.chapters[3].outpost.modules[0], {type:"solar",x:.12,y:.83});
+      assert(!JSON.stringify(mission).includes("hidden"));
+      source.discover.moon.period = NaN;
+      source.listen.flight.beacons = 4;
+      source.land.outpost.modules = [{x:0,y:1.01,type:"hub"}];
+      assert.deepEqual(collection(expedition(source)),collection(legacy));
+    """)
+
+
+def test_exhibition_draft_and_safe_standalone_entry(publisher):
+    publisher(r"""
+      const mission = expedition(source);
+      const settings = {light:"Glacier",duration:7,title:"Late </script><script>night",first:"terrain"};
+      const edits = initialEdits(mission,{version:1,exhibition:settings});
+      assert.deepEqual(edits.exhibition,settings);
+      const book = applyEdits(mission,edits);
+      assert.deepEqual(book.exhibition,settings);
+      assert.deepEqual(gallerySettings({light:"constructor",duration:-1,first:"inspect"}),gallerySettings());
+      const assets = {style:"",pages:"",license:""};
+      const gallery = portableExpedition(book,assets,"exhibition");
+      assert(gallery.includes("exhibition(() => publication, null, null, true)"));
+      assert(gallery.includes("cinemaPlayer(() => publication, null, null, false)"));
+      assert(!gallery.includes("postMessage"));
+      assert(!gallery.includes("Late </script>"));
+      assert(gallery.includes(audio) && gallery.includes(image));
+      assert.equal((gallery.match(/<\/script>/g)||[]).length,1);
+      new Function(gallery.split("<script>")[1].split("</script>")[0]);
+      const film = portableExpedition(book,assets,true);
+      assert(film.includes("exhibition(() => publication, null, null, false)"));
+      assert(film.includes("cinemaPlayer(() => publication, null, null, true)"));
+    """)
+
+
+def test_flight_recorder_keeps_aborted_approaches_in_time_order(publisher):
+    publisher("""
+      const track = [[0,0,0],[12,-45,3000],[4,-2,2530],[0,0,3000]];
+      const flight = source.listen.flight = {
+        destination:"Dock",time:65.1,fuel:7,beacons:0,assisted:true,track
+      };
+      const record = expedition(source).chapters[2].flight;
+      assert.deepEqual(record.track,track);
+      track[1][0] = 158;
+      assert.equal(record.track[1][0],12);
+      assert.equal(expedition(source).chapters[2].flight.track,undefined);
+      flight.track = Array(181).fill([0,0,1]);
+      assert.equal(expedition(source).chapters[2].flight.track,undefined);
+      flight.track = [[0,0,0], [4,6,100,"private"]];
+      assert(!JSON.stringify(expedition(source)).includes("private"));
     """)

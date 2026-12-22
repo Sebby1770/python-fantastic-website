@@ -195,6 +195,169 @@ body:has(#cinema[open]) { overflow:hidden; }
   .movie-wrap { max-height:62dvh; margin:auto; }
   .film-transport { padding:.45rem 0; }
 }
+
+#visit { color:#b6ddff; border-color:#9fbfea80; }
+#visit:hover { background:#aadaff14; }
+.book #visit { white-space:nowrap; padding:.4em .68em; border:1px solid #9fbfea70; border-radius:2em; }
+@container(max-width:540px){
+  .book:has(#visit) .record { display:none; }
+  .book #watch { margin-left:auto; }
+  .book:has(#visit) .mast { gap:.25em; font-size:11px; }
+}
+@media(max-width:600px) {
+  .tools:has(#visit) { display:grid; grid-template-columns:repeat(2,1fr); }
+}
+body:has(#exhibition[open]) { overflow:hidden; }
+#exhibition {
+  position:fixed; inset:0; background:#06091a; color:#faf7f2;
+  width:100vw; height:100dvh; max-width:none; max-height:none;
+  color-scheme:dark; margin:0; padding:0; overflow:hidden; border:0;
+  --accent:#ffd0a3; --starlight:#e5eaff; --rule:#d8e2ff45;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --gutter:clamp(1.2rem,3.6vw,4rem);
+}
+#exhibition[data-color=Glacier] { --accent:#a4faff; }
+#exhibition[data-color=Solstice] { --accent:#fff0aa; }
+#exhibition::backdrop { background:#080b12; }
+#gallery { display:block; position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; outline:none; }
+#gallery:active { cursor:grabbing; }
+#exhibition button { font-weight:530; letter-spacing:-.02em; line-height:1.2; }
+#exhibition button:focus-visible,#exhibition :is(input,select):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+#exhibition small {
+  font:500 clamp(.67rem,.8vw,.9rem)/1.3 var(--mono); color:var(--accent); text-transform:uppercase;
+  letter-spacing:.13em; white-space:pre-wrap;
+}
+.gallery-head,.gallery-feature,.gallery-sign,.gallery-tools,.gallery-actions,#exhibits,.inspect-nav { display:flex; align-items:center; }
+.gallery-head,.gallery-feature,.inspect-nav { justify-content:space-between; gap:1rem; }
+.gallery-head {
+  position:absolute; inset:0 0 auto; padding:clamp(1rem,3vh,2.35rem) var(--gutter) 4rem;
+  background:linear-gradient(#050914f5,#05091483 54%,transparent);
+  pointer-events:none;
+}
+.gallery-sign { gap:1rem; min-width:0; }
+.gallery-sign div { min-width:0; }
+.gallery-sign svg { width:clamp(2.5rem,3.65vw,4rem); color:var(--accent); flex-shrink:0; }
+.gallery-sign strong {
+  display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  font:italic 400 clamp(1.84rem,2.9vw,3.8rem)/1.05 Newsreader,Georgia,serif;
+  letter-spacing:-.045em; margin-top:.1em;
+}
+.gallery-tools,.gallery-actions { gap:clamp(.48rem,.8vw,1rem); pointer-events:auto; }
+.gallery-tools button,.room-prev,.room-next,.gallery-actions button,#close-panel,.inspect-nav button,#enlarge,#close-observation,#gallery-photo {
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid var(--rule); border-radius:100px; background:#090f20d6;
+  min-height:clamp(2.65rem,3.1vw,3.4rem); white-space:nowrap; padding:.68em 1.15em; gap:.52em;
+  font-size:clamp(.88rem,1.05vw,1.17rem);
+}
+.gallery-tools button svg { width:1.15em; }
+#exhibition #leave,#close-panel { font-size:1.5rem; min-height:0; width:clamp(2.65rem,3.1vw,3.4rem); aspect-ratio:1; padding:0; font-weight:350; }
+#exhibition :is(.gallery-tools,.gallery-actions,.inspect-nav) button:hover,#exhibition :is(.room-prev,.room-next,#gallery-photo,#close-panel,#enlarge):hover { border-color:var(--accent); color:var(--accent); }
+#exhibition #inspect,#exhibition #save-exhibition,#exhibition #ambience[aria-pressed=true],#exhibition #curate[aria-expanded=true] { color:#0d111c; background:var(--accent); border-color:transparent; }
+#exhibition #inspect:hover,#exhibition #save-exhibition:hover { background:#fffbf5; }
+#exhibition :is(.room-prev,.room-next) { position:absolute; top:40%; transform:translateY(-50%); width:clamp(2.8rem,3.6vw,4.1rem); aspect-ratio:1; font-size:1.5rem; padding:0; }
+.room-prev { left:var(--gutter); }
+.room-next { right:var(--gutter); }
+.gallery-base {
+  position:absolute; inset:auto 0 0; padding:clamp(1.5rem,6vh,6rem) var(--gutter) clamp(.85rem,2vh,1.85rem);
+  background:linear-gradient(transparent,#050813b8 36%,#050813 94%); pointer-events:none;
+}
+.gallery-feature { margin-bottom:clamp(.8rem,2vh,1.82rem); }
+.gallery-caption { min-width:0; }
+.gallery-caption h2 {
+  font-weight:470; font-size:clamp(2.15rem,min(5.28vw,7.15vh),6rem); line-height:1.04;
+  letter-spacing:-.073em; padding:.04em .07em .085em 0; margin:.07em 0 .02em; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+.gallery-caption p { color:#d1d6e2; font-size:clamp(.87rem,1.19vw,1.3rem); margin:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.touring .gallery-caption p { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.gallery-actions button { font-size:clamp(.98rem,1.24vw,1.37rem); padding:.9em 1.4em; }
+#exhibits { position:relative; gap:clamp(.5rem,1vw,1.25rem); overflow:auto; pointer-events:auto; scrollbar-width:none; }
+#exhibits button {
+  flex:1; min-width:max-content; text-align:left; padding:.86em .2em .42em;
+  border-top:2px solid #ffffff32; position:relative;
+  color:#b3bdcf; font-size:clamp(.88rem,1.23vw,1.36rem);
+}
+#exhibits button span { font:500 .74em var(--mono); margin-right:.7em; opacity:.8; }
+#exhibits button:is(:hover,[aria-current=true]) { color:var(--accent); border-color:var(--accent); }
+.touring #exhibits button[aria-current=true] { border-color:#ffffff32; }
+.touring #exhibits button[aria-current=true]::before { content:""; position:absolute; inset:-2px auto auto 0; height:2px; width:var(--through); background:var(--accent); }
+#gallery-status { position:absolute; top:15%; left:50%; transform:translateX(-50%); background:#0b1229; z-index:2; border:1px solid var(--rule); border-radius:1rem; padding:.85rem 1rem; font-size:.92rem; width:max-content; max-width:87%; }
+#gallery-status:empty { display:none; }
+.expanded-info :is(.gallery-base,.room-prev,.room-next) { display:none; }
+#museum-panel {
+  position:absolute; inset:clamp(6.4rem,14vh,9rem) var(--gutter) var(--gutter) auto; width:min(37vw,26rem);
+  background:linear-gradient(155deg,#1a2033fa,#070c1af7); border:1px solid var(--rule); border-radius:1rem;
+  padding:clamp(1.1rem,2.1vw,2.4rem); overflow-y:auto; scrollbar-width:thin; box-shadow:0 24px 100px #03040a46;
+  overflow-wrap:anywhere;
+}
+#close-panel { position:absolute; top:.95rem; right:.95rem; }
+#museum-panel h3 { font-size:clamp(2rem,3.1vw,3.5rem); font-weight:480; letter-spacing:-.06em; line-height:1.05; margin:.62rem 0 1.25rem; }
+#museum-panel p { color:#cdd3e2; margin:1rem 0; }
+#museum-panel dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+#museum-panel dl div,#item-list p { padding-top:.78rem; border-top:1px solid var(--rule); }
+#museum-panel dt { font:500 .72rem/1.4 var(--mono); color:#b6c5dd; letter-spacing:.08em; text-transform:uppercase; }
+#museum-panel dd { margin:.26rem 0; font-weight:520; font-size:clamp(1rem,1.21vw,1.3rem); line-height:1.3; }
+#museum-panel label { display:grid; gap:.37rem; margin:1rem 0; color:#d5dced; font-size:.91rem; }
+#museum-panel .still-choice { display:flex; gap:.62rem; align-items:center; }
+#museum-panel :is(select,input:not([type=checkbox],[type=range])) { background:#090f1ebb; border:1px solid var(--rule); width:100%; min-width:0; padding:.68rem; border-radius:.48rem; color:white; font-size:1rem; }
+#museum-panel input { accent-color:var(--accent); }
+#museum-panel input[type=range] { width:100%; }
+#museum-panel audio { display:block; max-width:100%; margin-bottom:1rem; }
+#museum-panel #curator p { font-size:.89rem; }
+#gallery-photo { margin-top:.6rem; }
+#enlarge { margin-bottom:.55rem; color:var(--accent); }
+.inspect-nav { border-top:1px solid var(--rule); margin-top:1.55rem; padding-top:1.35rem; gap:.5rem; }
+.gallery-image { position:absolute; inset:0; display:grid; place-items:center; background:#03050cee; z-index:3; }
+.gallery-image img { max-width:97%; max-height:85dvh; }
+#close-observation { position:absolute; right:1rem; top:1rem; }
+@media(max-width:950px){
+  .gallery-tools button:is(#ambience,#curate) span { display:none; }
+  .gallery-tools button:is(#ambience,#curate) { padding:0; aspect-ratio:1; }
+  .gallery-sign { gap:.64rem; }
+  .gallery-sign small { font-size:.59rem; }
+}
+@media(max-width:740px){
+  #exhibition { --gutter:1rem; }
+  .gallery-head { gap:.75rem; padding-top:.9rem; }
+  .gallery-sign svg { width:2rem; }
+  #exhibition .gallery-sign small { letter-spacing:.075em; font-size:.53rem; white-space:nowrap; }
+  .gallery-sign strong { font-size:1.6rem; }
+  .gallery-tools { gap:.33rem; }
+  #exhibition :is(.gallery-tools button,#leave) { width:2.38rem; height:2.38rem; min-height:0; padding:0; }
+  #exhibition #save-exhibition { font-size:1.16rem; }
+  .gallery-tools #save-exhibition span { display:none; }
+  #exhibition :is(.room-prev,.room-next) { width:2.32rem; min-height:2.32rem; top:36%; font-size:1.22rem; }
+  .gallery-feature { display:grid; grid-template-columns:100%; gap:1rem; }
+  .gallery-caption { max-width:calc(100vw - 2rem); }
+  .gallery-base { background:linear-gradient(transparent,#040815d9 37%,#040815 90%); }
+  .gallery-caption h2 { font-size:clamp(2rem,10.2vw,3.4rem); }
+  .gallery-actions button { flex:1; padding:.84rem .75rem; font-size:.93rem; }
+  #exhibits { gap:.76rem; }
+  #exhibits button { min-width:5.45rem; padding-inline:0 .53rem; }
+  #exhibits button span { margin-right:.48em; }
+  #museum-panel { inset:51% .65rem .65rem; width:auto; }
+  #museum-panel h3 { margin-right:2.3rem; font-size:1.95rem; }
+}
+@media(max-width:420px){
+  .gallery-sign svg { display:none; }
+  #exhibition .gallery-sign small { font-size:.49rem; }
+}
+@media(max-height:600px) and (orientation:landscape){
+  .gallery-head { padding-top:.6rem; }
+  .gallery-sign strong { font-size:1.45rem; }
+  .gallery-sign small,.gallery-caption p { display:none; }
+  .gallery-feature { display:flex; margin-bottom:.35rem; }
+  .gallery-actions button { min-height:2rem; padding:.6rem .85rem; font-size:.87rem; }
+  .gallery-caption h2 { font-size:1.8rem; }
+  .gallery-base { padding-bottom:.4rem; }
+  #exhibits button { padding-block:.38rem; }
+  #museum-panel { inset:4rem 1rem 1rem auto; width:min(44vw,22rem); }
+}
+
+#replay-route { color:var(--accent); }
+#item-list output { font:500 .78rem/1.5 var(--mono); }
+.gallery-base { background:linear-gradient(transparent,#040817d1 34%,#050813 94%); }
 </style>
 <style>body { --amber:#ffab62; --muted:#a8adbb; --line:#ffffff28; --mono:Consolas,monospace; color-scheme:dark; }
 .publisher { width:min(94%,1536px); margin:auto; padding:clamp(1.1rem,3vh,2.2rem) 0 1.5rem; }
@@ -294,6 +457,7 @@ legend { margin-bottom:.48rem; }
     <div class="tools">
       <button id="preview">Preview ↗</button>
       <button id="watch">▶ Play film</button>
+      <button id="visit">Exhibition ↗</button>
       <button id="download">Download HTML ↓</button>
     </div>
   </header>
@@ -916,6 +1080,28 @@ function expedition(source, example = false) {
       name: string(p.name, "Sample " + (i + 1), 64), x: p.x, y: p.y,
       detail: string(p.detail, "", 320),
     }));
+  const q = d.moon, f = l.flight, o = m.outpost;
+  const bounded = (n, max = 1) => Number.isFinite(n) && n >= 0 && n <= max;
+  const moon = q && Number.isFinite(q.period) && q.period > 0 && Number.isFinite(q.phase) &&
+    bounded(q.radius) && bounded(q.confidence) && bounded(q.window, 1e6)
+    ? { name: string(q.name, "Companion", 64), period: q.period, phase: q.phase,
+        radius: q.radius, confidence: q.confidence, window: q.window } : null;
+  const flight = f && bounded(f.time, 1e7) && bounded(f.fuel, 100) &&
+    Number.isInteger(f.beacons) && bounded(f.beacons, 3) && typeof f.assisted === "boolean"
+    ? { destination: string(f.destination, "Approach", 64), time: f.time,
+        fuel: f.fuel, beacons: f.beacons, assisted: f.assisted } : null;
+  if (flight && Array.isArray(f.track) && f.track.length >= 2 && f.track.length <= 180 &&
+      f.track.every(point => Array.isArray(point) && point.length === 3 && point.every(Number.isFinite) &&
+        Math.abs(point[0]) <= 157 && Math.abs(point[1]) <= 99 && bounded(point[2], 3000))) {
+    flight.track = f.track.map(point => point.slice());
+  }
+  const modules = (Array.isArray(o?.modules) ? o.modules : [])
+    .filter(p => p && bounded(p.x) && bounded(p.y) && typeof p.type === "string")
+    .slice(0, 36).map(p => ({ type: string(p.type, "module", 32), x: p.x, y: p.y }));
+  const outpost = modules.length && Number.isInteger(o.crew) && bounded(o.crew, 1e6) &&
+    Number.isFinite(o.power) && bounded(o.days, 1e7) && typeof o.stable === "boolean"
+    ? { name: string(o.name, "Survey base", 64), crew: o.crew, power: o.power,
+        days: o.days, stable: o.stable, modules } : null;
   const chapters = [
     {
       section: "Cover", title: planet,
@@ -929,7 +1115,7 @@ function expedition(source, example = false) {
       caption: Number.isFinite(d.period) && Number.isFinite(d.depth)
         ? `Each pass of ${planet} dims its star by ${depth}. The pattern returns every ${d.period.toFixed(3)} days.`
         : "No transit was recorded. This observation remains open.",
-      image: media(d.image), alt: "Transit light curve", spectrum,
+      image: media(d.image), alt: "Transit light curve", spectrum, moon,
       depth: Number.isFinite(d.depth) && d.depth >= 0 && d.depth <= 1 ? d.depth : null,
       metrics: [["Period", period], ["Depth", depth], ["Duration", value(d.duration, " h")],
         ["Holdout depth", value(d.holdout, "%", 3, 100)], ["Repeats", value(d.repeats, "", 0)]],
@@ -938,7 +1124,7 @@ function expedition(source, example = false) {
       section: "Signal", title: "A voice in the noise",
       caption: message ? "The receiver resolved a sequence of pulses. The original decoded transmission is reproduced below."
         : "The receiver is still listening. No message was decoded.",
-      image: media(l.image), alt: "Receiver observation", audio: signal, message, contact,
+      image: media(l.image), alt: "Receiver observation", audio: signal, message, contact, flight,
       metrics: [["Carrier", frequency], ["Call sign", code]],
     },
     {
@@ -947,7 +1133,7 @@ function expedition(source, example = false) {
         : "The mission has no landing record yet.",
       image: media(m.image), alt: "Terrain survey of " + terrain,
       metrics: [["Elevation", value(m.elevation, " m", 0)], ["Sites", String(sites.length)]],
-      sites, samples,
+      sites, samples, outpost,
     },
   ];
   return { name, seed, planet, example, chapters };
@@ -959,7 +1145,7 @@ function initialEdits(mission, draft = {}) {
   return {
     version: 1,
     chapter: Number.isInteger(edits.chapter) && edits.chapter >= 0 && edits.chapter < 4 ? edits.chapter : 0,
-    film: filmOptions(edits.film),
+    exhibition: gallerySettings(edits.exhibition), film: filmOptions(edits.film),
     author: text(edits.author, "Deepfield survey team", 64),
     world: ["rings", "ocean", "ember", "frost"].includes(edits.world) ? edits.world : "rings",
     chapters: mission.chapters.map((chapter, i) => ({
@@ -976,7 +1162,7 @@ function applyEdits(mission, edits) {
     ...c, title: edits.chapters[i].title.trim() || c.title, caption: edits.chapters[i].caption.trim(),
   }));
   chapters[3].sites = chapters[3].sites.map((site, i) => ({ ...site, note: edits.notes[i].trim() }));
-  return { ...mission, chapters, film: filmOptions(edits.film), author: edits.author.trim(), world: edits.world };
+  return { ...mission, chapters, exhibition: gallerySettings(edits.exhibition), film: filmOptions(edits.film), author: edits.author.trim(), world: edits.world };
 }
 
 // JSON is inert inside the script even if any title or annotation contains a
@@ -1008,9 +1194,16 @@ ${filmPlan}
 ${filmSound}
 ${filmArtist}
 ${cinemaPlayer}
+${gallerySettings}
+${collection}
+${lunarGlobe}
+${settlementModel}
+${museumHall}
+${exhibition}
 const publication = ${record};
 editionReader(document.querySelector("#edition"), publication);
-cinemaPlayer(() => publication, null, null, ${Boolean(premiere)});
+cinemaPlayer(() => publication, null, null, ${premiere === true});
+exhibition(() => publication, null, null, ${premiere === "exhibition"});
 <\/script>
 </body>
 </html>`;
@@ -1150,11 +1343,23 @@ function exampleMission() {
   return {
     name: "Lyra 47", seed: 43118,
     discover: { name: "Lyra 47 b", period: 3.2, depth: .01315, duration: 3.84, holdout: .01289, repeats: 9, image: transit,
+      moon: { name: "Coryne", period: 1.82, phase: .41, radius: .275, confidence: .964, window: 5.75 },
       spectrum: { gases: ["H2O", "CO2", "CH4"], target: "H2O", exposure: 5, confidence: .927 } },
     listen: { frequency: 142.303, code: "AE-714", message: "AE-714", image: spectrum,
+      flight: { destination: "Coryne", time: 86.4, fuel: 38.1, beacons: 3, assisted: false,
+        track: Array.from({length:151},(_,i)=>{
+          const t=i/150,offset=Math.sin(Math.PI*t);
+          return [offset*131*Math.sin(12*t),offset*85*Math.cos(9.5*t),t*3000];
+        }) },
       contact: { notes: [1, 4, 3, 6, 5], reply: "echo", answer: "The mountains remember your first transmission." }, audio: "data:audio/wav;base64," + btoa(bytes) },
     land: {
       title: "Amethyst Reach", elevation: 831, image: terrainImage,
+      outpost: { name: "Daybreak Station", crew: 18, power: 42.8, days: 28, stable: true,
+        modules: [
+          ["hub",.5,.5], ["relay",.6,.21], ["greenhouse",.25,.29], ["greenhouse",.24,.48],
+          ["solar",.38,.83], ["solar",.58,.83], ["battery",.68,.64], ["drill",.87,.47],
+          ["habitat",.43,.28], ["habitat",.71,.41], ["habitat",.22,.68],
+        ].map(([type,x,y]) => ({type,x,y})) },
       samples: [
         { name: "Violet basalt", x: .21, y: .57, detail: "A ribbon of pale crystals crosses the fractured rock." },
         { name: "Sunlit shale", x: .63, y: .66, detail: "Thin layers of sediment follow the western slope." },
@@ -1182,7 +1387,10 @@ function editionReader(container, initial, change) {
     const watch = document.createElement("button");
     watch.id = "watch";
     watch.textContent = "▶ Play film";
-    el(".mast").append(watch);
+    const visit = document.createElement("button");
+    visit.id = "visit";
+    visit.textContent = "Exhibition ↗";
+    el(".mast").append(watch, visit);
   }
   function paint() {
     if (page !== 0 || frame) return;
@@ -1337,7 +1545,7 @@ function editionReader(container, initial, change) {
     b.onclick = () => { rotation += i ? .43 : -.43; paint(); };
   });
   document.addEventListener("keydown", e => {
-    if (document.querySelector("#cinema[open]")) return;
+    if (document.querySelector("#cinema[open],#exhibition[open]")) return;
     if (e.key === "Escape" && (!lightbox.hidden || !panel.hidden)) { e.stopImmediatePropagation(); close(); return; }
     if (e.target.closest("input,textarea,select,audio,button:not(#edition button)") || !lightbox.hidden) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -2164,6 +2372,1572 @@ function cinemaPlayer(getBook, saveOptions, savePlayer, premiere) {
   if (premiere) open(false);
 }
 
+/* Only include observed artifacts. Keep the same identifiers in draft settings,
+   in the accessible station selector, and in the renderer. */
+function gallerySettings(input) {
+  return {
+    title: typeof input?.title === "string" ? input.title.slice(0, 70) : "",
+    light: ["Dusk", "Glacier", "Solstice"].includes(input?.light) ? input.light : "Dusk",
+    duration: [7, 12, 20].includes(input?.duration) ? input.duration : 12,
+    first: ["planet", "moon", "transit", "receiver", "terrain", "flight", "outpost"].includes(input?.first)
+      ? input.first
+      : "planet",
+  };
+}
+
+function collection(book) {
+  const [cover, transit, signal, landing] = book.chapters;
+  const { moon, spectrum } = transit;
+  const { flight, contact } = signal;
+  const { outpost } = landing;
+  const exhibits = [];
+  function add(id, label, title, caption, facts, photo, list = []) {
+    exhibits.push({ id, label, title, caption, facts, photo, list });
+  }
+  add("planet", "Planet", cover.title, cover.caption, cover.metrics, null, [
+    "Planet and moon models are artistic reconstructions. Sizes and orbital speeds are illustrative.",
+  ]);
+  add(
+    "transit",
+    "Transit",
+    transit.title,
+    transit.caption,
+    transit.metrics,
+    transit.image,
+    spectrum
+      ? [
+          "Atmospheric search · " +
+            spectrum.target +
+            " at " +
+            (spectrum.confidence * 100).toFixed(1) +
+            "% confidence",
+          "Gases · " + (spectrum.gases.join(", ") || "none"),
+        ]
+      : [],
+  );
+  add(
+    "receiver",
+    "Radio",
+    signal.title,
+    signal.caption,
+    signal.metrics,
+    signal.image,
+    [
+      signal.message,
+      contact && "Reply · " + contact.reply + " / Pads " + contact.notes.map((n) => n + 1).join(" · "),
+      contact?.answer,
+    ].filter(Boolean),
+  );
+  if (flight)
+    add(
+      "flight",
+      "Flight",
+      flight.destination,
+      "The approach to " +
+        flight.destination +
+        " took " +
+        flight.time.toFixed(1) +
+        " seconds. " +
+        (flight.track
+          ? "The recorded route runs from launch to docking. Forward distance is compressed to show steering changes."
+          : "The arc illustrates the passage between worlds."),
+      [
+        ["Beacons", flight.beacons + " / 3"],
+        ["Fuel left", flight.fuel.toFixed(1) + "%"],
+        ["Pilot", flight.assisted ? "Assisted" : "Manual"],
+      ],
+    );
+  if (moon)
+    add(
+      "moon",
+      "Moon",
+      moon.name,
+      "A companion to " + book.planet + ". The model begins at the phase measured during the observation.",
+      [
+        ["Orbit", moon.period.toFixed(3) + " d"],
+        ["Phase", moon.phase.toFixed(3) + " cycles"],
+        ["Radius", moon.radius.toFixed(4)],
+        ["Confidence", (moon.confidence * 100).toFixed(1) + "%"],
+        ["Window", moon.window.toFixed(2) + " h"],
+      ],
+    );
+  if (outpost)
+    add(
+      "outpost",
+      "Outpost",
+      outpost.name,
+      "A scale model of the " +
+        outpost.modules.length +
+        " installations positioned on the surface survey. Select a module to locate it on the table.",
+      [
+        ["Crew", outpost.crew],
+        ["Net power", outpost.power.toFixed(1) + " kW"],
+        ["Days", outpost.days],
+        ["Status", outpost.stable ? "Stable" : "Unstable"],
+      ],
+    );
+  add(
+    "terrain",
+    "Terrain",
+    landing.title,
+    landing.caption,
+    landing.metrics,
+    landing.image,
+    [...landing.samples, ...landing.sites].map(
+      (item) => item.name + " · " + (item.detail || item.note || "Survey location"),
+    ),
+  );
+  return exhibits;
+}
+
+/* A seeded relief globe. Generate crater rims in a wrapping cylindrical
+   heightfield once, then light its normals from the upper left. */
+function lunarGlobe(seed) {
+  const W = 768,
+    H = W / 2,
+    D = 368;
+  const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  const relief = Float32Array.from({ length: W * H }, () => rand() * 0.3);
+  const wrap = (x, y) => Math.max(0, Math.min(H - 1, y)) * W + ((x + W) % W);
+  for (let i = 0; i < 2600; i++) {
+    const x = Math.floor(rand() * W),
+      y = Math.floor(rand() * H);
+    const r = 1.5 + rand() ** 9 * (i < 120 ? 53 : 17);
+    const m = Math.ceil(r * 1.28);
+    for (let j = -m; j <= m; j++) {
+      if (y + j < 0 || y + j >= H) continue;
+      for (let k = -m; k <= m; k++) {
+        const d = Math.hypot(j, k) / r;
+        if (d > 1.28) continue;
+        relief[wrap(x + k, y + j)] +=
+          (0.48 * Math.exp(-115 * (d - 0.95) ** 2) - 0.62 * Math.max(0, 1 - d * d)) * Math.sqrt(r);
+      }
+    }
+  }
+  const values = new Float32Array(W * H);
+  for (let i = 0; i < values.length; i++) {
+    const x = i % W,
+      y = Math.floor(i / W);
+    const mare = Math.sin(x * 0.049 + Math.sin(y * 0.04)) + Math.sin(y * 0.061 + Math.sin(x * 0.09));
+    const slope =
+      relief[wrap(x + 1, y)] -
+      relief[wrap(x - 1, y)] +
+      0.63 * (relief[wrap(x, y + 1)] - relief[wrap(x, y - 1)]);
+    values[i] = Math.min(1.4, Math.max(0.12, 0.81 + slope * 0.33 + 0.037 * relief[i] + mare * 0.11));
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = D;
+  const ctx = canvas.getContext("2d");
+  const img = ctx.createImageData(D, D),
+    pix = img.data;
+  const u = new Uint16Array(D * D),
+    row = new Uint32Array(D * D),
+    sun = new Float32Array(D * D);
+  for (let n = 0; n < u.length; n++) {
+    const x = (((n % D) + 0.5) * 2) / D - 1,
+      y = ((Math.floor(n / D) + 0.5) * 2) / D - 1;
+    const z = 1 - x * x - y * y;
+    if (z < 0) continue;
+    const depth = Math.sqrt(z);
+    u[n] = Math.floor(W * (0.5 + Math.atan2(x, depth) / (2 * Math.PI)));
+    row[n] = Math.floor((H - 1) * (0.5 + Math.asin(y) / Math.PI)) * W;
+    sun[n] = 0.085 + 1.14 * Math.max(0, -0.74 * x - 0.45 * y + 0.45 * depth) ** 0.63;
+    pix[n * 4 + 3] = 255 * Math.min(1, z * D * 0.25);
+  }
+  return (angle) => {
+    const offset = Math.floor((angle / (2 * Math.PI)) * W) % W;
+    for (let n = 0; n < u.length; n++) {
+      if (!sun[n]) continue;
+      const L = values[row[n] + ((u[n] + W - offset) % W)] * sun[n];
+      pix[4 * n] = 246 * L + 3;
+      pix[4 * n + 1] = 244 * L + 6;
+      pix[4 * n + 2] = 249 * L + 14;
+    }
+    ctx.putImageData(img, 0, 0);
+    return canvas;
+  };
+}
+
+/* Parametric scale model. Positions are the normalized coordinates from the
+   mission map, with the camera facing north at zero rotation. The projected
+   roofs serve as the picking targets for visitors. */
+function settlementModel(c, base, cx, cy, size, yaw, tilt, selected, color) {
+  const cs = Math.cos(yaw),
+    sn = Math.sin(yaw),
+    up = Math.sin(tilt),
+    rise = Math.cos(tilt);
+  const transform = (x, z, y = 0) => {
+    const right = x * cs - z * sn,
+      depth = x * sn + z * cs;
+    const k = 1 / (1 - (depth * rise + y * up) * 0.13);
+    return [cx + size * k * right, cy + size * k * (depth * up - y * rise), depth];
+  };
+  const path = (pts, fill, stroke, width = 0.003) => {
+    c.beginPath();
+    pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+    if (fill) {
+      c.closePath();
+      c.fillStyle = fill;
+      c.fill();
+    }
+    if (stroke) {
+      c.lineWidth = Math.max(0.6, size * width);
+      c.strokeStyle = stroke;
+      c.stroke();
+    }
+  };
+  const dot = ([x, y], r, fill) => {
+    c.fillStyle = fill;
+    c.beginPath();
+    c.arc(x, y, r * size, 0, Math.PI * 2);
+    c.fill();
+  };
+  const ring = (x, z, y, r, n = 40) =>
+    Array.from({ length: n }, (_, i) =>
+      transform(x + Math.cos((i * 2 * Math.PI) / n) * r, z + Math.sin((i * 2 * Math.PI) / n) * r, y),
+    );
+  const basePlate = ring(0, 0, 0, 0.79, 64);
+  path(ring(0, 0, -0.04, 0.79, 64), "#101525", color, 0.004);
+  path(basePlate, "#1e3048", color, 0.002);
+  c.save();
+  c.clip();
+  for (let i = -8; i <= 8; i++) {
+    path([transform(i / 10, -1), transform(i / 10, 1)], null, "#a9d0f945", 0.002);
+    path([transform(-1, i / 10), transform(1, i / 10)], null, "#a9d0f945", 0.002);
+  }
+  c.restore();
+  const modules = base.modules.map((m, i) => {
+    const x = m.x - 0.5,
+      z = m.y - 0.5;
+    return { ...m, i, x, z, depth: transform(x, z)[2] };
+  });
+  const hub = modules.find((m) => m.type === "hub") || modules[0];
+  for (const m of modules) {
+    const points = [transform(hub.x, hub.z), transform(m.x, m.z)];
+    path(points, null, "#101722", 0.025);
+    path(points, null, "#9dddfd", 0.006);
+    path(ring(m.x + 0.024, m.z + 0.024, 0, 0.109, 10), "#06091a99");
+  }
+  const targets = [];
+  modules
+    .sort((a, b) => a.depth - b.depth)
+    .forEach(({ x, z, i, type }) => {
+      const steel = ["#354761", "#647287", "#dae3e7"];
+      const gold = ["#80442d", "#c37635", "#ffc969"];
+      function walls(bottom, top, paint) {
+        for (let j = 0; j < bottom.length; j++) {
+          const k = (j + 1) % bottom.length;
+          if (bottom[k][0] > bottom[j][0]) continue;
+          path(
+            [bottom[j], bottom[k], top[k], top[j]],
+            paint[bottom[j][1] > bottom[k][1] ? 1 : 0],
+            "#06091663",
+            0.0018,
+          );
+        }
+        path(top, paint[2], "#dff6ff80", 0.0015);
+      }
+      function tower(y, r, h, n, paint = steel) {
+        walls(ring(x, z, y, r, n), ring(x, z, y + h, r, n), paint);
+      }
+      function box(y, w, d, h, paint = steel, ox = 0, oz = 0) {
+        const edge = (level) =>
+          [
+            [-w, -d],
+            [w, -d],
+            [w, d],
+            [-w, d],
+          ].map(([a, b]) => transform(x + ox + a, z + oz + b, level));
+        walls(edge(y), edge(y + h), paint);
+      }
+      const active = i === selected;
+      const glow = active ? "#fff5a1" : color;
+      tower(0.002, 0.093, 0.022, 8, active ? gold : steel);
+      let height = 0.15;
+      if (type === "hub" || type === "habitat") {
+        const r = type === "hub" ? 0.106 : 0.078;
+        tower(0.024, r, 0.057, 10);
+        tower(0.081, r * 1.02, 0.025, 10, ["#14445b", "#68cdd8", "#2c5188"]);
+        tower(0.106, r, 0.018, 10);
+        tower(0.124, r * 0.64, 0.02, 10, gold);
+        tower(0.144, r * 0.29, 0.006, 10);
+      } else if (type === "solar") {
+        height = 0.089;
+        tower(0.024, 0.019, 0.045, 6);
+        box(0.069, 0.101, 0.07, 0.012);
+        for (let a = -2; a <= 2; a++)
+          for (let b = -1; b <= 1; b++)
+            box(0.081, 0.017, 0.02, 0.003, ["#193047", "#153573", "#436ad2"], a * 0.039, b * 0.045);
+      } else if (type === "greenhouse") {
+        tower(0.024, 0.09, 0.022, 10);
+        for (let j = 0; j < 6; j++) {
+          const band = (n) =>
+            ring(
+              x,
+              z,
+              0.046 + Math.sin((n * Math.PI) / 12) * 0.091,
+              Math.cos((n * Math.PI) / 12) * 0.089,
+              12,
+            );
+          walls(band(j), band(j + 1), ["#247467", "#83dbc1", "#c2ffe5"]);
+        }
+      } else if (type === "relay" || type === "drill") {
+        height = 0.29;
+        tower(0.024, 0.068, 0.056, 8, gold);
+        tower(0.08, 0.012, 0.195, 6);
+        for (let j = 0; j < 4; j++) {
+          path(
+            [
+              transform(x + 0.061 * Math.cos(j * 1.57), z + 0.061 * Math.sin(j * 1.57), 0.07),
+              transform(x, z, 0.226),
+            ],
+            null,
+            "#dae2ec",
+            0.009,
+          );
+        }
+        if (type === "relay") {
+          walls(ring(x, z, 0.19, 0.023, 12), ring(x, z, 0.244, 0.084, 12), steel);
+          path(ring(x, z, 0.245, 0.065, 12), "#648199");
+        } else tower(0.23, 0.041, 0.034, 6, gold);
+        dot(transform(x, z, 0.29), 0.012, "#ff7754");
+      } else {
+        for (let j = -1; j <= 1; j++) box(0.025, 0.026, 0.068, 0.091, gold, j * 0.059);
+        box(0.116, 0.076, 0.019, 0.016);
+      }
+      const roof = transform(x, z, height);
+      targets.push({ index: i, x: roof[0], y: roof[1], r: size * 0.105 });
+      if (active) {
+        path([roof, [roof[0], roof[1] - size * 0.12]], null, glow, 0.006);
+        dot([roof[0], roof[1] - size * 0.12], 0.018, glow);
+      }
+    });
+  return targets;
+}
+
+/* A cylindrical gallery with perspective projected architecture, exhibit
+   plinths, a moving camera and a panorama generated from the mission seed. */
+function museumHall(canvas, book, exhibits) {
+  const c = canvas.getContext("2d", { alpha: false });
+  const reflection = document.createElement("canvas");
+  reflection.width = 288;
+  reflection.height = 92;
+  const mirror = reflection.getContext("2d");
+  const tau = Math.PI * 2;
+  const [, transit, signal, landing] = book.chapters;
+  const moon = transit.moon;
+  const globeCanvas = document.createElement("canvas");
+  const planet = createWorldRenderer(globeCanvas, 1024);
+  const lunar = moon && lunarGlobe(book.seed);
+  const images = exhibits.map((e) => {
+    if (!e.photo) return null;
+    const img = new Image();
+    img.src = e.photo;
+    return img;
+  });
+  const step = tau / exhibits.length;
+  let seed = book.seed;
+  const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const sets = {
+    Dusk: ["#ffbd83", "#ff693a", "#8c4b61", "#4d4269", "#9bbefa"],
+    Glacier: ["#a4faff", "#17cfff", "#116485", "#255390", "#a2e7ff"],
+    Solstice: ["#fff0aa", "#ffa241", "#844841", "#67334d", "#ffe6c4"],
+  };
+  let highlight, light, wash, sky, edge, W, H, horizon, focal, back, center;
+  let moonCanvas,
+    glow,
+    tile,
+    lastLight,
+    lastAngle = null;
+  const ellipse = (x, y, rx, ry, fill, stroke, width = 1) => {
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, 0, 0, tau);
+    if (fill) {
+      c.fillStyle = fill;
+      c.fill();
+    }
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.lineWidth = width;
+      c.stroke();
+    }
+  };
+  const line = (x, y, X, Y, col, thick = 1) => {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(X, Y);
+    c.strokeStyle = col;
+    c.lineWidth = thick;
+    c.stroke();
+  };
+  function haze(x, y, w, h, col) {
+    c.save();
+    c.translate(x, y);
+    c.scale(w, h);
+    const gradient = c.createRadialGradient(0, 0, 0.01, 0, 0, 1);
+    gradient.addColorStop(0, col);
+    gradient.addColorStop(1, col.slice(0, 7) + "00");
+    c.fillStyle = gradient;
+    c.fillRect(-1, -1, 2, 2);
+    c.restore();
+  }
+  function gradient(x, y, u, v, colors) {
+    const g = c.createLinearGradient(x, y, u, v);
+    colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
+    return g;
+  }
+  function backdrop() {
+    seed = book.seed;
+    tile = document.createElement("canvas");
+    tile.width = 2048;
+    tile.height = 896;
+    const b = tile.getContext("2d");
+    b.fillStyle = "#060918";
+    b.fillRect(0, 0, 2048, 896);
+    for (let i = 0; i < 260; i++) {
+      const x = rand() * 2048,
+        y = 546 + Math.sin(x / 295) * 70 + rand() * 125 - 95;
+      const r = 55 + rand() * 266;
+      const color = [wash, sky, edge, sky][i % 4];
+      const g = b.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, color + "3c");
+      g.addColorStop(1, color + "00");
+      b.fillStyle = g;
+      b.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    for (let i = 0; i < 4100; i++) {
+      const x = rand() * 2048,
+        y = rand() * 798;
+      const r = 0.46 + rand() ** 19 * 1.57;
+      b.fillStyle = i % 6 ? "#f2f6ff" : "#ffdcaf";
+      b.globalAlpha = 0.19 + rand() * 0.74;
+      b.beginPath();
+      b.arc(x, y, r, 0, tau);
+      b.fill();
+      if (r > 1.82) {
+        b.fillRect(x - 6, y - 0.35, 12, 0.7);
+        b.fillRect(x - 0.35, y - 7, 0.7, 14);
+      }
+    }
+    b.globalAlpha = 1;
+    // Rim of the distant world, with mountain silhouettes on the night side.
+    const horizonGlow = b.createLinearGradient(0, 471, 0, 795);
+    [sky + "00", wash + "93", light + "95", highlight, "#25243b"].forEach((v, i) =>
+      horizonGlow.addColorStop([0, 0.44, 0.78, 0.94, 1][i], v),
+    );
+    b.fillStyle = horizonGlow;
+    b.fillRect(0, 471, 2048, 425);
+    for (let j = 0; j < 5; j++) {
+      b.beginPath();
+      b.moveTo(0, 896);
+      let drift = 0;
+      for (let x = 0; x <= 2048; x += 2) {
+        drift = drift * 0.912 + (rand() - 0.5) * 12;
+        const y = 763 + Math.sin(x * 0.01 + j) * 27 + Math.sin(x * 0.031 + j * 7) * 14 + drift + j * 23;
+        b.lineTo(x, y);
+      }
+      b.lineTo(2048, 896);
+      b.closePath();
+      b.fillStyle = ["#341f4280", "#28213bab", "#171b36d6", "#111729", "#090e20"][j];
+      b.fill();
+    }
+    glow = document.createElement("canvas");
+    glow.width = glow.height = 128;
+    const k = glow.getContext("2d");
+    const g = k.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, "#ffffff");
+    g.addColorStop(0.06, highlight);
+    g.addColorStop(0.18, light + "99");
+    g.addColorStop(1, light + "00");
+    k.fillStyle = g;
+    k.fillRect(0, 0, 128, 128);
+  }
+  function hall(cam) {
+    const floor = horizon + (focal * 3.38) / (back + 14);
+    const top = horizon - (focal * 3.51) / (back + 14);
+    const span = 2.27 * H;
+    const offset = ((((cam.yaw * span) / Math.PI + span * 0.57) % span) + span) % span;
+    for (let x = center - offset - span * Math.ceil(W / span); x < W; x += span)
+      c.drawImage(tile, x, top - H * 0.09, span + 2, floor - top + H * 0.13);
+    c.fillStyle = gradient(0, floor, 0, H, ["#26293d", "#111729", "#0a0e1a", "#050812"]);
+    c.fillRect(0, floor, W, H - floor);
+    haze(center, floor, W * 0.72, H * 0.53, wash + "69");
+    // Radial joints and concentric arcs recede toward the horizon.
+    c.save();
+    c.beginPath();
+    c.rect(0, floor, W, H - floor);
+    c.clip();
+    // Even spacing on the deck, projected against the vanishing point.
+    for (let i = -28; i <= 28; i++) {
+      const x = center + (i - ((cam.yaw / step) % 1) * 4) * (H - horizon) * 0.202;
+      line(center, horizon, x, H, "#02061290", 2.1);
+      line(center, horizon, x + 3, H, edge + "2f", 1);
+    }
+    for (let j = 0; j < 15; j++) {
+      const y = horizon + (focal * 3.38) / (back + 14 - j * 1.47);
+      if (y > H || y < floor) break;
+      c.beginPath();
+      c.moveTo(-10, y + 0.029 * H);
+      c.quadraticCurveTo(center, y - 0.029 * H, W + 10, y + 0.029 * H);
+      c.strokeStyle = j % 4 ? "#0709199c" : edge + "64";
+      c.lineWidth = 1.5;
+      c.stroke();
+    }
+    c.restore();
+    // Dome tracks, roof lights and load-bearing window ribs.
+    c.fillStyle = gradient(0, 0, 0, top, ["#12192b", "#060912", "#253049"]);
+    c.fillRect(0, 0, W, Math.max(0, top));
+    for (let i = 0; i < 12; i++) {
+      const y = top - H * i * 0.017;
+      line(0, y, W, y, i === 1 || i === 7 ? edge + "89" : "#020615", i % 3 ? 1 : 5);
+    }
+    const ribs = exhibits.length * 3;
+    for (let i = 0; i < ribs; i++) {
+      const angle = ((i + 0.5) * tau) / ribs - cam.yaw,
+        z = back + 14 * Math.cos(angle);
+      if (z <= 2) continue;
+      const scale = focal / z,
+        x = center + Math.sin(angle) * 14 * scale;
+      if (x < -0.16 * W || x > 1.16 * W) continue;
+      const foot = horizon + 3.38 * scale,
+        roof = horizon - 3.51 * scale;
+      const w = scale * (i % 3 === 1 ? 0.38 : 0.082);
+      c.fillStyle = gradient(x - w, 0, x + w, 0, ["#43506a", "#0c0e1c", "#040712", "#2c3549"]);
+      c.fillRect(x - w, roof, w * 2, foot - roof);
+      line(x, foot, x, H, light + "10", w * 0.98);
+      if (i % 3 === 1) {
+        const start = roof + (foot - roof) * 0.11;
+        line(x, start, x, foot - scale * 0.35, highlight + "d0", Math.max(1, scale * 0.029));
+        c.drawImage(glow, x - w * 3, foot - w * 4, w * 6, w * 6);
+        c.drawImage(glow, x - w * 1.9, start - w * 1.9, w * 3.8, w * 3.8);
+        haze(x, foot, w * 2.4, H * 0.29, light + "4d");
+      }
+    }
+    // Wrap the illuminated handrail around the glass.
+    for (const height of [2.53, 3.19, 3.32]) {
+      c.beginPath();
+      for (let i = -75; i <= 75; i++) {
+        const a = i * 0.019,
+          s = focal / (back + 13.8 * Math.cos(a));
+        c.lineTo(center + Math.sin(a) * 13.8 * s, horizon + height * s);
+      }
+      c.strokeStyle = height === 3.19 ? highlight : "#111624";
+      c.lineWidth = height === 3.19 ? 1.3 : scaleFor(4);
+      c.stroke();
+    }
+    function scaleFor(n) {
+      return Math.max(1, (H * n) / 950);
+    }
+  }
+  function plinth(x, y, s, radius) {
+    const w = s * radius;
+    haze(x, y + s * 0.1, w * 1.44, s * 0.47, "#02040eef");
+    const height = s * 0.53,
+      ry = w * 0.155;
+    const cast = gradient(x - w, y, x + w, y, [
+      "#0f1a2e",
+      "#35415b",
+      "#141a2a",
+      "#070914",
+      "#171b2b",
+      "#434561",
+      "#0d1424",
+    ]);
+    for (const [h, f, t] of [
+      [0, "#030715", 0.98],
+      [0.07, highlight, 0.98],
+      [0.11, cast, 1],
+      [0.42, cast, 1],
+      [0.45, edge, 1],
+      [0.5, cast, 1],
+      [0.53, "#131c2e", 1],
+    ]) {
+      const a = y - s * h;
+      if (h === 0.42) {
+        c.fillStyle = cast;
+        c.fillRect(x - w, a, 2 * w, s * 0.31);
+      }
+      ellipse(x, a, w * t, ry * t, f);
+    }
+    ellipse(x, y - height, w * 0.93, ry * 0.93, null, highlight, 1.8);
+    ellipse(x, y - height, w * 0.72, ry * 0.72, null, edge + "90");
+    haze(x, y - height, w * 0.8, s * 0.32, highlight + "55");
+    haze(x, y + s * 0.37, w * 0.94, s * 0.72, light + "2d");
+    for (let i = 0; i < 18; i++) {
+      const d = (i - 8.5) * 0.088;
+      const Y = y - s * 0.21 + ry * Math.sqrt(1 - d * d);
+      line(x + w * d, Y, x + w * d, Y + s * 0.07, "#080d18", 2);
+    }
+  }
+  function orbit(x, y, s, cam, hero) {
+    const angle = cam.time * 0.085 + cam.rotation + book.seed * 0.012;
+    if (lastAngle === null || Math.abs(lastAngle - angle) > 0.006) {
+      planet(book.world, angle, 500);
+      if (moon) moonCanvas = lunar(angle * 0.8);
+      lastAngle = angle;
+    }
+    const r = (hero ? 2.17 : 0.87) * s;
+    const distance = hero ? 3.84 * s : 3.64 * s;
+    const p = (moon?.phase || 0) * tau + cam.time * 0.145 + cam.rotation;
+    const anti = hero ? 1 : 0;
+    const a = hero ? x : x + Math.cos(p) * distance;
+    const b = hero ? y : y + Math.sin(p) * s;
+    const moonX = hero ? x + Math.cos(p) * distance : x;
+    const moonY = hero ? y + Math.sin(p) * s : y;
+    const m = s * (hero ? Math.min(0.77, Math.max(0.43, moon?.radius * 2.25)) : 2.15);
+    const showMoon = () => {
+      if (moonCanvas) c.drawImage(moonCanvas, moonX - m, moonY - m, m * 2, m * 2);
+    };
+    const showPlanet = () => c.drawImage(globeCanvas, a - 2 * r, b - 2 * r, 4 * r, 4 * r);
+    haze(x, y, 4.4 * s, 4 * s, edge + "33");
+    if (moon) ellipse(x, y, distance, s, null, highlight + "92", 1.3);
+    if (Math.sin(p) * anti < 0) {
+      showMoon();
+      showPlanet();
+    } else {
+      showPlanet();
+      showMoon();
+    }
+  }
+  // Flight coordinates keep their original order, including aborted approaches.
+  // Show a compressed longitudinal axis so small steering corrections are visible.
+  function plot(x, y, s, cam, track) {
+    const yaw = cam.rotation + 0.33 + 0.21 * Math.sin(cam.time * 0.32);
+    const project = (horizontal, vertical, depth) => {
+      const X = (horizontal / 157) * 1.21,
+        Z = (depth / 3000 - 0.5) * 5.28;
+      const slide = Z * Math.cos(yaw) - X * Math.sin(yaw),
+        near = Z * Math.sin(yaw) + X * Math.cos(yaw);
+      const k = s / (1 - near * 0.06);
+      return [x + k * slide, y + k * ((vertical / 99) * 1.26 + near * 0.4)];
+    };
+    haze(x, y, s * 4, s * 3, "#071024d5");
+    for (let j = 0; j <= 10; j++) {
+      const a = j * 300;
+      line(...project(-157, 99, a), ...project(157, 99, a), edge + "99", 1);
+      line(...project(-157, -99, a), ...project(-157, 99, a), edge + "61", 1);
+      if (j % 5 === 0) {
+        line(...project(-157, -99, a), ...project(157, -99, a), edge + "99", 1.4);
+        line(...project(157, -99, a), ...project(157, 99, a), edge + "99", 1.4);
+      }
+    }
+    for (const [a, b] of [
+      [-157, -99],
+      [157, -99],
+      [-157, 99],
+      [157, 99],
+      [0, 99],
+    ])
+      line(...project(a, b, 0), ...project(a, b, 3000), edge + "99", 1);
+    const pts = track.map((point) => project(...point));
+    const index = cam.waypoint ?? Math.floor(((cam.time * 0.115) % 1) * track.length);
+    for (let i = 1; i < pts.length; i++) {
+      line(...pts[i - 1], ...pts[i], "#091326", s * 0.088);
+      line(...pts[i - 1], ...pts[i], i <= index ? highlight : "#cee5ff", s * 0.045);
+      if (i % 8 === 0 || i === pts.length - 1) ellipse(...pts[i], 0.033 * s, 0.033 * s, "#fff");
+    }
+    const [u, v] = pts[index];
+    const [ax, , az] = track[index];
+    line(u, v, ...project(ax, 99, az), highlight, s * 0.014);
+    c.drawImage(glow, u - 0.72 * s, v - 0.72 * s, s * 1.44, s * 1.44);
+    ellipse(u, v, 0.076 * s, 0.076 * s, "white");
+    const [X, Y] = pts.at(-1);
+    ellipse(X, Y, 0.13 * s, 0.13 * s, null, highlight, 2);
+    c.textAlign = "center";
+    c.fillStyle = "#fffaec";
+    c.font = "500 " + Math.max(12, 0.195 * s) + "px monospace";
+    c.fillText("APPROACH    /    " + (index + 1) + " OF " + track.length, x, y - 2.04 * s);
+  }
+  function journey(x, y, s, cam) {
+    if (signal.flight.track) return plot(x, y, s, cam, signal.flight.track);
+    const a = s * 3.05,
+      b = s * 1.45;
+    if (!moonCanvas && lunar) moonCanvas = lunar(moon.phase * tau);
+    const p = cam.time * 0.43 + cam.rotation;
+    c.save();
+    c.translate(x, y);
+    c.rotate(-0.31);
+    for (let n = 0; n < 3; n++) ellipse(0, 0, a + n * 6, b + n * 3, null, n ? edge + "69" : highlight, 2);
+    haze(0, 0, s * 3, s * 3, light + "59");
+    if (moonCanvas) c.drawImage(moonCanvas, -s, -s, 2 * s, 2 * s);
+    else ellipse(0, 0, s, s, gradient(-s, -s, s, s, [highlight, light, "#0e1326"]));
+    for (let n = 0; n < signal.flight.beacons; n++) {
+      const t = (tau * (n + 0.15)) / 3;
+      const X = a * Math.cos(t),
+        Y = b * Math.sin(t);
+      c.drawImage(glow, X - 0.54 * s, Y - 0.54 * s, s * 1.08, s * 1.08);
+      ellipse(X, Y, 0.09 * s, 0.09 * s, "#fff3d9");
+    }
+    c.translate(a * Math.cos(p), b * Math.sin(p));
+    c.rotate(Math.atan2(b * Math.cos(p), -a * Math.sin(p)));
+    c.scale(s * 0.7, s * 0.7);
+    c.fillStyle = "#ffffff";
+    c.beginPath();
+    c.moveTo(0.69, 0);
+    c.lineTo(-0.45, -0.45);
+    c.lineTo(-0.2, 0);
+    c.lineTo(-0.45, 0.45);
+    c.closePath();
+    c.fill();
+    c.fillStyle = highlight;
+    c.fillRect(-0.74, -0.05, 0.43, 0.1);
+    c.restore();
+  }
+  function frame(x, y, s, art, skew, item) {
+    const aspect = art?.naturalWidth ? art.width / art.height : 1.65;
+    const w = Math.min(6.12, 4.2 * aspect) * s;
+    const h = w / aspect;
+    const width = w * (1 - 0.2 * Math.abs(skew));
+    c.save();
+    c.translate(x, y);
+    const p = width / 2,
+      q = h / 2;
+    const mat = gradient(-p, -q, p, q, ["#a4b5c9", "#292d3f", "#dac8aa", "#405269"]);
+    // Vertical strips converge toward the far side of each display.
+    // Face-on views use a single sample to preserve chart legibility.
+    const slope = skew * 0.19;
+    function edgeY(u) {
+      return q * (1 + slope * u);
+    }
+    function surround(offset, fill) {
+      const v = p + offset;
+      c.beginPath();
+      c.moveTo(-v, -edgeY(-1) - offset);
+      c.lineTo(v, -edgeY(1) - offset);
+      c.lineTo(v, edgeY(1) + offset);
+      c.lineTo(-v, edgeY(-1) + offset);
+      c.closePath();
+      c.fillStyle = fill;
+      c.fill();
+    }
+    surround(0.15 * s, mat);
+    surround(0.12 * s, "#111622");
+    if (art?.naturalWidth) {
+      if (Math.abs(slope) < 0.002) c.drawImage(art, -p, -q, width, h);
+      else {
+        const count = Math.min(120, Math.ceil(width / 4));
+        for (let n = 0; n < count; n++) {
+          const v = n / count;
+          const height = edgeY(v * 2 - 1);
+          c.drawImage(
+            art,
+            v * art.width,
+            0,
+            art.width / count,
+            art.height,
+            -p + v * width,
+            -height,
+            width / count + 1,
+            height * 2,
+          );
+        }
+      }
+    } else {
+      c.fillStyle = highlight;
+      c.font = "500 " + s * 0.32 + "px DM Sans";
+      c.textAlign = "center";
+      c.fillText(item.title, 0, 0, width * 0.88);
+      c.fillStyle = "#d7e7fe";
+      c.font = s * 0.17 + "px monospace";
+      c.fillText("NO IMAGE RECORDED", 0, s * 0.47, width * 0.8);
+    }
+    surround(0, gradient(-p, -q, p, q, ["#e3edff14", "#d5eefe00", "#131a2f00", "#ffffff15"]));
+    line(-p * 0.85, -edgeY(-0.85) - s * 0.13, p * 0.85, -edgeY(0.85) - s * 0.13, highlight, s * 0.028);
+    c.restore();
+    return { x: x - p, y: y - q, w: width, h };
+  }
+  const targets = [];
+  let modules = [],
+    locations = [];
+  return {
+    draw(cam) {
+      W = canvas.width;
+      H = canvas.height;
+      center = W * cam.center;
+      horizon = H * cam.horizon;
+      focal = Math.min(H * 1.23, W * (cam.narrow ? 1.36 : 1.1));
+      back = 5.45 - cam.walk;
+      [highlight, light, wash, sky, edge] = sets[cam.light];
+      if (lastLight !== cam.light) {
+        backdrop();
+        lastLight = cam.light;
+      }
+      c.fillStyle = "#070a14";
+      c.fillRect(0, 0, W, H);
+      hall(cam);
+      targets.length = 0;
+      modules = [];
+      locations = [];
+      const visible = [];
+      exhibits.forEach((e, i) => {
+        const angle = i * step - cam.yaw;
+        const z = back + 9 * Math.cos(angle);
+        if (z < 2) return;
+        const s = focal / z,
+          x = center + 9 * Math.sin(angle) * s;
+        if (x < -s * 4 || x > W + s * 4) return;
+        visible.push({ e, i, angle, s, x, z });
+      });
+      visible.sort((a, b) => b.z - a.z);
+      for (const { e, i, angle, s, x } of visible) {
+        const y = horizon;
+        const radius = e.id === "outpost" ? 3.1 : 2.6;
+        const foot = y + s * 3.38;
+        plinth(x, foot, s, radius);
+        // Light cone and reflection as seen in the polished deck.
+        const paint = gradient(x, y - 3 * s, x, y + 3 * s, [light + "00", light + "02", highlight + "15"]);
+        c.fillStyle = paint;
+        c.fillRect(x - 1.21 * s, y - 3 * s, s * 2.42, s * 5.77);
+        haze(x, y, 4 * s, 3.4 * s, "#0b0b27b9");
+        if (e.id === "planet" || e.id === "moon") orbit(x, y, s, cam, e.id === "planet");
+        else if (e.id === "outpost") {
+          const size = 4.1 * s;
+          const positions = settlementModel(
+            c,
+            landing.outpost,
+            x,
+            y + 0.1 * s,
+            size,
+            cam.time * 0.13 + cam.rotation,
+            cam.tilt,
+            cam.selected,
+            highlight,
+          );
+          if (i === cam.active) modules = positions;
+        } else if (e.id === "flight") journey(x, y, s, cam);
+        else {
+          const bounds = frame(x, y, s, images[i], Math.sin(angle), e);
+          if (i === cam.active && cam.inspect && e.id === "terrain" && e.photo) {
+            locations = [...landing.samples, ...landing.sites].map((site, j) => {
+              const X = bounds.x + site.x * bounds.w,
+                Y = bounds.y + site.y * bounds.h;
+              const r = Math.max(0.16 * s, (13 * canvas.width) / Math.max(1, canvas.clientWidth));
+              const selected = j === cam.location;
+              ellipse(X, Y, r, r, selected ? highlight : "#0a0e20dd", selected ? "#fff" : highlight, 1.6);
+              c.font = "600 " + r + "px DM Sans";
+              c.textAlign = "center";
+              c.textBaseline = "middle";
+              c.fillStyle = selected ? "#080c1a" : "#fff";
+              c.fillText(String(j + 1), X, Y);
+              return { index: j, x: X, y: Y, r };
+            });
+          }
+        }
+        // Extend a softly blurred copy below the lip of the stand.
+        const w = radius * s,
+          lip = foot + s * 0.4;
+        if (lip < H) {
+          mirror.clearRect(0, 0, 288, 92);
+          mirror.drawImage(canvas, x - w, y - 2.8 * s, w * 2, 6.6 * s, 0, 0, 288, 92);
+          const fade = mirror.createLinearGradient(0, 0, 0, 92);
+          fade.addColorStop(0, "#0000");
+          fade.addColorStop(0.56, "#000b");
+          fade.addColorStop(1, "#000f");
+          mirror.globalCompositeOperation = "destination-in";
+          mirror.fillStyle = fade;
+          mirror.fillRect(0, 0, 288, 92);
+          mirror.globalCompositeOperation = "source-over";
+          c.save();
+          c.translate(x, lip);
+          c.scale(1, -1);
+          c.globalAlpha = 0.25;
+          c.drawImage(reflection, -w, -s * 4, w * 2, s * 4);
+          c.restore();
+        }
+        // Polished front plate and station inscription.
+        c.globalAlpha = Math.max(0, (Math.cos(angle) - 0.66) * 3);
+        const tagY = foot + s * 0.105;
+        c.fillStyle = "#060911e6";
+        c.fillRect(x - s * 1.12, tagY - s * 0.13, s * 2.24, s * 0.26);
+        c.font = "500 " + Math.max(10, s * 0.151) + "px monospace";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillStyle = highlight;
+        c.fillText("0" + (i + 1) + "  /  " + e.label.toUpperCase(), x, tagY, 2 * s);
+        c.globalAlpha = 1;
+        for (let j = 0; j < 18; j++) {
+          const t = (j * 0.176 + cam.time * 0.103) % 1;
+          const X = x + Math.sin(j * 312.23 + cam.time * 0.11) * s * 1.91;
+          const Y = foot - s * (0.56 + t * 2.1);
+          c.globalAlpha = (1 - t) * 0.78;
+          ellipse(X, Y, 1.2, 1.2, highlight);
+        }
+        c.globalAlpha = 1;
+        targets.push({ i, x, y, r: s * (e.photo ? 3.12 : 2.59) });
+      }
+      c.fillStyle = gradient(0, 0, 0, H, ["#020516ab", "#05071400", "#05071400", "#05071400", "#040712ee"]);
+      c.fillRect(0, 0, W, H);
+    },
+    pick(x, y) {
+      const site = locations
+        .slice()
+        .reverse()
+        .find((p) => Math.hypot(p.x - x, p.y - y) < p.r * 1.25);
+      if (site) return { location: site.index };
+      const m = modules
+        .slice()
+        .reverse()
+        .find((m) => Math.hypot(m.x - x, m.y - y) < m.r * 1.3);
+      if (m) return { module: m.index };
+      return targets
+        .slice()
+        .reverse()
+        .find((t) => Math.abs(x - t.x) < t.r && Math.abs(y - t.y) < t.r * 1.28);
+    },
+  };
+}
+
+/* This controller is shared by the publisher, portable journals and exhibitions.
+   Mission values only enter the DOM as text, safe media or validated settings. */
+function exhibition(getBook, saveSettings, savePlayer, startHere = false) {
+  const dialog = document.createElement("dialog");
+  dialog.id = "exhibition";
+  dialog.setAttribute("aria-label", "Expedition exhibition");
+  dialog.innerHTML = `
+    <canvas id="gallery" tabindex="0" aria-label="Exhibition hall. Drag to turn. Arrow keys move between exhibits. Enter to inspect."></canvas>
+    <header class="gallery-head">
+      <div class="gallery-sign">
+        <svg viewBox="0 0 52 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="26" cy="24" r="17"/><circle cx="26" cy="24" r="13"/>
+          <ellipse cx="26" cy="24" rx="26" ry="8" transform="rotate(-33 26 24)"/>
+          <circle cx="44" cy="8" r="3" fill="currentColor"/>
+        </svg>
+        <div><small>Deepfield &nbsp; / &nbsp; Exhibition</small><strong id="gallery-name"></strong></div>
+      </div>
+      <div class="gallery-tools">
+        <button id="ambience" aria-label="Ambient sound" aria-pressed="false" title="Ambient sound">
+          <svg viewBox="0 0 24 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+            <path d="M2 8v4M7 4v12M12 1v18M17 5v10M22 8v4"/>
+          </svg><span>Sound</span>
+        </button>
+        <button id="curate" aria-label="Curate exhibition" aria-controls="curator" aria-expanded="false" title="Lighting and tour settings">
+          <svg viewBox="0 0 24 20" stroke="currentColor" stroke-width="1.65" fill="none" aria-hidden="true">
+            <path d="M1 5h6m5 0h11M1 15h12m5 0h5"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="15" r="2.5"/>
+          </svg><span>Curate</span>
+        </button>
+        <button id="save-exhibition" aria-label="Save exhibition HTML"><span>Save exhibition</span> ↓</button>
+        <button id="leave" aria-label="Back to journal" title="Back to journal">×</button>
+      </div>
+    </header>
+    <button class="room-prev" aria-label="Previous exhibit">←</button>
+    <button class="room-next" aria-label="Next exhibit">→</button>
+    <div class="gallery-base">
+      <div class="gallery-feature">
+        <div class="gallery-caption" aria-live="polite" aria-atomic="true">
+          <small id="room-no"></small><h2 id="room-title"></h2><p id="room-summary"></p>
+        </div>
+        <div class="gallery-actions">
+          <button id="inspect" aria-controls="provenance" aria-expanded="false">Inspect ↗</button>
+          <button id="tour" aria-pressed="false">▶ Guided tour</button>
+        </div>
+      </div>
+      <nav id="exhibits" aria-label="Exhibits"></nav>
+    </div>
+    <div id="gallery-status" role="status"></div>
+    <aside id="museum-panel" hidden>
+      <button id="close-panel" aria-label="Close details">×</button>
+      <section id="provenance" hidden>
+        <small id="item-kind"></small>
+        <h3 id="item-name"></h3>
+        <p id="item-description"></p>
+        <dl id="item-data"></dl>
+        <audio id="reception" aria-label="Radio recording" controls hidden></audio>
+        <button id="enlarge" hidden>View full observation ↗</button>
+        <div id="item-list"></div>
+        <div id="pose">
+          <label>Rotate object<input type="range" id="orbit-angle" min="-180" max="180" value="0"></label>
+          <label>Table tilt<input type="range" id="table-tilt" min="20" max="75" value="37"></label>
+        </div>
+        <div class="inspect-nav"><button id="item-prev">← Previous</button><button id="item-next">Next →</button></div>
+      </section>
+      <section id="curator" hidden>
+        <small>Exhibition design</small>
+        <h3>Curate</h3>
+        <label>Exhibition name<input id="show-title" maxlength="70" placeholder="Moonfall"></label>
+        <label>Gallery light<select id="lighting">
+          <option>Dusk</option><option>Glacier</option><option>Solstice</option></select></label>
+        <label>Open on<select id="first-item"></select></label>
+        <label>Tour pace<select id="tour-duration"><option value="7">7 seconds per stop</option>
+          <option value="12">12 seconds per stop</option><option value="20">20 seconds per stop</option></select></label>
+        <label class="still-choice"><input type="checkbox" id="still-world"> Pause object motion</label>
+        <button id="gallery-photo">Save view as PNG ↓</button>
+        <p id="save-help">Save the exhibition to share your gallery as one offline HTML file, including the film and journal.</p>
+        <p>Drag to turn, scroll to move closer, or use the arrow keys. Select an object to inspect it. Press Escape to return.</p>
+      </section>
+    </aside>
+    <div class="gallery-image" hidden>
+      <button id="close-observation">Close ×</button>
+      <img alt="">
+    </div>
+  `;
+  document.body.append(dialog);
+  const $ = (id) => dialog.querySelector("#" + id);
+  const canvas = $("gallery"),
+    panel = $("museum-panel"),
+    audio = $("reception"),
+    nav = $("exhibits");
+  const lightbox = dialog.querySelector(".gallery-image");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const tau = 2 * Math.PI;
+  const cam = {
+    active: 0,
+    yaw: 0,
+    walk: 0,
+    center: 0.5,
+    horizon: 0.4,
+    rotation: 0,
+    time: 0,
+    tilt: 0.64577,
+    selected: -1,
+  };
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  let book,
+    items,
+    renderer,
+    direction,
+    destination,
+    step,
+    last,
+    frames,
+    tourTime = 0,
+    tourStops = 0;
+  let inspecting = false,
+    touring = false,
+    hold,
+    narrow = false,
+    volume,
+    context,
+    lastChord = -1;
+  let flashTimer, updateFlight;
+  const audible = () => $("ambience").getAttribute("aria-pressed") === "true";
+
+  function notify(message) {
+    $("gallery-status").textContent = message;
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => ($("gallery-status").textContent = ""), 3500);
+  }
+  // A quiet room tone with one chord per exhibit. The five receiver notes
+  // supply the melody when a transmission was answered.
+  function chord() {
+    if (!audible() || !context || !dialog.open) return;
+    const now = context.currentTime;
+    lastChord = now;
+    const motif = book.chapters[2].contact?.notes || [0, 2, 4, 3, 1];
+    const bass = [0, -5, -2, 3, 5, 0, -4][cam.active];
+    for (let i = 0; i < 8; i++) {
+      const osc = context.createOscillator(),
+        gain = context.createGain();
+      const note = i < 3 ? bass + [-12, 0, 7][i] : [12, 14, 16, 19, 21, 24, 26, 28][motif[i - 3]];
+      const start = now + (i < 3 ? i * 0.14 : (i - 2) * 0.87),
+        end = start + (i < 3 ? 8 : 2.75);
+      osc.frequency.value = 110 * 2 ** (note / 12);
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(i < 3 ? 0.075 : 0.036, start + (i < 3 ? 1.65 : 0.075));
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      osc.connect(gain).connect(volume);
+      osc.start(start);
+      osc.stop(end);
+    }
+  }
+  function silence() {
+    $("ambience").setAttribute("aria-pressed", "false");
+    if (context) context.close().catch(() => {});
+    context = volume = null;
+  }
+  $("ambience").onclick = () => {
+    if (audible()) {
+      if (touring) audio.pause();
+      return silence();
+    }
+    try {
+      context = new AudioContext();
+      context.resume().catch(() => notify("Enable audio in your browser to hear the gallery."));
+      volume = context.createGain();
+      volume.connect(context.destination);
+      $("ambience").setAttribute("aria-pressed", "true");
+      chord();
+    } catch {
+      silence();
+      notify("Ambient audio is unavailable in this browser.");
+    }
+  };
+  audio.onplay = () => {
+    if (volume) volume.gain.value = 0.12;
+  };
+  audio.onpause = () => {
+    if (volume) volume.gain.value = 1;
+  };
+  function configure() {
+    rootTitle();
+    cam.light = direction.light;
+    dialog.dataset.color = cam.light;
+    book.exhibition = { ...direction };
+    saveSettings?.({ ...direction });
+  }
+  function rootTitle() {
+    $("gallery-name").textContent = direction.title.trim() || "Moonfall";
+  }
+  function roomDetails() {
+    const item = items[cam.active];
+    $("item-kind").textContent = "0" + (cam.active + 1) + "   /   " + item.label;
+    $("item-name").textContent = item.title;
+    $("item-description").textContent = item.caption;
+    $("item-data").replaceChildren(
+      ...item.facts.map(([label, value]) => {
+        const row = document.createElement("div");
+        const dt = document.createElement("dt"),
+          dd = document.createElement("dd");
+        dt.textContent = label;
+        dd.textContent = value;
+        row.append(dt, dd);
+        return row;
+      }),
+    );
+    const recording = item.id === "receiver" && book.chapters[2].audio;
+    audio.pause();
+    audio.hidden = !recording;
+    if (recording) audio.src = recording;
+    else audio.removeAttribute("src");
+    $("enlarge").hidden = !item.photo;
+    const list = $("item-list");
+    list.replaceChildren(
+      ...item.list.map((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        return p;
+      }),
+    );
+    if (item.id === "terrain" && item.photo && item.list.length) {
+      const label = document.createElement("label"),
+        sites = document.createElement("select");
+      sites.id = "specimen";
+      const note = document.createElement("p");
+      label.textContent = "Survey marker";
+      const records = [...book.chapters[3].samples, ...book.chapters[3].sites];
+      records.forEach(({ name }, i) => sites.add(new Option(i + 1 + " · " + name, i)));
+      sites.value = String(cam.location);
+      sites.onchange = () => {
+        cam.location = Number(sites.value);
+        note.textContent = item.list[cam.location];
+      };
+      sites.onchange();
+      label.append(sites);
+      list.replaceChildren(label, note);
+    }
+    if (item.id === "flight" && book.chapters[2].flight.track) {
+      const track = book.chapters[2].flight.track;
+      const label = document.createElement("label"),
+        slider = document.createElement("input");
+      label.textContent = "Flight recorder";
+      slider.type = "range";
+      slider.min = 0;
+      slider.max = track.length - 1;
+      slider.id = "waypoint";
+      const sample = document.createElement("output");
+      const replay = document.createElement("button");
+      replay.textContent = "Replay route ↻";
+      replay.id = "replay-route";
+      replay.onclick = () => {
+        cam.waypoint = null;
+        cam.time = 0;
+      };
+      slider.oninput = () => {
+        cam.waypoint = Number(slider.value);
+      };
+      label.append(slider, sample);
+      list.append(label, replay);
+      updateFlight = () => {
+        const index = cam.waypoint ?? Math.floor(((cam.time * 0.115) % 1) * track.length);
+        if (sample.dataset.index === String(index)) return;
+        slider.value = index;
+        sample.dataset.index = index;
+        sample.textContent =
+          index +
+          1 +
+          " / " +
+          track.length +
+          "    ·    XYZ  " +
+          track[index].map((n) => n.toFixed(1)).join("  ");
+      };
+    } else updateFlight = null;
+    if (item.id === "outpost") {
+      const label = document.createElement("label");
+      label.textContent = "Locate a module";
+      const options = document.createElement("select");
+      options.id = "module";
+      options.add(new Option("Entire outpost", "-1"));
+      book.chapters[3].outpost.modules.forEach((module, i) => {
+        const where = Math.round(module.x * 100) + "%, " + Math.round(module.y * 100) + "%";
+        options.add(new Option(i + 1 + " · " + module.type + " · " + where, i));
+      });
+      options.value = String(cam.selected);
+      options.onchange = () => {
+        cam.selected = Number(options.value);
+      };
+      label.append(options);
+      list.append(label);
+    }
+    $("pose").hidden = !["outpost", "moon", "planet", "flight"].includes(item.id);
+    $("table-tilt").parentElement.hidden = item.id !== "outpost";
+    panel.scrollTop = 0;
+  }
+  function caption() {
+    const item = items[cam.active];
+    $("room-no").textContent =
+      "0" +
+      (cam.active + 1) +
+      "  /  0" +
+      items.length +
+      "   ·   " +
+      item.label +
+      "   ·   " +
+      (book.example ? "Sample" : "Simulation");
+    $("room-title").textContent = item.title;
+    const text = item.facts
+      .slice(0, 2)
+      .map(([label, value]) => label + " " + value)
+      .join("    ·    ");
+    $("room-summary").textContent = touring
+      ? item.caption
+      : item.id === "planet" && book.author
+        ? "An expedition by " + book.author
+        : text;
+    canvas.setAttribute(
+      "aria-label",
+      item.title + ". Drag to turn. Arrow keys to explore. Enter to inspect.",
+    );
+    Array.from(nav.children).forEach((b, i) => b.setAttribute("aria-current", String(cam.active === i)));
+    const active = nav.children[cam.active];
+    if (active) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+  }
+  function tour(value) {
+    if (touring && !value) audio.pause();
+    touring = value;
+    tourTime = 0;
+    tourStops = 0;
+    $("tour").setAttribute("aria-pressed", String(value));
+    $("tour").textContent = value ? "Ⅱ Pause tour" : "▶ Guided tour";
+    dialog.classList.toggle("touring", value);
+    caption();
+  }
+  function select(index, manual = true, initial = false) {
+    if (manual) tour(false);
+    cam.active = ((index % items.length) + items.length) % items.length;
+    const target = cam.active * step;
+    destination = target + tau * Math.round((cam.yaw - target) / tau);
+    if (initial || motion.matches) cam.yaw = destination;
+    cam.selected = -1;
+    cam.location = 0;
+    cam.waypoint = null;
+    cam.rotation = 0;
+    $("orbit-angle").value = "0";
+    caption();
+    if (inspecting) roomDetails();
+    if (touring && audible() && items[cam.active].id === "receiver" && book.chapters[2].audio) {
+      audio.src = book.chapters[2].audio;
+      audio.play().catch(() => notify("Inspect the radio to play the recording."));
+    } else audio.pause();
+    if (audible() && context.currentTime - lastChord > 2.5) chord();
+  }
+  function showPanel(id) {
+    tour(false);
+    inspecting = cam.inspect = id === "provenance";
+    const editing = id === "curator";
+    $("provenance").hidden = !inspecting;
+    $("curator").hidden = !editing;
+    $("inspect").setAttribute("aria-expanded", String(inspecting));
+    $("curate").setAttribute("aria-expanded", String(editing));
+    dialog.classList.toggle("expanded-info", Boolean(id));
+    panel.hidden = !id;
+    if (inspecting) roomDetails();
+    else {
+      audio.pause();
+      cam.selected = -1;
+    }
+    panel.scrollTop = 0;
+    if (id) $("close-panel").focus({ preventScroll: true });
+    else canvas.focus({ preventScroll: true });
+  }
+  function open() {
+    if (dialog.open) return;
+    book = getBook();
+    items = collection(book);
+    direction = gallerySettings(book.exhibition);
+    step = tau / items.length;
+    for (const sound of document.querySelectorAll(".book audio")) sound.pause();
+    dialog.dataset.color = cam.light = direction.light;
+    cam.yaw = cam.walk = cam.time = cam.rotation = 0;
+    cam.center = 0.5;
+    cam.horizon = 0.387;
+    cam.selected = -1;
+    cam.tilt = (37 * Math.PI) / 180;
+    $("table-tilt").value = "37";
+    $("still-world").checked = motion.matches;
+    $("lighting").value = direction.light;
+    $("show-title").value = direction.title;
+    $("tour-duration").value = direction.duration;
+    $("first-item").replaceChildren(...items.map((e) => new Option(e.label, e.id)));
+    const first = Math.max(
+      0,
+      items.findIndex((e) => e.id === direction.first),
+    );
+    $("first-item").value = items[first].id;
+    rootTitle();
+    $("save-exhibition").hidden = $("save-help").hidden = !savePlayer;
+    nav.replaceChildren(
+      ...items.map(({ id, label }, i) => {
+        const b = document.createElement("button"),
+          n = document.createElement("span");
+        b.dataset.exhibit = id;
+        n.textContent = "0" + (i + 1);
+        b.append(n, label);
+        b.onclick = () => select(i);
+        return b;
+      }),
+    );
+    renderer = museumHall(canvas, book, items);
+    dialog.showModal();
+    resize();
+    select(first, true, true);
+    last = performance.now();
+    tick(last);
+    canvas.focus({ preventScroll: true });
+  }
+  function resize() {
+    if (!dialog.open) return;
+    const width = dialog.clientWidth,
+      height = dialog.clientHeight;
+    const dpr = Math.min(2, devicePixelRatio, 2160 / width, 1800 / height);
+    canvas.width = Math.ceil(width * dpr);
+    canvas.height = Math.ceil(height * dpr);
+    cam.narrow = narrow = width <= 740 && height > width;
+    caption();
+  }
+  function tick(now) {
+    if (!dialog.open) return;
+    const dt = clamp((now - last) / 1000, 0, 0.095);
+    last = now;
+    if (!document.hidden) {
+      if (!$("still-world").checked && !hold) cam.time += dt;
+      if (touring) {
+        tourTime += dt;
+        if (tourTime >= direction.duration) {
+          if (++tourStops === items.length) {
+            tour(false);
+            notify("Tour complete. Select any exhibit to explore further.");
+          } else {
+            tourTime = 0;
+            select(cam.active + 1, false);
+          }
+        }
+        dialog.style.setProperty("--through", Math.min(100, (tourTime / direction.duration) * 100) + "%");
+      }
+      const blend = motion.matches ? 1 : 1 - Math.exp(-6 * dt);
+      if (!hold) cam.yaw += (destination - cam.yaw) * blend;
+      const x = panel.hidden || narrow ? 0.5 : (1 - panel.offsetWidth / dialog.clientWidth) * 0.5;
+      const y = narrow ? (panel.hidden ? 0.385 : 0.274) : 0.387;
+      cam.center += (x - cam.center) * blend;
+      cam.horizon += (y - cam.horizon) * blend;
+      const depth = inspecting
+        ? narrow
+          ? -1
+          : 1.8
+        : touring && !$("still-world").checked
+          ? 1.26 * Math.sin((tourTime / direction.duration) * Math.PI)
+          : 0;
+      const view = { ...cam, walk: clamp(cam.walk + depth, -3.5, 3.65) };
+      if (!panel.hidden && narrow) view.walk = Math.min(view.walk, -1);
+      // Reduced motion avoids the camera's automatic push-in during tours.
+      if (motion.matches && touring) view.walk = cam.walk;
+      if (inspecting) updateFlight?.();
+      renderer.draw(view);
+      if (audible() && context.currentTime - lastChord > 6.5) chord();
+    }
+    frames = requestAnimationFrame(tick);
+  }
+  function move(by) {
+    select(cam.active + by);
+  }
+  $("item-prev").onclick = dialog.querySelector(".room-prev").onclick = () => move(-1);
+  $("item-next").onclick = dialog.querySelector(".room-next").onclick = () => move(1);
+  $("inspect").onclick = () => showPanel("provenance");
+  $("curate").onclick = () => showPanel($("curator").hidden ? "curator" : null);
+  $("close-panel").onclick = () => showPanel(null);
+  $("tour").onclick = () => tour(!touring);
+  $("leave").onclick = () => dialog.close();
+  $("orbit-angle").oninput = (event) => {
+    cam.rotation = (Number(event.target.value) * Math.PI) / 180;
+  };
+  $("table-tilt").oninput = (event) => {
+    cam.tilt = (Number(event.target.value) * Math.PI) / 180;
+  };
+  $("show-title").oninput = (event) => {
+    direction.title = event.target.value;
+    configure();
+  };
+  $("lighting").onchange = (event) => {
+    direction.light = event.target.value;
+    configure();
+  };
+  $("first-item").onchange = (event) => {
+    direction.first = event.target.value;
+    select(event.target.selectedIndex);
+    configure();
+  };
+  $("tour-duration").onchange = (event) => {
+    direction.duration = Number(event.target.value);
+    configure();
+  };
+  $("save-exhibition").onclick = () => {
+    savePlayer?.(book);
+    notify("Exhibition saved. Open the HTML file in your browser.");
+  };
+  $("gallery-photo").onclick = () => {
+    const filename = "moonfall-" + items[cam.active].id + ".png";
+    const shot = document.createElement("canvas");
+    shot.width = 1920;
+    shot.height = 1080;
+    // Use the already loaded observation images, without moving the visitor.
+    const oldW = canvas.width,
+      oldH = canvas.height;
+    canvas.width = shot.width;
+    canvas.height = shot.height;
+    renderer.draw({ ...cam, center: 0.5, horizon: 0.47, narrow: false });
+    const ctx = shot.getContext("2d");
+    ctx.drawImage(canvas, 0, 0);
+    canvas.width = oldW;
+    canvas.height = oldH;
+    ctx.fillStyle = "#fff4dd";
+    ctx.font = "500 68px DM Sans, sans-serif";
+    ctx.fillText(items[cam.active].title, 78, 978, 1650);
+    ctx.font = "23px monospace";
+    ctx.fillStyle = "#f6dec6";
+    ctx.fillText(
+      $("gallery-name").textContent.toUpperCase() + "   /   " + $("room-no").textContent.toUpperCase(),
+      80,
+      1030,
+      1650,
+    );
+    shot.toBlob((blob) => {
+      if (!blob) {
+        notify("Could not save this view.");
+        return;
+      }
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 15000);
+    });
+  };
+  $("enlarge").onclick = () => {
+    const img = lightbox.querySelector("img"),
+      e = items[cam.active];
+    img.src = e.photo;
+    img.alt = e.title;
+    lightbox.hidden = false;
+    $("close-observation").focus();
+  };
+  function dismiss() {
+    if (!lightbox.hidden) {
+      lightbox.hidden = true;
+      $("enlarge").focus();
+    } else if (!panel.hidden) showPanel(null);
+    else dialog.close();
+  }
+  $("close-observation").onclick = dismiss;
+  dialog.oncancel = (e) => {
+    e.preventDefault();
+    dismiss();
+  };
+  dialog.onkeydown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      dismiss();
+      return;
+    }
+    if (e.target.closest("select, input, audio") || !lightbox.hidden) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      move(e.key === "ArrowLeft" ? -1 : 1);
+    }
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      cam.walk = clamp(cam.walk + (e.key === "ArrowUp" ? 0.74 : -0.74), -3.5, 3.65);
+    }
+    if (e.target === canvas && e.key === "Enter") {
+      e.preventDefault();
+      showPanel(inspecting ? null : "provenance");
+    }
+  };
+  canvas.onwheel = (e) => {
+    e.preventDefault();
+    cam.walk = clamp(cam.walk - e.deltaY * 0.007, -3.5, 3.65);
+  };
+  canvas.onpointerdown = (e) => {
+    if (hold) return;
+    canvas.setPointerCapture(e.pointerId);
+    hold = { x: e.clientX, y: e.clientY, yaw: cam.yaw, rotation: cam.rotation, id: e.pointerId };
+  };
+  canvas.onpointermove = (e) => {
+    if (!hold || hold.id !== e.pointerId) return;
+    const dx = e.clientX - hold.x;
+    if (Math.abs(dx) < 5 && !hold.drag) return;
+    hold.drag = true;
+    if (touring) tour(false);
+    if (inspecting && !$("pose").hidden) {
+      cam.rotation = hold.rotation + (dx * 6) / canvas.clientWidth;
+      $("orbit-angle").value = (Math.atan2(Math.sin(cam.rotation), Math.cos(cam.rotation)) * 180) / Math.PI;
+    } else cam.yaw = hold.yaw - (dx * step * 2.78) / canvas.clientWidth;
+  };
+  canvas.onpointerup = (e) => {
+    if (!hold || hold.id !== e.pointerId) return;
+    if (hold.drag) {
+      if (!inspecting || $("pose").hidden) select(Math.round(cam.yaw / step));
+    } else {
+      const hit = renderer.pick(
+        (e.clientX / canvas.clientWidth) * canvas.width,
+        (e.clientY / canvas.clientHeight) * canvas.height,
+      );
+      if (hit?.location !== undefined) {
+        $("specimen").value = String(hit.location);
+        $("specimen").onchange();
+      } else if (hit?.module !== undefined) {
+        cam.selected = hit.module;
+        if (!inspecting) showPanel("provenance");
+        $("module").value = String(cam.selected);
+      } else if (hit) {
+        if (hit.i === cam.active) showPanel("provenance");
+        else select(hit.i);
+      }
+    }
+    hold = null;
+  };
+  canvas.onlostpointercapture = () => {
+    hold = null;
+  };
+  dialog.onclose = () => {
+    cancelAnimationFrame(frames);
+    hold = null;
+    silence();
+    audio.pause();
+    lightbox.hidden = true;
+    showPanel(null);
+    renderer = null;
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && dialog.open) {
+      audio.pause();
+      silence();
+    }
+  });
+  const observer = new ResizeObserver(resize);
+  observer.observe(dialog);
+  document.getElementById("visit").onclick = open;
+  if (startHere) open();
+}
+
 (() => {
   const $ = id => document.getElementById(id);
   const hub = window.deepfieldMission;
@@ -2271,7 +4045,7 @@ function cinemaPlayer(getBook, saveOptions, savePlayer, premiere) {
   $("preview").onclick = () => expand(true);
   $("exit").onclick = () => expand(false);
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && viewer.classList.contains("expanded")) expand(false);
+    if (!document.querySelector("dialog[open]") && event.key === "Escape" && viewer.classList.contains("expanded")) expand(false);
   });
 
   function download(content, type, title, ext) {
@@ -2312,6 +4086,13 @@ function cinemaPlayer(getBook, saveOptions, savePlayer, premiere) {
     const html = portableExpedition(book, journalAssets(), true);
     download(html, "text/html;charset=utf-8", book.chapters[0].title, "-film.html");
   }, location.hash === "#cinema");
+  exhibition(() => applyEdits(mission, edits), settings => {
+    edits.exhibition = settings;
+    save();
+  }, book => {
+    const html = portableExpedition(book, journalAssets(), "exhibition");
+    download(html, "text/html;charset=utf-8", book.chapters[0].title, "-exhibition.html");
+  }, location.hash === "#exhibition");
 })();
 
 </script>

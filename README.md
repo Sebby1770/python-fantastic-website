@@ -17,6 +17,22 @@ flask --app app run --debug
 
 Open [the studio](http://127.0.0.1:5000/) and cycle through the three paper sculptures. Each case study links to the palette used to draw its artwork. The [journal](http://127.0.0.1:5000/journal) links directly to the relevant tools.
 
+## Visit the Moonfall exhibition
+
+[Open the exhibition](https://sebby1770.github.io/python-fantastic-website/deepfield.html#exhibition) · [See the outpost model](screenshots/exhibition-outpost.png) · [View the phone layout](screenshots/exhibition-mobile.png)
+
+![Moonfall observatory with a ringed planet, cratered moon and captured measurements](screenshots/exhibition.png)
+
+Choose **Exhibition** in the Deepfield publisher or an exported journal. The standalone example reconstructs a simulated mission to Lyra 47 b. In the mission hub the room uses your own observations. Missions with no moon, flight or outpost keep their original four exhibits.
+
+1. Drag across the room or press **←** and **→** to turn. Scroll or press **↑** and **↓** to move closer or back. The numbered strip jumps to an exhibit. **Guided tour** visits each stop once. Switch on **Sound** to hear the ambient score and, during the radio stop, a recording if one was captured.
+2. Choose **Inspect** or select the object itself. Rotate the planet and its moon, enlarge the recorded light curve, listen to the decoded signal or select a marker in the landing photo. Escape backs out of a detail view.
+3. At **Flight**, move the flight recorder slider through the measured XYZ positions in acquisition order. Forward distance is compressed to make steering visible. If a flight has no waypoints, the exhibit shows an illustrative orbit. At **Outpost**, tilt the table and select a module directly or from the list. The model preserves the recorded map positions. Building shapes, planet textures, relative sizes and orbital speeds are illustrative.
+4. **Curate** changes the exhibition name, lighting, first stop and tour pace. Use **Pause object motion** for a still view, or **Save view as PNG** for a 1920 × 1080 picture. Object motion defaults to paused when the browser requests reduced motion.
+5. **Save exhibition** creates one offline HTML file with the museum, film and journal. Open that file in a browser. No server or assets folder is required. The publisher’s **Download HTML** still opens the journal first and completes the publishing stage in the hub.
+
+The exhibition uses a local Canvas renderer for the projected room, relief globe, flight path and outpost. The optional mission records are `discover.moon`, `listen.flight` and `land.outpost`. The recorder accepts up to 180 ordered XYZ samples, including reversals, and the outpost supports up to 36 modules. The standalone example runs from [docs/deepfield.html](docs/deepfield.html).
+
 ## Direct an expedition film
 
 [Open Deepfield Cinema](https://sebby1770.github.io/python-fantastic-website/deepfield.html#cinema) · [View the vertical cut](screenshots/cinema-mobile.png)

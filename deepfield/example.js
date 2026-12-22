@@ -109,11 +109,23 @@ function exampleMission() {
   return {
     name: "Lyra 47", seed: 43118,
     discover: { name: "Lyra 47 b", period: 3.2, depth: .01315, duration: 3.84, holdout: .01289, repeats: 9, image: transit,
+      moon: { name: "Coryne", period: 1.82, phase: .41, radius: .275, confidence: .964, window: 5.75 },
       spectrum: { gases: ["H2O", "CO2", "CH4"], target: "H2O", exposure: 5, confidence: .927 } },
     listen: { frequency: 142.303, code: "AE-714", message: "AE-714", image: spectrum,
+      flight: { destination: "Coryne", time: 86.4, fuel: 38.1, beacons: 3, assisted: false,
+        track: Array.from({length:151},(_,i)=>{
+          const t=i/150,offset=Math.sin(Math.PI*t);
+          return [offset*131*Math.sin(12*t),offset*85*Math.cos(9.5*t),t*3000];
+        }) },
       contact: { notes: [1, 4, 3, 6, 5], reply: "echo", answer: "The mountains remember your first transmission." }, audio: "data:audio/wav;base64," + btoa(bytes) },
     land: {
       title: "Amethyst Reach", elevation: 831, image: terrainImage,
+      outpost: { name: "Daybreak Station", crew: 18, power: 42.8, days: 28, stable: true,
+        modules: [
+          ["hub",.5,.5], ["relay",.6,.21], ["greenhouse",.25,.29], ["greenhouse",.24,.48],
+          ["solar",.38,.83], ["solar",.58,.83], ["battery",.68,.64], ["drill",.87,.47],
+          ["habitat",.43,.28], ["habitat",.71,.41], ["habitat",.22,.68],
+        ].map(([type,x,y]) => ({type,x,y})) },
       samples: [
         { name: "Violet basalt", x: .21, y: .57, detail: "A ribbon of pale crystals crosses the fractured rock." },
         { name: "Sunlit shale", x: .63, y: .66, detail: "Thin layers of sediment follow the western slope." },

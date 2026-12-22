@@ -44,6 +44,28 @@ function expedition(source, example = false) {
       name: string(p.name, "Sample " + (i + 1), 64), x: p.x, y: p.y,
       detail: string(p.detail, "", 320),
     }));
+  const q = d.moon, f = l.flight, o = m.outpost;
+  const bounded = (n, max = 1) => Number.isFinite(n) && n >= 0 && n <= max;
+  const moon = q && Number.isFinite(q.period) && q.period > 0 && Number.isFinite(q.phase) &&
+    bounded(q.radius) && bounded(q.confidence) && bounded(q.window, 1e6)
+    ? { name: string(q.name, "Companion", 64), period: q.period, phase: q.phase,
+        radius: q.radius, confidence: q.confidence, window: q.window } : null;
+  const flight = f && bounded(f.time, 1e7) && bounded(f.fuel, 100) &&
+    Number.isInteger(f.beacons) && bounded(f.beacons, 3) && typeof f.assisted === "boolean"
+    ? { destination: string(f.destination, "Approach", 64), time: f.time,
+        fuel: f.fuel, beacons: f.beacons, assisted: f.assisted } : null;
+  if (flight && Array.isArray(f.track) && f.track.length >= 2 && f.track.length <= 180 &&
+      f.track.every(point => Array.isArray(point) && point.length === 3 && point.every(Number.isFinite) &&
+        Math.abs(point[0]) <= 157 && Math.abs(point[1]) <= 99 && bounded(point[2], 3000))) {
+    flight.track = f.track.map(point => point.slice());
+  }
+  const modules = (Array.isArray(o?.modules) ? o.modules : [])
+    .filter(p => p && bounded(p.x) && bounded(p.y) && typeof p.type === "string")
+    .slice(0, 36).map(p => ({ type: string(p.type, "module", 32), x: p.x, y: p.y }));
+  const outpost = modules.length && Number.isInteger(o.crew) && bounded(o.crew, 1e6) &&
+    Number.isFinite(o.power) && bounded(o.days, 1e7) && typeof o.stable === "boolean"
+    ? { name: string(o.name, "Survey base", 64), crew: o.crew, power: o.power,
+        days: o.days, stable: o.stable, modules } : null;
   const chapters = [
     {
       section: "Cover", title: planet,
@@ -57,7 +79,7 @@ function expedition(source, example = false) {
       caption: Number.isFinite(d.period) && Number.isFinite(d.depth)
         ? `Each pass of ${planet} dims its star by ${depth}. The pattern returns every ${d.period.toFixed(3)} days.`
         : "No transit was recorded. This observation remains open.",
-      image: media(d.image), alt: "Transit light curve", spectrum,
+      image: media(d.image), alt: "Transit light curve", spectrum, moon,
       depth: Number.isFinite(d.depth) && d.depth >= 0 && d.depth <= 1 ? d.depth : null,
       metrics: [["Period", period], ["Depth", depth], ["Duration", value(d.duration, " h")],
         ["Holdout depth", value(d.holdout, "%", 3, 100)], ["Repeats", value(d.repeats, "", 0)]],
@@ -66,7 +88,7 @@ function expedition(source, example = false) {
       section: "Signal", title: "A voice in the noise",
       caption: message ? "The receiver resolved a sequence of pulses. The original decoded transmission is reproduced below."
         : "The receiver is still listening. No message was decoded.",
-      image: media(l.image), alt: "Receiver observation", audio: signal, message, contact,
+      image: media(l.image), alt: "Receiver observation", audio: signal, message, contact, flight,
       metrics: [["Carrier", frequency], ["Call sign", code]],
     },
     {
@@ -75,7 +97,7 @@ function expedition(source, example = false) {
         : "The mission has no landing record yet.",
       image: media(m.image), alt: "Terrain survey of " + terrain,
       metrics: [["Elevation", value(m.elevation, " m", 0)], ["Sites", String(sites.length)]],
-      sites, samples,
+      sites, samples, outpost,
     },
   ];
   return { name, seed, planet, example, chapters };
@@ -87,7 +109,7 @@ function initialEdits(mission, draft = {}) {
   return {
     version: 1,
     chapter: Number.isInteger(edits.chapter) && edits.chapter >= 0 && edits.chapter < 4 ? edits.chapter : 0,
-    film: filmOptions(edits.film),
+    exhibition: gallerySettings(edits.exhibition), film: filmOptions(edits.film),
     author: text(edits.author, "Deepfield survey team", 64),
     world: ["rings", "ocean", "ember", "frost"].includes(edits.world) ? edits.world : "rings",
     chapters: mission.chapters.map((chapter, i) => ({
@@ -104,7 +126,7 @@ function applyEdits(mission, edits) {
     ...c, title: edits.chapters[i].title.trim() || c.title, caption: edits.chapters[i].caption.trim(),
   }));
   chapters[3].sites = chapters[3].sites.map((site, i) => ({ ...site, note: edits.notes[i].trim() }));
-  return { ...mission, chapters, film: filmOptions(edits.film), author: edits.author.trim(), world: edits.world };
+  return { ...mission, chapters, exhibition: gallerySettings(edits.exhibition), film: filmOptions(edits.film), author: edits.author.trim(), world: edits.world };
 }
 
 // JSON is inert inside the script even if any title or annotation contains a
@@ -136,9 +158,16 @@ ${filmPlan}
 ${filmSound}
 ${filmArtist}
 ${cinemaPlayer}
+${gallerySettings}
+${collection}
+${lunarGlobe}
+${settlementModel}
+${museumHall}
+${exhibition}
 const publication = ${record};
 editionReader(document.querySelector("#edition"), publication);
-cinemaPlayer(() => publication, null, null, ${Boolean(premiere)});
+cinemaPlayer(() => publication, null, null, ${premiere === true});
+exhibition(() => publication, null, null, ${premiere === "exhibition"});
 <\/script>
 </body>
 </html>`;

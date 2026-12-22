@@ -15,7 +15,10 @@ function editionReader(container, initial, change) {
     const watch = document.createElement("button");
     watch.id = "watch";
     watch.textContent = "▶ Play film";
-    el(".mast").append(watch);
+    const visit = document.createElement("button");
+    visit.id = "visit";
+    visit.textContent = "Exhibition ↗";
+    el(".mast").append(watch, visit);
   }
   function paint() {
     if (page !== 0 || frame) return;
@@ -170,7 +173,7 @@ function editionReader(container, initial, change) {
     b.onclick = () => { rotation += i ? .43 : -.43; paint(); };
   });
   document.addEventListener("keydown", e => {
-    if (document.querySelector("#cinema[open]")) return;
+    if (document.querySelector("#cinema[open],#exhibition[open]")) return;
     if (e.key === "Escape" && (!lightbox.hidden || !panel.hidden)) { e.stopImmediatePropagation(); close(); return; }
     if (e.target.closest("input,textarea,select,audio,button:not(#edition button)") || !lightbox.hidden) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
