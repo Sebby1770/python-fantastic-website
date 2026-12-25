@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061729">
+<title>The Singing Sea · Asteria Studio</title>
+<link rel="icon" href="data:,">
+<style id="ink">{{STYLE}}</style>
+</head>
+<body>
+<template id="shell">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 46 46" aria-hidden="true">
+      <path d="M3 34Q10 26 22 32Q34 38 43 29M6 39Q12 34 22 38Q32 42 40 36M2 26Q11 20 22 26Q33 32 44 22M4 18A20 20 0 0 1 42 17"/>
+      <path d="M23 5Q22 15 13 16Q22 17 23 26Q24 17 33 16Q24 15 23 5" fill="currentColor"/>
+    </svg>
+    <div>Deepfield <span>Ocean storybook</span></div>
+  </div>
+  <nav class="controls" aria-label="Storybook controls">
+    <button id="sound" aria-label="Sound" title="Sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg><span>Sound</span>
+    </button>
+    <button id="tour" aria-label="Auto turn" aria-pressed="false" title="Auto turn">
+      <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><span>Auto turn</span>
+    </button>
+    <button id="print-book" aria-label="Print book" title="Print book">
+      <svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6ZM18 10.5h1"/></svg><span>Print</span>
+    </button>
+  </nav>
+</header>
+<main id="stage">
+  <div class="board">
+    <div class="spread">
+      <article id="paper" class="paper">
+        <div class="mark"><span id="rubric"></span></div>
+        <div class="copy">
+          <h1 id="heading"></h1>
+          <p id="prose" class="prose"></p>
+          <p id="credit" class="credit"></p>
+          <div id="detail" class="detail"></div>
+        </div>
+        <div class="folio"></div>
+      </article>
+      <div id="plate" class="plate">
+        <canvas id="art" width="1000" height="1080" role="img"></canvas>
+        <button id="inspect" class="inspect" hidden></button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <nav id="turn" aria-label="Turn pages">
+    <button id="prev-page" aria-label="Previous page" title="Previous page (←)"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <div id="contents"></div>
+    <button id="next-page" aria-label="Next page" title="Next page (→)"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </nav>
+  <a id="join" href="https://sebby1770.github.io/murmurarium/deepfield.html?view=ocean">Start your own expedition ↗</a>
+</footer>
+<div id="announce" role="status"></div>
+<dialog id="evidence" aria-labelledby="evidence-title">
+  <div class="dialog-head"><h2 id="evidence-title"></h2><button id="close-evidence" aria-label="Close">×</button></div>
+  <img id="original" alt="Original expedition plate">
+  <p id="evidence-copy"></p>
+</dialog>
+<section id="printed" aria-label="Print edition"></section>
+</template>
+<template id="licenses">{{LICENSES}}</template>
+<template id="author-tools">
+  <button id="edit-book" title="Edit book" aria-label="Edit book">
+    <svg viewBox="0 0 24 24"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg><span>Edit book</span>
+  </button>
+  <button id="save-book" class="primary" title="Download a standalone HTML storybook" aria-label="Save book">
+    <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span>Save book</span>
+  </button>
+</template>
+<dialog id="editor" aria-labelledby="edit-label">
+  <div id="binding">
+    <div class="dialog-head"><h2 id="edit-label">Edit book</h2><button id="discard" type="button" aria-label="Cancel">×</button></div>
+    <div class="tabs"><label>Edit page<select id="choose"></select></label><button type="button" id="restore">Restore page</button></div>
+    <label><span id="title-label">Book title</span><input type="text" maxlength="58" id="book-title"></label>
+    <label>Story<textarea id="book-text" rows="4" maxlength="245"></textarea></label>
+    <label>Author<input type="text" maxlength="60" id="book-author"></label>
+    <label>Dedication on the final page<input maxlength="86" id="book-dedication"></label>
+    <fieldset><legend>Illustration colours</legend><div id="themes"></div></fieldset>
+    <div class="fine"><p>Save book downloads an interactive HTML file with the pictures and score. This story uses simulated observations.</p></div>
+    <button class="primary" id="apply-book" value="apply">Apply changes</button>
+  </div>
+</dialog>
+<noscript>Enable JavaScript to turn pages and play this illustrated story.</noscript>
+<script id="core">
+{{CORE}}
+</script>
+<script>
+{{EDITOR}}
+</script>
+</body>
+</html>

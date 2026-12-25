@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added The Singing Sea, a six-spread illustrated book assembled from an expedition’s underwater recordings, route, animal studies and reef.
+- Added animated page turns, an interactive five-note call, three colour palettes, chapter editing and a custom dedication.
+- Added standalone HTML readers, a six-spread print layout and a downloadable 50-second stereo arrangement of the expedition’s call.
+
 - Added Moonfall, a walkable exhibition with a guided tour, interactive planet and moon models, original mission observations and an optional score.
 - Added a flight recorder with measured XYZ positions, a rotating settlement model and selectable terrain markers. Older missions omit missing exhibits.
 - Added gallery lighting, opening exhibit and pacing controls, 1080p PNG snapshots and single-file offline exhibitions that include the journal and film.

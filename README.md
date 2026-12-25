@@ -17,6 +17,22 @@ flask --app app run --debug
 
 Open [the studio](http://127.0.0.1:5000/) and cycle through the three paper sculptures. Each case study links to the palette used to draw its artwork. The [journal](http://127.0.0.1:5000/journal) links directly to the relevant tools.
 
+## Illustrate The Singing Sea
+
+[Read the sample book](https://sebby1770.github.io/python-fantastic-website/ocean.html) · [Begin an ocean expedition](https://sebby1770.github.io/murmurarium/deepfield.html?view=ocean) · [View the phone layout](screenshots/ocean-mobile.png)
+
+![An open illustrated book with a silver and turquoise ray swimming beneath the ice, coral and a ringed planet](screenshots/ocean.png)
+
+The last stage of **Deepfield · The Singing Sea** turns a dive into a six-spread picture book. The standalone editor opens a fictional expedition to Vesper. A connected expedition brings your own sonar readings, dive path, animals and reef into the story.
+
+1. Turn the pages with a swipe, the arrow keys or **Auto turn**. The cover, animal studies and coral garden are drawn in the browser. Move the pointer over a plate for depth. The book respects reduced motion.
+2. On **Signal**, play the five notes from left to right and listen for the reply. **Sound** switches on a continuous score based on those pitches. On **Coda**, choose **Save score** for a 50-second stereo WAV in browsers with offline Web Audio support.
+3. Follow the miniature submarine on **Descent**. Choose a specimen on **Creatures**. A connected book includes **Original plate** or **View specimen** where a mission image is available. The illustrated garden reflects your discoveries. Its layout and the timing of the submarine replay are artistic interpretations.
+4. Choose **Edit book** to revise the text for each page, change the byline and dedication or select Tide, Dusk or Lagoon colours. **Apply changes** keeps the draft in the expedition or in local browser storage when available.
+5. **Save book** downloads a self-contained HTML reader with the artwork and music. It also completes the Story stage in Deepfield. **Print** lays out six landscape spreads for paper or PDF. Keep the editor draft or the original mission if you plan to edit again.
+
+The [standalone editor](docs/ocean.html) also opens offline. Flask serves it at `/ocean.html`. The [source files](deepfield/ocean/) assemble the book from an allowlisted set of readings, images and editable fields. The reader loads its own embedded fonts and runs without a server.
+
 ## Visit the Moonfall exhibition
 
 [Open the exhibition](https://sebby1770.github.io/python-fantastic-website/deepfield.html#exhibition) · [See the outpost model](screenshots/exhibition-outpost.png) · [View the phone layout](screenshots/exhibition-mobile.png)
@@ -64,7 +80,7 @@ In standalone mode, **Save for Story studio** creates a separate editable JSON p
 
 ### Building the publisher
 
-Run `python scripts/deepfield.py` to regenerate only the portable editor, or `python scripts/freeze.py` for the full Pages build. Flask serves the same bytes at `/deepfield.html`. The builder combines the files in `deepfield/` with Story studio’s globe renderer, the shared WebM encoder and bundled fonts. No JavaScript bundler or CDN is needed.
+Run `python scripts/deepfield.py` to regenerate both portable editors, or `python scripts/freeze.py` for the full Pages build. Flask serves the journal editor at `/deepfield.html`. The builder combines the files in `deepfield/` with Story studio’s globe renderer, the shared WebM encoder and bundled fonts. No JavaScript bundler or CDN is needed.
 
 The hub injects `window.deepfieldMission` before the editor starts. The editor posts only editable fields through `deepfield:draft` and the published title through `deepfield:complete`. In a standalone browser it uses local storage for edits where available. The completed journal contains the displayed mission record and omits unrelated hub state.
 
