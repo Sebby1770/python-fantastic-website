@@ -47,6 +47,28 @@ def build_book() -> str:
     )
 
 
+def build_film() -> str:
+    """Build the Skyborne studio and embed its portable film player."""
+    def read(name: str) -> str:
+        return (SOURCE / "sky" / name).read_text(encoding="utf-8")
+
+    faces, licenses = typography(book=True)
+    core = "\n".join(read(name) for name in (
+        "model.js", "music.js", "scenery.js", "aircraft.js", "film.js", "player.js",
+    ))
+    video = (ROOT / "static" / "js" / "webm.js").read_text(encoding="utf-8")
+    editor = video + "\n" + read("editor.js")
+    if "</script" in (core + editor).lower():
+        raise ValueError("A travel film script contains an unescaped script terminator")
+    return (
+        read("sky.html")
+        .replace("{{STYLE}}", faces + "\n" + read("sky.css"))
+        .replace("{{LICENSES}}", licenses)
+        .replace("{{CORE}}", core)
+        .replace("{{EDITOR}}", editor)
+    )
+
+
 def build_editor() -> str:
     def read(name: str) -> str:
         return (SOURCE / name).read_text(encoding="utf-8")
@@ -72,4 +94,5 @@ if __name__ == "__main__":
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(build_editor(), encoding="utf-8")
     (dest.parent / "ocean.html").write_text(build_book(), encoding="utf-8")
+    (dest.parent / "sky.html").write_text(build_film(), encoding="utf-8")
     print(f"Built {dest}")

@@ -17,6 +17,22 @@ flask --app app run --debug
 
 Open [the studio](http://127.0.0.1:5000/) and cycle through the three paper sculptures. Each case study links to the palette used to draw its artwork. The [journal](http://127.0.0.1:5000/journal) links directly to the relevant tools.
 
+## Direct a Skyborne travel film
+
+[Open the sample studio](https://sebby1770.github.io/python-fantastic-website/sky.html) · [Fly your own glider](https://sebby1770.github.io/murmurarium/deepfield.html?view=sky) · [See the chase camera](screenshots/sky-flight.png) · [View the phone layout](screenshots/sky-mobile.png)
+
+![Skyborne film studio with a white glider circling a lighthouse above the clouds](screenshots/sky.png)
+
+The last chapter of **Deepfield · Skyborne** turns a simulated flight into a short travel film. Press **Play** for a 30-second sample trip over Vesper. A connected expedition brings your aircraft design, flight recorder, photographs, airship routes and musical motif into the studio.
+
+1. Choose **Flight path** on the storyboard. Scrub through the flight in **Chase** or switch to **Route map** for the altitude profile. The chase camera projects landmarks from the recorded positions, with banking inferred from changes of heading.
+2. Select **Departure** to choose an island for the opening and poster. Try Windmill Cay or the observatory on Highgarden. **Postcard** has its own island setting. Connected films can use photographs from the hangar, flight or network in the four middle shots.
+3. Edit captions and shot lengths, change the framing of the illustrated scenes, or move a middle shot earlier or later. Return to **Film** to edit the title and credits, choose a colour grade and transition, and switch between Orchestra, Music box and Silent. The sound button mutes the preview. Choose **Silent** to omit music from the exports.
+4. The five-note melody changes with the expedition. During the crossing, the glider's altitude controls a second voice. **Download score** saves a 48 kHz WAV. **Poster** saves an illustrated 1800 × 2400 PNG.
+5. **Save film** downloads an offline HTML player. For a video file, choose **Video**, wait for rendering to finish and click **Save WebM**. Video export uses VP8 and Opus WebCodecs at 1280 × 720 and 24 fps. Either download completes the Direct chapter. The HTML player includes the selected photos, music synthesizer, route and local fonts. Open it in a browser, use the arrow keys to jump between shots and press Escape to leave cinema view.
+
+The [standalone studio](docs/sky.html) also runs from disk. Edits persist in the expedition or, for the sample flight, in browser storage when available. Flask serves it at `/sky.html`. Edit the [source files](deepfield/sky/) and run `python scripts/freeze.py` to rebuild the site.
+
 ## Illustrate The Singing Sea
 
 [Read the sample book](https://sebby1770.github.io/python-fantastic-website/ocean.html) · [Begin an ocean expedition](https://sebby1770.github.io/murmurarium/deepfield.html?view=ocean) · [View the phone layout](screenshots/ocean-mobile.png)

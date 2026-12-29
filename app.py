@@ -10,7 +10,7 @@ from time import monotonic
 
 from flask import Flask, abort, jsonify, render_template, request
 
-from scripts.deepfield import build_book, build_editor
+from scripts.deepfield import build_book, build_editor, build_film
 from studio import (
     INK,
     TYPE_RATIOS,
@@ -356,6 +356,10 @@ def create_app() -> Flask:
     @app.get("/ocean.html")
     def ocean():
         return build_book()
+
+    @app.get("/sky.html")
+    def sky():
+        return build_film()
 
     @app.get("/story")
     def story():

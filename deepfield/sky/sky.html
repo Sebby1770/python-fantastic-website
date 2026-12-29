@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f7ef">
+<title>Skyborne · Asteria Film Studio</title>
+<link rel="icon" href="data:,">
+<style id="style">{{STYLE}}</style>
+</head>
+<body>
+<header>
+  <div class="mark">
+    <svg viewBox="0 0 86 60" aria-hidden="true">
+      <circle cx="43" cy="16" r="14"/>
+      <path d="M1 22 43 30 85 22 79 30 43 37 7 30ZM10 34 43 41 76 34 70 42 43 48 16 42ZM20 46 43 52 66 46 60 54 43 59 26 54Z"/>
+    </svg>
+    <div>Skyborne <span>Asteria Film Studio</span></div>
+  </div>
+  <nav aria-label="Export">
+    <button id="film-poster" title="Download the illustrated poster as a PNG">
+      <svg viewBox="0 0 24 24"><path d="M4 2h16v20H4ZM4 16l5-6 5 5 2-2 4 4"/><circle cx="15" cy="7" r="1.5"/></svg>Poster
+    </button>
+    <button id="film-video" title="Render 720p WebM">
+      <svg viewBox="0 0 24 24"><path d="M2 5h14v14H2Zm14 5 6-4v12l-6-4Z"/></svg>Video
+    </button>
+    <button class="primary" id="film-save" title="Download a standalone HTML film">
+      <svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save film
+    </button>
+  </nav>
+</header>
+<main>
+  <div id="viewer">
+    <canvas width="1600" height="900" id="screen" role="img" aria-label="Animated travel film"></canvas>
+    <div class="transport">
+      <button id="film-play" aria-label="Play" title="Play or pause (Space)">
+        <svg viewBox="0 0 24 24"><path d="M5 2v20l16-10Z"/></svg>
+      </button>
+      <output id="time">00:00</output>
+      <input type="range" min="0" max="30" step=".01" value="0" aria-label="Film position" id="seek">
+      <output id="length">00:30</output>
+      <button id="film-sound" title="Sound on or off" aria-label="Sound" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M2 10h4l6-6v16l-6-6H2ZM16 9q3 3 0 6m3-10q6 7 0 14"/><path id="mute" d="M2 2l20 20"/></svg>
+      </button>
+      <button id="expand" title="Cinema view" aria-label="Cinema view" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </div>
+  </div>
+  <section id="timeline" aria-label="Storyboard">
+    <div class="strip-head">
+      <h2>Storyboard</h2>
+      <span id="guide">Select a shot to edit</span>
+    </div>
+    <div id="strip"></div>
+  </section>
+  <aside aria-label="Film editor">
+    <div class="tabs">
+      <button id="film-tab" aria-pressed="true">Film</button>
+      <button id="shot-tab" aria-pressed="false">Shot <span id="shot-number">01</span></button>
+    </div>
+    <div id="film-panel" class="panel">
+      <label>Title<input id="film-title" maxlength="120" autocomplete="off"></label>
+      <label>Directed by<input id="film-author" maxlength="80" autocomplete="off"></label>
+      <fieldset><legend>Colour grade</legend><div id="grades"></div></fieldset>
+      <div class="pair">
+        <label>Transition<select id="transition"><option>Dissolve</option><option>Flash</option><option>Cut</option></select></label>
+        <label>Score<select id="music"><option>Orchestra</option><option>Music box</option><option>Silent</option></select></label>
+      </div>
+      <button id="wav" class="minor">
+        <svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>Download score <small>WAV ↓</small>
+      </button>
+    </div>
+    <div id="shot-panel" class="panel" hidden>
+      <h2 id="shot-name"></h2>
+      <fieldset id="camera"><legend>Flight camera</legend><div class="pair">
+        <button id="chase">Chase</button><button id="map">Route map</button>
+      </div></fieldset>
+      <label>Caption<input id="caption" maxlength="90" autocomplete="off"></label>
+      <label id="plate-label">Picture<select id="plate"><option>Illustration</option></select></label>
+      <label id="landmark-label"><span id="landmark-name">Island</span><select id="landmark"></select></label>
+      <label><output id="duration-num"></output>Duration<input type="range" id="duration" min="2" max="10" value="4"></label>
+      <label id="zoom-label"><output id="zoom-num"></output>Zoom<input type="range" id="zoom" min="100" max="140" value="100"></label>
+      <div class="pair" id="reorder">
+        <button id="earlier">← Earlier</button><button id="later">Later →</button>
+      </div>
+      <button id="reset-shot" class="minor">Restore shot settings</button>
+    </div>
+  </aside>
+</main>
+<footer>
+  <span id="credits"></span>
+  <a id="join" href="https://sebby1770.github.io/murmurarium/deepfield.html?view=sky">Fly your own route ↗</a>
+  <span id="hint">Save film downloads an offline HTML player.</span>
+</footer>
+<dialog id="render" aria-labelledby="render-title">
+  <h2 id="render-title">Rendering your film</h2>
+  <progress max="100" value="0" id="progress"></progress>
+  <p id="message"></p>
+  <button class="primary" id="save-webm" hidden>Save WebM</button>
+  <button id="cancel">Cancel</button>
+</dialog>
+<div id="status" role="status"></div>
+<template id="licenses">{{LICENSES}}</template>
+<script id="core">{{CORE}}</script>
+<script>{{EDITOR}}</script>
+</body>
+</html>

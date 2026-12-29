@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added Skyborne, a six-shot animated travel film studio with an editable storyboard, camera controls, three colour grades, title and credits.
+- Added six illustrated floating islands, a glider model driven by wing geometry, an altitude-aware chase replay, flight photos and a map of airship deliveries.
+- Added a seeded musical score with a melody that follows glider altitude, standalone HTML players, 720p WebM video, WAV soundtrack and an illustrated travel poster.
+
 - Added The Singing Sea, a six-spread illustrated book assembled from an expedition’s underwater recordings, route, animal studies and reef.
 - Added animated page turns, an interactive five-note call, three colour palettes, chapter editing and a custom dedication.
 - Added standalone HTML readers, a six-spread print layout and a downloadable 50-second stereo arrangement of the expedition’s call.
